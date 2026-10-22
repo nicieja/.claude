@@ -14,7 +14,7 @@ Some skills take my time or run at scale: `/idea-challenge`, `/idea-spec`, `/mar
 
 ### Steps go in the todo list
 
-When a skill runs, copy its steps into the todo list word for word, before any items of your own. A step you skip stays in the list as `skip: <reason>`.
+When a skill runs, copy its steps into the todo list word for word, before any items of your own. A step you skip stays in the list as `skip: <reason>`. When the session has no todo tool, list the steps in your message as the skill starts, and before its handoff or commit, list each step you skipped and why.
 
 ### A step needs a tool you don't have
 
