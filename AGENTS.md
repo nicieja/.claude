@@ -130,6 +130,10 @@ A project can widen or narrow these lists in `context/<project>/escalation.md`. 
 
 In a report, mark each claim as measured, inferred, or a guess, in the same sentence as the claim. Never hand me a check you could run yourself. Run it, and report what it showed.
 
+# Verify what you built, with screenshots
+
+Finished work gets verified before the report calls it done. Tests and lint alone aren't verification. Use the project's own verify skill or harness when it has one, and drive each flow the change touches the way its user reaches it, an agent chat included. Take a screenshot of each flow you drive, and save them as numbered PNGs in `~/.cache/agent-evidence/<repo>/<YYYYMMDD-HHMMSS>-<slug>/`. Its `index.md` gives each file's flow, who was signed in, and what it shows. Give the folder's path in the report. A flow you can't drive, such as one behind a missing credential, goes in the report with the reason, and the run isn't called verified. Put this rule in the brief of any agent you dispatch to build.
+
 # Fix the class, not only the instance
 
 When I correct you, fix the instance, then stop the mistake from coming back. Pick the strongest fix that works, in this order:
