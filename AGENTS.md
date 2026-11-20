@@ -134,9 +134,15 @@ In a report, mark each claim as measured, inferred, or a guess, in the same sent
 
 A PR description is for a reviewer who has none of my context. They can't see my files or my decision log, and they weren't in the session. Say what changed and why, and explain each reason in the code's own terms, as you would to a teammate who joined today. Who decided something, and where it's written down, goes in the report to me, along with the report's measured and inferred marks. Cut the description to what the change needs. `bin/hooks/outward_guard.py` refuses a `gh pr create` or `gh pr edit` body over 600 words, or one that names me. It also refuses a path on this machine. Report marks and cites of a private decision log fail it too. A project adds its own words in `context/<project>/checks/pr-description`.
 
-# Verify what you built, with screenshots
+# Verify what you built, at the cost the change deserves
 
-Finished work gets verified before the report calls it done. Tests and lint alone aren't verification. Use the project's own verify skill or harness when it has one, and drive each flow the change touches the way its user reaches it, an agent chat included. Take a screenshot of each flow you drive, and save them as numbered PNGs in `~/.cache/agent-evidence/<repo>/<YYYYMMDD-HHMMSS>-<slug>/`. Its `index.md` gives each file's flow, who was signed in, and what it shows. Give the folder's path in the report. A flow you can't drive, such as one behind a missing credential, goes in the report with the reason, and the run isn't called verified. Put this rule in the brief of any agent you dispatch to build.
+Finished work gets verified before the report calls it done. Tests and lint alone aren't verification of behavior. Get the result the user gets, from the cheapest place that produces it:
+
+- **A prompt, model instruction, or tool description:** call the model directly with a script. Send the old text and the new on the same inputs, a few samples each, and compare the replies. Don't start the app for it.
+- **Logic, an API, a job, or config:** use the check `/test-prove` Step 4 lists for it, such as a targeted test or one real request.
+- **A screen's content or layout, or a flow across services:** drive it as its user reaches it, an agent chat included. Use the project's own verify skill or harness when it has one. Take a screenshot of each flow you drive, and save them as numbered PNGs in `~/.cache/agent-evidence/<repo>/<YYYYMMDD-HHMMSS>-<slug>/`. Its `index.md` gives each file's flow, who was signed in, and what it shows. Give the folder's path in the report.
+
+Before you start a live run, say in one line why a cheaper check wouldn't show the result. A wording change or a small fix rarely needs one. A big change to what people see always does. A flow you can't check, such as one behind a missing credential, goes in the report with the reason, and the run isn't called verified. Put this rule in the brief of any agent you dispatch to build.
 
 # Fix the class, not only the instance
 

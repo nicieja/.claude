@@ -92,7 +92,7 @@ Run the targeted tests, the type checker, the linter, and any security tooling a
 
 Then run the project's private checks: each executable in `~/.claude/context/<project>/checks/`, with the changed files as arguments. A failure says the fix, so apply it.
 
-For a change a user would notice, passing tests don't prove the feature works, so prove it on the running app. Drive it with the repo's own verify skill, or with `~/.claude/context/<project>/verify/SKILL.md` when the repo has none, and treat an inconclusive drive as a fail. Whichever harness drives it, read the feature map in `~/.claude/context/<project>/verify/features/` when it exists. A proof through one entry point is incomplete when the map lists others.
+For a change a user would notice, passing tests don't prove the feature works, so prove the result the user gets, from the cheapest place that produces it (`~/.claude/AGENTS.md`, "Verify what you built"). A prompt change is proven by a script that calls the model, without the app. A change to what a screen shows is proven on the running app. Drive it with the repo's own verify skill, or with `~/.claude/context/<project>/verify/SKILL.md` when the repo has none, and treat an inconclusive drive as a fail. Whichever harness drives it, read the feature map in `~/.claude/context/<project>/verify/features/` when it exists. A proof through one entry point is incomplete when the map lists others.
 
 ### Step 5: Review
 

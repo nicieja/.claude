@@ -178,6 +178,7 @@ from Step 3 in or out.
 | Logic | The smallest targeted test. |
 | An API | One real request against the running app, with the response body saved. |
 | UI | Drive the page through the verify harness, plus one narrow viewport when the layout changed. |
+| A prompt, model instruction, or tool description | A script that calls the model with the old and the new text on the same inputs, a few samples each, and compares the replies, without starting the app. |
 | A job | Run it once, then read its logs and the records it wrote. |
 | A migration | Run it in the scratch worktree against a throwaway database, then check the schema it produced. |
 | Config | Boot the app with it. |
