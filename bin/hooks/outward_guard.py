@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pre-tool hook for posts made under the user's account.
 
-It denies two kinds of call:
+It denies three kinds of call:
 
 - A comment or message with no signature. Its body must end with the line
   "Posted by <Agent> on <Name>'s behalf", where <Agent> comes from --agent
@@ -10,10 +10,17 @@ It denies two kinds of call:
   merge through `gh stack` or Graphite's `gt`, an approving or
   change-requesting review, a force push, and Linear's merge_diff and
   submit_diff_review. They can run those themselves with `! <command>`.
+- A PR description, from `gh pr create` or `gh pr edit`, written for someone
+  who shares the user's context: one that names the user, cites the private
+  decision log, labels where a rule came from, points at a path on this
+  machine, carries a report's evidence marker, or runs over PR_WORDS words.
+  When `context/<project>/checks/pr-description` exists, its findings deny
+  too, for the project's own private vocabulary.
 
 Every other call passes with no output. The rules are in AGENTS.md ("When to
-act and when to confirm"). Claude Code and Codex send the same PreToolUse JSON
-on stdin and accept the same deny JSON on stdout.
+act and when to confirm" and "Write PRs for a reader who wasn't there").
+Claude Code and Codex send the same PreToolUse JSON on stdin and accept the
+same deny JSON on stdout.
 
 Usage in a hook config: outward_guard.py --agent claude|codex
 """
@@ -23,7 +30,9 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 from functools import cache
+from pathlib import Path
 
 AGENTS = {"claude": "Claude", "codex": "Codex"}
 
@@ -55,14 +64,35 @@ class Deny(Exception):
     pass
 
 
+CONTEXT = Path(__file__).resolve().parents[2] / "context"
+PR_WORDS = 600
+PR_LEAKS = (
+    (re.compile(r"\(decisions:|\bdecisions\.md\b", re.I),
+     "It cites a private decision log. Write the reason the rule exists instead."),
+    (re.compile(r"\bClaude's reading\b|\(unconfirmed\)", re.I),
+     "It labels where a rule came from. Say what the code does and why. Where a rule came from "
+     "goes in your report to the user."),
+    (re.compile(r"(?<![\w.])(?:~/|/Users/|/home/|/private/|/tmp/)|\.cache/agent-"),
+     "It points at a path on this machine, which a reviewer can't open. Say what was checked "
+     "instead."),
+    (re.compile(r"\((?:measured|inferred|guessed|a guess)\b", re.I),
+     "It carries a report's evidence marker. Say once, where the body covers testing, how the "
+     "change was checked."),
+)
+
+
 @cache
-def signature(agent):
+def user_name():
     name = subprocess.run(["git", "config", "--global", "user.name"],
                           capture_output=True, text=True).stdout.split()
     if not name:
-        raise Deny("The signature names the user from `git config --global user.name`, "
+        raise Deny("The guard names the user from `git config --global user.name`, "
                    "which is empty. Ask them to set it.")
-    return f"Posted by {agent} on {name[0]}'s behalf"
+    return name[0]
+
+
+def signature(agent):
+    return f"Posted by {agent} on {user_name()}'s behalf"
 
 
 def signed(body, agent):
@@ -147,11 +177,51 @@ def body_from_flags(flags, cwd):
     return None
 
 
+def project_findings(body, cwd):
+    out = subprocess.run(["git", "-C", cwd, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        return []
+    check = CONTEXT / Path(out.stdout.strip()).parent.name / "checks" / "pr-description"
+    if not os.access(check, os.X_OK):
+        return []
+    with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8") as fh:
+        fh.write(body)
+        fh.flush()
+        run = subprocess.run([str(check), "--file", fh.name], capture_output=True, text=True)
+    return [line for line in run.stdout.splitlines() if line.strip()] if run.returncode else []
+
+
+def check_pr_body(body, cwd):
+    findings = [why for pattern, why in PR_LEAKS if pattern.search(body)]
+    name = user_name()
+    if re.search(rf"(?<![\w-]){re.escape(name)}(?:'s|’s)?(?![\w-])", body, re.I):
+        findings.append(f"It names {name}. A reviewer can't ask them what they meant, so give the "
+                        "reason itself. Who decided what goes in your report to the user.")
+    text = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    words = len(re.findall(r"\S+", "\n".join(line for line in text.splitlines()
+                                             if not line.lstrip().startswith("🤖"))))
+    if words > PR_WORDS:
+        findings.append(f"It runs {words} words, over {PR_WORDS}. Keep what a reviewer needs to judge "
+                        "the change: what changed, why, the risk, and how it was checked. Cut "
+                        "test-by-test lists, repeated tables, file inventories and run logs.")
+    findings += project_findings(body, cwd)
+    if findings:
+        raise Deny("This PR description is written for someone who shares your context. A reviewer "
+                   "has none of it, so say what changed and why, with each reason explained "
+                   "(AGENTS.md, \"Write PRs for a reader who wasn't there\").\n- "
+                   + "\n- ".join(findings))
+
+
 def check_gh(args, agent, cwd):
     args = skip_global_options(args, ("-R", "--repo", "--hostname"))
     if len(args) < 2:
         return
     group, verb = args[0], args[1]
+    if group == "pr" and verb in ("create", "edit"):
+        body = body_from_flags(options(args[2:])[0], cwd)
+        if body is not None:
+            check_pr_body(body, cwd)
     if group == "pr" and verb == "merge":
         needs_ok("Merging a PR")
     if group == "stack" and verb == "merge":

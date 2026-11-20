@@ -78,7 +78,7 @@ Leave the commits that were on the branch before the run as they are. Squashing,
 
 ### Step 3: Write the body
 
-The title follows the convention, in about 70 characters. The body is about 40 lines at most, with no SHAs, and it ends with the session's PR attribution line. Use these sections in this order, and drop any that would be empty, except Scope:
+The title follows the convention, in about 70 characters. The body is about 40 lines at most, with no SHAs, and it ends with the session's PR attribution line. Write it for a reviewer who has none of the user's context, as `~/.claude/AGENTS.md` says under "Write PRs for a reader who wasn't there". Explain each reason instead of pointing to where it was decided. `bin/hooks/outward_guard.py` refuses a body that leaks the user's setup. Use these sections in this order, and drop any that would be empty, except Scope:
 
 - **Why**: the problem or the request in two sentences or fewer. Link the issue when there is one.
 - **What changed**: the behavior first, then the code behind it. A rename shows both sides, as in `cancel_order → order.cancel`.

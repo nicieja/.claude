@@ -130,6 +130,10 @@ A project can widen or narrow these lists in `context/<project>/escalation.md`. 
 
 In a report, mark each claim as measured, inferred, or a guess, in the same sentence as the claim. Never hand me a check you could run yourself. Run it, and report what it showed.
 
+# Write PRs for a reader who wasn't there
+
+A PR description is for a reviewer who has none of my context. They can't see my files or my decision log, and they weren't in the session. Say what changed and why, and explain each reason in the code's own terms, as you would to a teammate who joined today. Who decided something, and where it's written down, goes in the report to me, along with the report's measured and inferred marks. Cut the description to what the change needs. `bin/hooks/outward_guard.py` refuses a `gh pr create` or `gh pr edit` body over 600 words, or one that names me. It also refuses a path on this machine. Report marks and cites of a private decision log fail it too. A project adds its own words in `context/<project>/checks/pr-description`.
+
 # Verify what you built, with screenshots
 
 Finished work gets verified before the report calls it done. Tests and lint alone aren't verification. Use the project's own verify skill or harness when it has one, and drive each flow the change touches the way its user reaches it, an agent chat included. Take a screenshot of each flow you drive, and save them as numbered PNGs in `~/.cache/agent-evidence/<repo>/<YYYYMMDD-HHMMSS>-<slug>/`. Its `index.md` gives each file's flow, who was signed in, and what it shows. Give the folder's path in the report. A flow you can't drive, such as one behind a missing credential, goes in the report with the reason, and the run isn't called verified. Put this rule in the brief of any agent you dispatch to build.
