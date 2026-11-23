@@ -60,6 +60,8 @@ State the smallest version that delivers the outcome, the files you expect to to
 
 When the ask is ambiguous, pick the narrowest reading that still delivers the outcome, state the assumption in writing, and proceed reversibly. Escalate only when the ambiguity blocks correctness, security, or user trust.
 
+**A bug fix changes only the bug.** Before writing the fix, list what the code you'll change does on the default branch, and find where each behavior came from with `git log -S '<line>'` or `git blame`, then the commit's message and PR. Sort each behavior into one of two kinds: part of the defect the report describes, or a choice someone made. The fix changes the first kind only. A change to the second kind is a behavioral divergence (Step 2): leave it unbuilt and ask, even when the report's wording seems to cover it. Write the list into the handoff. A review finding that exists only because of your change sends you back to this list, not to a patch on top of it.
+
 ### Step 1: Read before writing
 
 Read enough of the surrounding code that the conventions in play are clear, and write them down. Those conventions include naming style and the domain's names for its concepts, method structure, where business logic is defined, how errors are handled, how tests are organized, and what the dependency footprint looks like.
