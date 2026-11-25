@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for the hooks in this directory: outward_guard.py, compose_notes.py, and
-notify_phone.py.
+"""Tests for the hooks in this directory: outward_guard.py, comment_gate.py,
+compose_notes.py, and notify_phone.py.
 
 Each failure prints as `path: problem. Fix: ...`, the format bin/check uses,
 and the exit code is 1 when anything fails. bin/check runs this file.
@@ -8,6 +8,8 @@ and the exit code is 1 when anything fails. bin/check runs this file.
 Stdlib only. The compose cases build a throwaway repo, a worktree of it, and a
 home directory with its resolutions.md, all under a temporary directory.
 """
+import contextlib
+import io
 import json
 import os
 import subprocess
@@ -21,6 +23,7 @@ sys.path.insert(0, str(HOOKS))
 # this repo, and the throwaway repo's git commands must not inherit them.
 for key in [k for k in os.environ if k.startswith("GIT_")]:
     del os.environ[key]
+import comment_gate  # noqa: E402
 import compose_notes  # noqa: E402
 import notify_phone  # noqa: E402
 import outward_guard  # noqa: E402
@@ -87,6 +90,50 @@ def check_guard():
         if denied(command):
             fail("bin/hooks/outward_guard.py", f"denies `{command}`",
                  "make the guard allow it, or move the case to DENY in bin/hooks/test_hooks.py")
+
+
+def check_comment_gate():
+    """A branch's push is denied until every comment it adds is recorded."""
+    def expect_gate(repo, command, wanted, case):
+        if bool(comment_gate.check_shell(command, str(repo))) != wanted:
+            fail("bin/hooks/comment_gate.py",
+                 f"{case}: `{command}` was {'allowed' if wanted else 'denied'}",
+                 "fix the hook, or the case in bin/hooks/test_hooks.py")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp).resolve()
+        comment_gate.STORE = tmp / "store"
+        origin, repo = tmp / "origin", tmp / "repo"
+        origin.mkdir()
+        git("-C", str(origin), "init", "-q", "-b", "main")
+        (origin / "a.rb").write_text("# an older comment\nx = 1\n")
+        git("-C", str(origin), "add", "-A")
+        git("-C", str(origin), "commit", "-q", "-m", "base")
+        git("clone", "-q", str(origin), str(repo))
+
+        def commit(text):
+            (repo / "a.rb").write_text(text)
+            git("-C", str(repo), "commit", "-q", "-am", "change")
+
+        expect_gate(repo, "git push", False, "the default branch")
+        git("-C", str(repo), "switch", "-q", "-c", "feature")
+        commit("# frozen_string_literal: true\n# an older comment\nx = 2\ny = \"#{x}\"\n")
+        expect_gate(repo, "git push -u origin feature", False, "a directive and an older comment")
+        commit("# an older comment\n# why x is two\nx = 2\n")
+        for command in ("git push", f"cd {repo} && git push -u origin feature",
+                        "gh pr create --draft --title t --body-file b", "gh stack submit --auto"):
+            expect_gate(repo, command, True, "a new comment")
+        expect_gate(tmp, f"git -C {repo} push", True, "a new comment, with -C")
+        for command in ("git status", "git push --dry-run", "gh pr view 3"):
+            expect_gate(repo, command, False, "a command that publishes nothing")
+        (repo / "a.rb").write_text("# an older comment\nx = 2 # rubocop:disable Style/Foo\n")
+        with contextlib.redirect_stdout(io.StringIO()):
+            comment_gate.record(str(repo))
+        expect_gate(repo, "git push", True, "a record of the working tree leaves HEAD's comment out")
+        git("-C", str(repo), "commit", "-q", "-am", "uncomment")
+        expect_gate(repo, "git push", False, "every added comment is recorded")
+        commit("# an older comment\nx = 2 # rubocop:disable Style/Foo\n# one more\n")
+        expect_gate(repo, "git push", True, "a comment written after the record")
 
 
 def git(*args):
@@ -167,6 +214,7 @@ def check_notify():
 
 def main():
     check_guard()
+    check_comment_gate()
     check_compose()
     check_notify()
     for line in failures:

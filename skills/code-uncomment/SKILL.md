@@ -87,6 +87,8 @@ For each comment under Constraints, pick the cheapest encoding in scope. A test 
 
 Skip this step in report mode. Run the touched files' tests and linters with the project's own runner. Find them in the repo's CLAUDE.md or AGENTS.md, `package.json`, `Gemfile`, or `Makefile`. When a failure comes from a fix in Step 4, revert that fix and report its flag as open.
 
+Then record the comments the run left in place, with `~/.claude/bin/hooks/comment_gate.py --record <repo dir>`. The push hook of the same file denies a `git push`, a `gh pr create`, or a `gh stack submit` while the branch adds a comment that isn't recorded. Run the record only after the audit in Step 3 passes, and never to get a push through.
+
 ### Step 7: Report
 
 - **Deleted**: the count per file, and the lines a reader should look at.

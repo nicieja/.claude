@@ -47,6 +47,10 @@
           {
             "type": "command",
             "command": "\"$HOME\"/.claude/bin/hooks/outward_guard.py --agent claude"
+          },
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/bin/hooks/comment_gate.py"
           }
         ]
       }

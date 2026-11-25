@@ -69,6 +69,9 @@ report $? "git hooks (bin/check, Vale)" "git -C $repo config core.hooksPath .git
 grep -q 'outward_guard' "$repo/settings.json" 2>/dev/null
 report $? "Claude Code outward guard" "copy the \"hooks\" block from settings.json.example into settings.json"
 
+grep -q 'comment_gate' "$repo/settings.json" 2>/dev/null
+report $? "Claude Code comment gate" "copy the \"hooks\" block from settings.json.example into settings.json"
+
 grep -q 'conversation_mode' "$repo/settings.json" 2>/dev/null
 report $? "Claude Code conversation mode" "copy the \"hooks\" block from settings.json.example into settings.json"
 

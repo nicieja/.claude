@@ -25,6 +25,7 @@ impossible. Add a row here when a rule gets its mechanism.
 | A comment or message posted under my account ends with the signature line | `AGENTS.md`, "When to act and when to confirm" | `bin/hooks/outward_guard.py`, a pre-tool hook in Claude Code and Codex |
 | Merges, stacked merges included, approving or change-requesting reviews, and force pushes wait for my OK | `AGENTS.md`, "When to act and when to confirm" | `bin/hooks/outward_guard.py` |
 | A PR description stays under 600 words and leaves out my name, private decision cites, local paths and report marks | `AGENTS.md`, "Write PRs for a reader who wasn't there" | `bin/hooks/outward_guard.py` on `gh pr create` and `gh pr edit`, plus the project's `context/<project>/checks/pr-description` when it exists |
+| A pushed branch doesn't add a comment or lint suppression that `/code-uncomment` hasn't ruled on | `skills/code-uncomment/SKILL.md`, Step 6 | `bin/hooks/comment_gate.py`, a pre-tool hook in Claude Code and Codex |
 | Each hook does what its docstring says, on the cases in its test table | This file | `bin/hooks/test_hooks.py`, which `bin/check` runs |
 | A compose note in `context/<project>/resolutions.md` applies whenever its project skill runs, and a personal note whenever my skill runs | `AGENTS.md`, "Project skills take precedence" | `bin/hooks/compose_notes.py`, which adds the notes at session start, after `/compact`, and when the skill loads |
 | In conversation mode, every reply is short | `commands/conversation.md` | `bin/hooks/conversation_mode.py`, which repeats the rules on every prompt while the mode is on |
@@ -43,6 +44,10 @@ impossible. Add a row here when a rule gets its mechanism.
   it from `~/.codex/hooks.json`, a symlink to `codex/hooks.json`, after you trust
   it with `/hooks`, and again after each change to the file. Cursor has no hook yet, so the prose rule is its only
   guard.
+- **The comment gate** runs before each Bash call, from the same `hooks`
+  block and from `codex/hooks.json`. It compares the branch with its merge base
+  on the default branch, and passes a comment whose hash is in
+  `~/.cache/agent-uncomment/<repo>`, which `/code-uncomment` writes when it ends.
 - **The compose-notes hook** runs in Claude Code on SessionStart,
   UserPromptExpansion, and PostToolUse for the Skill tool, from the same
   `hooks` block. Codex runs it on SessionStart only, from `codex/hooks.json`.

@@ -1,5 +1,5 @@
 {
-  "description": "Signature and always-OK guard for posts made under the user's account, the compose notes for a repo's own skills, and a phone ping at the end of each turn. See ~/.claude/AGENTS.md and README.md.",
+  "description": "Signature and always-OK guard for posts made under the user's account, the comment gate on pushes, the compose notes for a repo's own skills, and a phone ping at the end of each turn. See ~/.claude/AGENTS.md and README.md.",
   "hooks": {
     "PreToolUse": [
       {
@@ -18,6 +18,11 @@
           {
             "type": "command",
             "command": "python3 ~/.claude/bin/hooks/outward_guard.py --agent codex",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/bin/hooks/comment_gate.py",
             "timeout": 30
           }
         ]
