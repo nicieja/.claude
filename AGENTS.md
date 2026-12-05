@@ -4,7 +4,7 @@ I have a library of skills and commands, and it only helps when it gets used. **
 
 ### When to suggest instead
 
-Some skills take my time or run at scale: `/idea-challenge`, `/idea-spec`, `/market-rehearse`, `/code-refactor`, `/work-triage`, `/work-firefight`, `/work-bootstrap`, `/work-create-loop`, and `/self-heal` over the whole library. For these, suggest in one line and wait for my yes, unless I already asked for the workflow in my own words.
+Some skills take my time or run at scale: `/idea-challenge`, `/idea-spec`, `/market-rehearse`, `/code-refactor`, `/work-triage`, `/work-firefight`, `/work-bootstrap`, `/work-create-loop`, `/self-ablate`, and `/self-heal` over the whole library. For these, suggest in one line and wait for my yes, unless I already asked for the workflow in my own words.
 
 ### Limits
 
@@ -63,6 +63,7 @@ Some skills use tools that not every agent has, such as scheduling a wake-up or 
 | A firefighting rotation session, with urgent fires, the support backlog, the dead job queue, and Sentry triage | `/work-firefight` |
 | Self-improvement, "what did we learn this session, update the skills" | `/self-improve` |
 | Skill/command/agent prompts gone patchy from piecemeal edits; consolidating the library, or a project's context layer | `/self-heal` |
+| Agent-facing text (AGENTS.md, skills, rules, spec docs) to convert into checks, or to measure by ablation for whether it changes what agents do | `/self-ablate` |
 
 Run or suggest only the skills in this table, or ones I invoked this session.
 
@@ -74,7 +75,7 @@ Repos I work in may have their own skills (`skills/`, `.claude/skills/`, `.agent
 - **Remember my answer** in `~/.claude/context/<project>/resolutions.md` and follow it silently on later runs. `<project>` is the repo's directory name.
 - **A compose note applies whenever its project skill runs.** Its line reads `- <my skill> → compose: project:<name>; <note> (<date>)`, in the format of `context.example/resolutions.md`. Apply the note each time `<name>` runs, whether I typed it, the Skill tool loaded it, or another skill ran it as a step. Where that skill waits for me to ask, the note is the ask. A line `- <my skill> → personal; <note> (<date>)` works the same way for my own skill: apply the note each time it runs in that project. In Claude Code and Codex, `bin/hooks/compose_notes.py` adds the notes to your context. Elsewhere, read `resolutions.md` at the start of a task.
 - **Unattended runs never guess.** No recorded resolution → skip that piece of work, note the conflict in the run report, and leave the decision for an interactive session.
-- **Never edit a project's skills, agent docs, tasks, or automations.** Read and invoke them only. Improvements to a project's workflow are proposals to its owners, not edits from me.
+- **Never edit a project's skills, agent docs, tasks, or automations.** Read and invoke them only. Improvements to a project's workflow are proposals to its owners, not edits from me. `/self-ablate` is the one exception: it edits them on a branch, and its PR is the proposal.
 
 # The context layer
 
