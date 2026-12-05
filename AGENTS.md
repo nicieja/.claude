@@ -36,6 +36,7 @@ Some skills use tools that not every agent has, such as scheduling a wake-up or 
 | An epic, feature, or plan to break into stories or milestones that each deliver value | `/idea-slice` |
 | Building a feature or a slice of code from a plan, a spec, or a request | `/code-build` |
 | Reviewing a meaty code change before merge, mine or a teammate's, a second opinion on a diff (correctness, security, performance) | `/pr-review` |
+| A PR to digest before reviewing it, or many PRs to get through, as a guide of explained sections with the core of the change first | `/pr-guide` |
 | A finished branch to publish as a PR | `/pr-open` |
 | My own open PR whose CI, bot reviews, or review threads need work to reach ready-to-merge, or my branch that lacks a PR or CI and needs rounds of local review | `/pr-babysit` |
 | Test strategy, what to test, missing coverage, flaky tests | `/test-design` |

@@ -38,6 +38,7 @@ Load `review-guide.md` (next to this file) every run. It is the standard the che
 - Working code that needs restructuring → `/simplify`, or `/code-refactor` across many files.
 - A design that needs grilling before code exists → `/idea-challenge`, or `/idea-primitive` for the concept underneath.
 - The tests a change added past what its behavior needs → `/test-prune`.
+- A guide to read the diff by, before reviewing it → `/pr-guide`.
 
 ## Instructions
 
