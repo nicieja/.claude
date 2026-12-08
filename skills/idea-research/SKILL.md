@@ -72,13 +72,24 @@ List the claims the answer rests on. For each one, record:
 - Whether you can derive or test it yourself. Arithmetic, a small script in
   the scratchpad, reading the code, and a first-principles argument all count.
 
-Mark each claim **derived**, **tested**, **unsupported**, or **refuted**. A
-claim that many sources repeat and none support is unsupported.
+Mark each claim with one label:
+
+- **derived**: you reasoned it out yourself.
+- **tested**: you checked it yourself.
+- **sourced**: someone else measured it, and you read their study or dataset
+  in full. Check that the method supports the claim. Look at the sample and at
+  whether the design shows correlation or cause. Look for what the authors
+  didn't control for, and note any limits in the claims table.
+- **unsupported**: nothing you could check backs it. A claim you saw only in a
+  snippet or a summary is unsupported, and so is one that many sources repeat
+  and none support.
+- **refuted**: the evidence shows it's false.
 
 ### Step 4: Reason it out
 
-Build the answer from the derived and tested claims plus your own reasoning.
-Leave unsupported claims out of the chain of reasoning. At each point where
+Build the answer from the derived, tested, and sourced claims plus your own
+reasoning. A sourced claim weighs less than one you derived or tested. Leave
+unsupported claims out of the chain of reasoning. At each point where
 you disagree with the consensus, state whether you found a flaw in it or
 missed something. Add the evidence that would tell the two apart.
 
