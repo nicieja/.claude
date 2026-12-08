@@ -1,5 +1,5 @@
 ---
-name: research
+name: idea-research
 version: 1.0.0
 description: |
   Research a question exhaustively on the web, and treat each claim found as
@@ -31,9 +31,9 @@ with.
 
 ## Arguments
 
-- `/research <question>`: the question or problem, in words.
-- `/research <path>`: a file that states the problem, such as a plan or a doc.
-- `/research` with no arguments: ask once, "What should I research?", and wait.
+- `/idea-research <question>`: the question or problem, in words.
+- `/idea-research <path>`: a file that states the problem, such as a plan or a doc.
+- `/idea-research` with no arguments: ask once, "What should I research?", and wait.
 
 ## Cases for another skill
 

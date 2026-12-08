@@ -31,7 +31,7 @@ Some skills use tools that not every agent has, such as scheduling a wake-up or 
 | "What would the platonic ideal of this look like?", ambition gap, stretching a plan | `/idea-moonshot` |
 | Designing or reviewing a new module, resource, or abstraction, naming a concept, a technology choice, coupling concerns | `/idea-primitive` |
 | A design or behavior question that running something would answer, such as which layout or whether it's fast enough | `/idea-prototype` |
-| A question to research on the web whose answer must be reasoned out instead of copied out of the sources, such as "research X" or "dig into whether Y" | `/research` |
+| A question to research on the web whose answer must be reasoned out instead of copied out of the sources, such as "research X" or "dig into whether Y" | `/idea-research` |
 | A vague goal, or a build / rank / launch / kill call that needs a measurable target and one recommendation | `/idea-goal` |
 | A plan, spec, brief, PR, or existing code whose requirements need an owner, or "where did this requirement come from?" | `/trace-requirement` |
 | An epic, feature, or plan to break into stories or milestones that each deliver value | `/idea-slice` |
