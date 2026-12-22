@@ -44,8 +44,6 @@ Look up what you can ask for, and what the agent runs when you do.
 You don't need these names. Say what you want done, and the agent picks the skill and
 tells you which one it's starting. To pick one yourself, type its name after a slash. The
 linked skill lists the options it takes.
-
-In this text, "I" and "me" are the person running the agent, so that's you.
 """
 
 

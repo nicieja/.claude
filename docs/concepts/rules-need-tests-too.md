@@ -1,10 +1,8 @@
-# The rules are on trial
-
-This page explains how the library finds out which of its own rules help. Read it if your rules file only ever grows.
+# Rules need tests too
 
 Every rule takes up part of an agent's attention in every session, whether it helps or not. Rules written months apart start to contradict each other. And few people delete one, because nobody can say which ones matter.
 
-I treat a rule like any other claim. It has to show that it does something.
+A rule is a claim like any other, so you can test it.
 
 ## First, turn rules into checks
 
@@ -44,7 +42,7 @@ The agent then deletes the text that only the losing sets had. It works on a bra
 
 A second check runs after each commit to this library, once you [turn on the git hooks](../guides/finish-setup.md#check-each-commit). When a passage describes a skill or a script, and the commit changed either one, a model reads the two side by side. It says whether they disagree, and quotes both.
 
-In a trial with 20 planted contradictions, it caught 18 or 19 in each of three runs. It has already found eight real ones in this library. A warning doesn't block the commit, because deciding which file is right takes a person.
+In a trial with 20 planted contradictions, it caught 18 or 19 in each of three runs. It has already found eight real ones in this library. It runs after the commit and never blocks one. Each warning quotes both files, and you say which one is wrong.
 
 It caught one in these docs. A page said to update the skills list after a change to a skill's arguments, and the list had stopped using them.
 

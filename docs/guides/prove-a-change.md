@@ -2,7 +2,7 @@
 
 At the end of this guide, you know whether a change does what it should, and which parts of that are still a guess.
 
-Say what you want in your own words, because the agent picks the skill by what you ask for. It doesn't edit your code while it proves something. When it breaks code on purpose, it does that in a separate copy. ["Done" needs proof](../concepts/proof.md) explains the idea behind the report.
+The agent doesn't edit your code while it proves something. When it breaks code on purpose, it does that in a separate copy. ["Done" needs proof](../concepts/proof.md) explains the idea behind the report.
 
 ## Before you start
 

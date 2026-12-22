@@ -2,7 +2,7 @@
 
 At the end of this guide, the library follows your rules and has the skills you want, in a fork that can still merge updates.
 
-Agents read "I" and "me" in the rules as you, so change whatever you don't agree with.
+These are one person's rules, so change whatever you don't agree with.
 
 ## Point it at your own fork
 

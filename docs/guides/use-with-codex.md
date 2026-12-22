@@ -23,7 +23,7 @@ Codex doesn't run a hook until you say you trust it. Start Codex, type `/hooks`,
 
 ## Decide on phone pings
 
-`hooks.json` also pings your phone at the end of each turn, because Codex has no event for an idle session. The hook needs a topic, and fails on every turn without one. [Create the topic](finish-setup.md#get-a-ping-on-your-phone), or delete the `Stop` entry from `~/.claude/codex/hooks.json`.
+`hooks.json` also pings your phone at the end of each turn, because Codex has no event for an idle session. [Create the topic](finish-setup.md#get-a-ping-on-your-phone) first, or delete the `Stop` entry from `~/.claude/codex/hooks.json`.
 
 ## Optional: add the rules to Cursor
 

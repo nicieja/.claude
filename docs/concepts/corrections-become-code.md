@@ -1,7 +1,5 @@
 # Corrections become code
 
-This page explains where a correction goes, so that you don't have to give it twice. Read it if you keep telling agents the same thing.
-
 What you say in chat lasts until the session ends. You can write it down as a rule, but a rule works only when an agent reads it and follows it. When an agent skips it, nothing fails, and you find out in review.
 
 So when I correct an agent, it fixes the mistake, and then it has to stop the mistake from coming back.
@@ -34,11 +32,11 @@ has none of it, so say what changed and why, with each reason explained.
   repeated tables, file inventories and run logs.
 ```
 
-The agent gets this before the description is posted, so it can rewrite it and try again. That's level 1 on the list, for the commands that the hook knows.
+The agent gets this before the description is posted, so it can rewrite it and try again. That's level 2 on the list, a check whose error says the fix.
 
 The hook counts the words and spots the private paths. Whether a reason is any good takes judgment, so that part stays a written rule in [`AGENTS.md`](../../AGENTS.md).
 
-Prose works the same way. When an agent edits a Markdown file, [a linter](../guides/finish-setup.md#lint-your-prose) flags phrases that sound machine-written, and the agent rewrites them in the same turn.
+Prose works the same way. When Claude edits a Markdown file, [a linter](../guides/finish-setup.md#lint-your-prose) flags phrases that sound machine-written, and Claude rewrites them in the same turn.
 
 ## A repeat moves up a level
 
@@ -69,7 +67,7 @@ A check that proves useful can move into the repo, where it covers everyone. Tha
 
 My review is the last layer, and it isn't the main one. When I correct something there, a stronger layer needs a new check.
 
-Some rules can't become code, because following them takes judgment. Those stay in prose, and [they have to show that they help](rules-on-trial.md).
+Some rules can't become code, because following them takes judgment. Those stay in prose, and [you can test whether they help](rules-need-tests-too.md).
 
 ## See also
 

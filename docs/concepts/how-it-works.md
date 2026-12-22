@@ -1,8 +1,6 @@
 # How it works
 
-This page explains what an agent loads and when, and which rule it follows when two disagree. Read it when an agent does something you didn't expect.
-
-The library is a set of text files and a few scripts. The files tell an agent how to work, and the scripts stop it when it goes too far. There is no background process. A script runs when a session you opened calls it, or on a commit in `~/.claude`.
+The library is a set of text files and a few scripts. The files tell an agent how to work, and the scripts refuse a few actions outright, such as a merge or an unsigned comment. There is no background process. A script runs when a session you opened calls it, or on a commit in `~/.claude`.
 
 The rules are written once, in `AGENTS.md`, which most coding agents read. The hooks run in Claude Code and Codex.
 
@@ -16,7 +14,7 @@ The rules are written once, in `AGENTS.md`, which most coding agents read. The h
 | `context/<project>/` | When a skill needs one of its files. The notes you've recorded for a skill load at the start of a session, and again when that skill runs |
 | [Hooks](../reference/guards.md) | Before each shell command and connected tool, and at a few other points |
 
-A change to the rules applies from the next session, and a change to a skill applies right away. The rules say "I" and "me", and an agent reads that as the person whose machine it's on. In your install, that's you.
+A change to the rules applies from the next session, and a change to a skill applies right away.
 
 ## The trigger map
 
@@ -73,7 +71,7 @@ The change was left uncommitted. To push it, the agent asks first.
 
 ## See also
 
-- [Corrections become code](corrections-become-code.md): why the library relies on scripts more than on rules.
+- [Corrections become code](corrections-become-code.md): why a check is stronger than a written rule.
 - [Skills and commands](../reference/skills.md): what you can ask for.
 - [What enforces each rule](../reference/enforcement.md): which rules have a script behind them.
 - [Set up a project](../guides/set-up-a-project.md): the notes in `context/`, and how to write them.

@@ -2,7 +2,7 @@
 
 At the end of this guide, you know whether your rules made a difference on one or two real tasks. You also have a branch without the text that didn't.
 
-This works on any repo with an `AGENTS.md`, a `CLAUDE.md`, or skills of its own. [The rules are on trial](../concepts/rules-on-trial.md) explains the method.
+This works on any repo with an `AGENTS.md`, a `CLAUDE.md`, or skills of its own. [Rules need tests too](../concepts/rules-need-tests-too.md) explains the method.
 
 ## Before you start
 
@@ -24,7 +24,7 @@ The agent sorts each rule and shows you the table. It proves each new check by b
 ## Start the experiment
 
 ```text
-Test which of the rules in AGENTS.md change what agents do. Show me the plan before you run it.
+Test whether the rules in AGENTS.md change what agents do. Show me the plan before you run it.
 ```
 
 Keep the second sentence. Without it, the agent shows you the plan and starts.

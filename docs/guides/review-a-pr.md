@@ -2,7 +2,7 @@
 
 At the end of this guide, you know what a pull request does and what's wrong with it. To find out whether it works, [prove it](prove-a-change.md) as well.
 
-Each step starts with a sentence from you. Use your own words, because the agent picks the skill by what you ask for. The steps leave your code and the pull request as they are, and posting a review is up to you.
+The steps leave your code and the pull request as they are, and posting a review is up to you.
 
 ## Before you start
 

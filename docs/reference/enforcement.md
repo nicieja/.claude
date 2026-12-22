@@ -3,8 +3,7 @@
 Look up which script or hook enforces a rule, and where the rule is written.
 
 A rule in prose works only when an agent reads it and follows it. These rules
-also have a mechanism that fails when someone breaks them, whichever agent or
-person did it. Rules without a mechanism stay in `AGENTS.md` and the skills,
+also have a script or a hook behind them, which the last column names. Rules without a mechanism stay in `AGENTS.md` and the skills,
 and aren't listed here.
 
 When a correction recurs, `/self-improve` moves its rule up a level: from prose
@@ -30,7 +29,7 @@ impossible. Add a row here when a rule gets its mechanism.
 | Merges, stacked merges included, approving or change-requesting reviews, and force pushes wait for my OK | `AGENTS.md`, "When to act and when to confirm" | `bin/hooks/outward_guard.py` |
 | A PR description stays under 600 words and leaves out my name, private decision cites, local paths and report marks | `AGENTS.md`, "Write PRs for a reader who wasn't there" | `bin/hooks/outward_guard.py` on `gh pr create` and `gh pr edit`, plus the project's `context/<project>/checks/pr-description` when it exists |
 | A pushed branch doesn't add a comment or lint suppression that `/code-uncomment` hasn't ruled on | `skills/code-uncomment/SKILL.md`, Step 6 | `bin/hooks/comment_gate.py`, a pre-tool hook in Claude Code and Codex |
-| Each hook with a test table does what its docstring says, on those cases | This file | `bin/hooks/test_hooks.py`, which `bin/check` runs |
+| The outward guard, the comment gate, the compose notes, and the phone ping pass their test cases | This file | `bin/hooks/test_hooks.py`, which `bin/check` runs |
 | A compose note in `context/<project>/resolutions.md` applies whenever its project skill runs, and a personal note whenever my skill runs | `AGENTS.md`, "Project skills take precedence" | `bin/hooks/compose_notes.py`, which adds the notes at session start, after `/compact`, and when the skill loads |
 | In conversation mode, every reply is short | `commands/conversation.md` | `bin/hooks/conversation_mode.py`, which repeats the rules on every prompt while the mode is on |
 | A docs page has the headings its type's template requires, at a length within the type's limits, and its relative links resolve | `skills/docs-write/SKILL.md`, Steps 4 and 5 | `skills/docs-write/check-page.py`, which `/docs-write` runs. In a project, `context/<project>/checks/docs-pages` runs it when that check exists |
@@ -58,7 +57,7 @@ impossible. Add a row here when a rule gets its mechanism.
 - **The outward guard** is configured per tool. Claude Code loads it from
   `settings.json`, whose `hooks` block is in `settings.json.example`. Codex loads
   it from `~/.codex/hooks.json`, a symlink to `codex/hooks.json`, after you trust
-  it with `/hooks`, and again after each change to the file. Cursor has no hook, and follows the prose rule.
+  it with `/hooks`, and again after each change to the file.
 - **The comment gate** runs before each Bash call, from the same `hooks`
   block and from `codex/hooks.json`. It compares the branch with its merge base
   on the default branch, and passes a comment whose hash is in
@@ -66,7 +65,7 @@ impossible. Add a row here when a rule gets its mechanism.
 - **The compose-notes hook** runs in Claude Code on SessionStart,
   UserPromptExpansion, and PostToolUse for the Skill tool, from the same
   `hooks` block. Codex runs it on SessionStart only, from `codex/hooks.json`.
-  Cursor has no hook. There, the AGENTS.md rule is the only guide. A line it can't
+  A line it can't
   parse goes into the context at session start, for the agent to quote to me.
 - **The conversation-mode hook** runs in Claude Code only, from the same
   `hooks` block. `/conversation` turns the mode on or off for one session, and

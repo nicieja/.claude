@@ -2,7 +2,7 @@
 
 At the end of this guide, a mistake that agents keep making has the strongest guard that works, and the copies in your code are fixed.
 
-[Corrections become code](../concepts/corrections-become-code.md) explains why a written rule is the last resort. The sentences here are examples, so use your own words.
+[Corrections become code](../concepts/corrections-become-code.md) explains why a written rule is the last resort.
 
 ## Before you start
 

@@ -1,8 +1,6 @@
 # Then you can leave
 
-This page explains what an agent may do while you're away, and how you check it afterwards. Read it before you leave one running overnight.
-
-Everything else in this library exists for this. If agents prove their work, and their mistakes don't come back, you don't have to read every turn. What's left is to know when a run ends and what it may touch, and to see what it decided for you.
+If agents prove their work, and their mistakes don't come back, you don't have to read every turn. What's left is to know when a run ends and what it may touch, and to see what it decided for you.
 
 ## Undo sets the limit
 
@@ -13,11 +11,11 @@ The rules sort each action by how hard it is to take back:
 | A change on your machine that one command undoes | Makes it, then reports |
 | A local change that is hard to undo, such as a history rewrite | Asks first |
 | Something other people see, such as a push or a comment | Follows a short list of what's allowed |
-| A merge, a deploy, a force push, or a change in production | Waits for you, always |
+| A merge, a deploy, a force push, or a change in production | Waits for you |
 
 When the work changed your files, the report ends with the command that undoes it. Comments on your own pull requests go out without asking, and each one says that an agent wrote it.
 
-A hook backs up the last row. It refuses the usual commands for a merge, a force push, or an approval, whatever the agent decided. For pushes and deploys, add [branch protection and permission rules](../reference/guards.md#cover-the-rest).
+A hook backs this up. It refuses the usual commands for a merge, a force push, or an approval, whatever the agent decided. For pushes and deploys, add [branch protection and permission rules](../reference/guards.md#cover-the-rest).
 
 ## A finish condition that can fail
 
@@ -37,7 +35,7 @@ Once you've stepped away, it picks an option that can be reversed. That holds un
 
 ## A log that someone else checks
 
-The agent writes one row for each decision, with the reason and a pointer to the evidence. This is a row from a run in a sample repo, where I asked for tests and left. It's shortened:
+The agent writes one row for each decision, with the reason and a pointer to the evidence. This is a row from a run in a sample repo, where I asked for tests and left:
 
 ```text
 phase     scope
@@ -57,15 +55,15 @@ In the same run, every test passed, and the second agent still found three that 
 - a3bba34: three tests were too weak to catch some bugs. Fixed in 139d416.
 ```
 
-Each flag starts with the commit or the row that it's about. Read those first, and open the rest of the log when one of them worries you.
+Read the flags first, and open the rest of the log when one of them worries you.
 
 ## Work that takes days
 
 Some work has more items than one session can hold, such as 20 pull requests to get ready. A loop works through them one wake at a time.
 
 - **It keeps little of its own.** On each wake, it reads the state of every item from the code host and your tracker. A ledger has only what those don't record, such as your answers. After a crash, you start the loop again with the same command.
-- **It doesn't post twice.** The loop records each post in the ledger before it sends it, and never sends a recorded one again.
-- **Only one session runs it.** The loop takes a lock, and a second session that tries to start it stops while the lock is fresh.
+- **A ledger guards against double posts.** The loop records each post before it sends it, and skips one that's already there.
+- **A lock keeps a second session out.** Another session that tries to start the loop stops while the lock is fresh.
 - **Its rules come from counts.** Before the loop is written, an agent looks at the last 10 to 20 finished items and counts what held them up. A rule without a count is marked as a guess.
 - **A question doesn't stop the rest.** It pauses only the items that depend on the answer. When only questions are left, the loop stops.
 

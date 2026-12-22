@@ -39,7 +39,7 @@ To cover another tool, add its name to `POSTING_TOOLS` in the outward guard.
 
 ## The guard can't read it
 
-The guard refuses what it can't check. The agent has to send the same post in a form that the guard can read.
+The guard refuses a post whose text it can't read. The agent has to send the same post in a form that the guard can read.
 
 | The message says | What fixes it |
 | --- | --- |
@@ -68,7 +68,7 @@ A project can add words of its own with a check at `context/<project>/checks/pr-
 
 ## The branch adds comments nobody reviewed
 
-The message says that the branch adds comment or suppression lines that `/code-uncomment` hasn't ruled on. It stops a push or a new PR until [`/code-uncomment`](skills.md#code-uncomment) has read them.
+The message says that the branch adds comment or suppression lines that `/code-uncomment` hasn't ruled on. It covers whole comment lines, in the languages that the script lists. It stops a push or a new PR until [`/code-uncomment`](skills.md#code-uncomment) has read them.
 
 The agent runs that skill and commits what it leaves before it pushes again. The skill also records the comments it kept, and those pass from then on. A push of the default branch isn't checked.
 

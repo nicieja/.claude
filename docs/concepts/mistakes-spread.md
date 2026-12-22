@@ -1,7 +1,5 @@
 # Mistakes spread as fast as the work
 
-This page explains why one bad line in a repo turns into many, and how the library stops that. Read it if agents write a lot of your code.
-
 I once let my agents work on top of an experiment. By the time I noticed that the design was more than I needed, they had built a lot on it. Taking it out again was a project of its own.
 
 Nobody told them to do that. They read the code, and the code said that this is how things are done.
@@ -40,7 +38,7 @@ Agents add more than you ask for, and each addition is one more thing to copy. A
 | A comment, unless it's on a short list, such as a license or a limit that an outside API sets | It's deleted. An explanation of your own code goes too, and the code gets a clearer name |
 | A test that checks the framework, or repeats another test | It's deleted |
 
-A hook backs this up for comments. When a branch adds one that hasn't been reviewed, the hook refuses the push.
+A hook backs this up for comments. When a branch adds a comment line that hasn't been reviewed, the hook refuses the push.
 
 A silent guard is worse than no guard. It turns a crash with a clear message into a wrong number that nobody notices.
 

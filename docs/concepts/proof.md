@@ -1,8 +1,6 @@
 # "Done" needs proof
 
-This page explains what an agent has to show before it says that a change works. Read it to judge a report, or to see why an agent spends time breaking its own code.
-
-An agent sounds just as sure when it only read the code as when it ran it. Its tests can mislead you too, because it may have written them to match what it built. So the agent has to prove a change by running it, and its report shows how far that proof got.
+An agent sounds just as sure when it only read the code as when it ran it. Its tests can mislead you too, because it may have written them to match what it built. So the skills have the agent prove a change by running it, and its report shows how far that proof got.
 
 You don't always have to ask. An agent does this before it opens a pull request. When it builds something, it also checks the result that a user would get, in the cheapest place that shows it.
 

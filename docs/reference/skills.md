@@ -8,8 +8,6 @@ You don't need these names. Say what you want done, and the agent picks the skil
 tells you which one it's starting. To pick one yourself, type its name after a slash. The
 linked skill lists the options it takes.
 
-In this text, "I" and "me" are the person running the agent, so that's you.
-
 | Section | Skills |
 | --- | --- |
 | Improve this library | [self-ablate](#self-ablate), [self-heal](#self-heal), [self-improve](#self-improve) |

@@ -1,7 +1,5 @@
 # Documentation
 
-These pages cover a library of skills, rules, and hooks for Claude Code and Codex. Start with an idea, a job, or a name you want to look up. On the pages about ideas, "I" is the person who wrote the library.
-
 To try it first, [get a first result](guides/quickstart.md). Before you install, read [what it changes on your machine](reference/what-it-changes.md).
 
 ## Understand the ideas
@@ -11,7 +9,7 @@ To try it first, [get a first result](guides/quickstart.md). Before you install,
 | [Corrections become code](concepts/corrections-become-code.md) | How do I stop giving the same correction? |
 | ["Done" needs proof](concepts/proof.md) | When can I believe that a change works? |
 | [Mistakes spread as fast as the work](concepts/mistakes-spread.md) | Why do agents repeat my worst code? |
-| [The rules are on trial](concepts/rules-on-trial.md) | Which of my rules make a difference? |
+| [Rules need tests too](concepts/rules-need-tests-too.md) | Do my rules make a difference? |
 | [Your project comes first](concepts/your-project-first.md) | What if my repo has its own skills? |
 | [Then you can leave](concepts/leaving.md) | What happens while I'm away? |
 | [How it works](concepts/how-it-works.md) | What loads when, and which rule takes precedence? |
@@ -22,7 +20,7 @@ To try it first, [get a first result](guides/quickstart.md). Before you install,
 | --- | --- |
 | [Prove a change](guides/prove-a-change.md) | Find out whether it works, and what is still a guess |
 | [Stop a repeated mistake](guides/stop-a-repeated-mistake.md) | Turn a correction into a check, and fix the copies |
-| [Test your rules](guides/test-your-rules.md) | Find the rules that don't change anything |
+| [Test your rules](guides/test-your-rules.md) | Find out whether your rules change anything |
 | [Run without you](guides/run-unattended.md) | Step away from a task, or run a loop for days |
 | [Set up a project](guides/set-up-a-project.md) | Tell agents how one of your repos works |
 | [From an idea to a pull request](guides/from-idea-to-pr.md) | Plan, build, publish, and get to ready-to-merge |

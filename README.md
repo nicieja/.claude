@@ -7,9 +7,9 @@ You can only walk away from work you trust. A better prompt won't get you there,
 - **[Corrections become code](docs/concepts/corrections-become-code.md).** A hook or a check stops the mistake next time. A written rule is the last resort.
 - **["Done" needs proof](docs/concepts/proof.md).** The agent has to run something that could show it's wrong.
 - **[Mistakes spread as fast as the work](docs/concepts/mistakes-spread.md).** A bad pattern gets fixed at its source, and agents with a copy in an open pull request are told to fix it.
-- **[The rules are on trial](docs/concepts/rules-on-trial.md).** You can test whether a rule changes anything, and delete it if it doesn't.
+- **[Rules need tests too](docs/concepts/rules-need-tests-too.md).** You can run the same task with and without your rules, and delete the ones that don't help.
 - **[Your project comes first](docs/concepts/your-project-first.md).** An agent asks before it uses my skill over one your repo already has.
-- **[Then you can leave](docs/concepts/leaving.md).** You come back to finished work and the command that undoes it, with a log of what was decided.
+- **[Then you can leave](docs/concepts/leaving.md).** You come back to the work and a log of what was decided, with the command that undoes it.
 
 ## Set up
 
@@ -61,7 +61,7 @@ Start a new session in one of your repos, and ask in your own words. You don't h
 - "You keep making this mistake. Make sure it can't happen again." You get [the strongest fix that works](docs/guides/stop-a-repeated-mistake.md), a check where one is possible.
 - "I'm stepping away. Keep going until the import tests pass and a draft PR is open." You get [the work, and a log to read](docs/guides/run-unattended.md).
 
-The rules say "I" and "me", and agents take that to mean you. Read "When to act and when to confirm" in [`AGENTS.md`](AGENTS.md) first, and [change what you don't agree with](docs/guides/make-it-yours.md).
+Read "When to act and when to confirm" in [`AGENTS.md`](AGENTS.md) first, and [change what you don't agree with](docs/guides/make-it-yours.md).
 
 ## Find your way around
 

@@ -2,7 +2,7 @@
 
 At the end of this guide, a rough idea is a tested change in a pull request with passing CI and an answer to each review comment.
 
-Each step starts with a sentence from you and stops with a report. The sentences here are examples. Use your own words, because the agent picks the skill by what you ask for. You can start at any step. To review someone else's work, see [Review a pull request](review-a-pr.md).
+Each step starts with a sentence from you and stops with a report. Use your own words, and the agent picks the skill. You can start at any step. To review someone else's work, see [Review a pull request](review-a-pr.md).
 
 ## Before you start
 
@@ -69,7 +69,7 @@ Remove the tests this branch doesn't need.
 ```
 [Mistakes spread as fast as the work](../concepts/mistakes-spread.md#cut-the-extras) explains why the extras matter.
 
-A hook backs this up. It refuses a push with new comments that haven't been reviewed, and tells the agent to review them first.
+A hook backs this up. It refuses a push with new comment lines that haven't been reviewed, and tells the agent to review them first.
 
 ## Open the pull request
 

@@ -1,7 +1,5 @@
 # Your project comes first
 
-This page explains what happens when your repo has skills of its own, and where the library keeps what it learns about your work. Read it before you use the library in a team's repo.
-
 A repo's own skills say how that team works. Mine can't know that, so they're the fallback. The library is built to give way without being told to in each session.
 
 ## When two skills do the same job
@@ -53,7 +51,7 @@ Until then, it reads each gap as the riskier case. When nobody rated a path, you
 
 Agents read a project's skills and agent docs, and they don't edit them. An improvement goes to the owners as a proposal.
 
-[The experiment on the rules](rules-on-trial.md) is an exception, and it runs only when you say so. It edits a project's agent docs on a branch, and its pull request is the proposal.
+[The experiment on the rules](rules-need-tests-too.md) is an exception, and it runs only when you say so. It edits a project's agent docs on a branch, and its pull request is the proposal.
 
 ## See also
 

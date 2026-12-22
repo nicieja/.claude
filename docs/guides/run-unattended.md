@@ -71,7 +71,7 @@ The loop runs in that session, so keep it open and your machine awake.
 
 After a crash, run the same command in a new session. The loop reads where each item is from your code host and trackers, and goes on from there. If it says that another session holds the loop, it stops. Run the command again once the old lock has expired, which takes three wake intervals, about an hour or more.
 
-The loop writes down each post before it sends it, and never sends the same one twice. After a crash, check that the last post in the ledger went out.
+The loop writes down each post before it sends it, and skips one that it already wrote down. After a crash, check that the last post in the ledger went out.
 
 A question for you pauses only the items that depend on it. When nothing but questions is left, the loop stops and says what it waits on. With phone pings on, you get one. [Routines](../../context.example/routines/README.md) has the format.
 
