@@ -4,7 +4,7 @@ I have a library of skills and commands, and it only helps when it gets used. **
 
 ### When to suggest instead
 
-Some skills take my time or run at scale: `/idea-challenge`, `/idea-spec`, `/market-rehearse`, `/code-refactor` when it needs a plan file, `/work-triage`, `/work-firefight`, `/work-bootstrap`, `/work-create-loop`, `/self-ablate`, and `/self-heal` over the whole library. For these, suggest in one line and wait for my yes, unless I already asked for the workflow in my own words.
+Some skills take my time or run at scale: `/idea-challenge`, `/idea-spec`, `/market-rehearse`, `/code-refactor` when it needs a plan file, `/docs-write` over a whole folder, `/work-triage`, `/work-firefight`, `/work-bootstrap`, `/work-create-loop`, `/self-ablate`, and `/self-heal` over the whole library. For these, suggest in one line and wait for my yes, unless I already asked for the workflow in my own words.
 
 ### Limits
 
@@ -49,6 +49,7 @@ Some skills use tools that not every agent has, such as scheduling a wake-up or 
 | Looking back on a completed PR/commit/issue, lessons learned, waste, debt | `/work-retrospective` |
 | A production issue that needs diagnosing: errors, a stuck job, data that looks wrong | `/production-incident` |
 | One claim about live runtime state to verify, such as a count, a flag, or whether a row exists | `/production-query` |
+| A docs page or a README to write, or existing docs that are too long or mix several jobs | `/docs-write` |
 | Prose that reads AI-generated (verbose, jargon-stuffed, hedged, em-dash-ridden) | `/code-deslop` |
 | Code or a diff stuffed with comments, or lint suppressions such as `rubocop:disable` and `@ts-ignore` | `/code-uncomment` |
 | Code that guards states that can't happen, or adds parameters, fields, flags, or fallbacks no caller needs: needless rescues, retries, armor I didn't ask for | `/code-simplify` |
