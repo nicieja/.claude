@@ -2,7 +2,7 @@
 
 At the end of this guide, you know whether your rules made a difference on one or two real tasks. You also have a branch without the text that didn't.
 
-This works on any repo with an `AGENTS.md`, a `CLAUDE.md`, or skills of its own. [The rules are on trial](../concepts/rules-on-trial.md) explains the method and its limits. I haven't published a result from it yet.
+This works on any repo with an `AGENTS.md`, a `CLAUDE.md`, or skills of its own. [The rules are on trial](../concepts/rules-on-trial.md) explains the method.
 
 ## Before you start
 

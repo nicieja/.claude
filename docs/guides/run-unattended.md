@@ -24,7 +24,7 @@ These still wait for you:
 | Deploys, customer messages, and changes to production | The rules in `AGENTS.md`, and your permission settings |
 | Slack messages, and comments on a teammate's PR | The rules, and your permission settings |
 
-Your project's notes tell an agent to stop at the riskiest paths, but only some skills read them. Say in your message what the agent has to leave alone, such as billing or permissions. On GitHub, turn on branch protection.
+Say in your message what the agent has to leave alone, such as billing or permissions. On GitHub, turn on branch protection.
 
 The run needs your machine awake. If Claude Code asks for a permission while you're away, the run waits until you answer, so allow what it needs in your [permission rules](https://code.claude.com/docs/en/permissions) first. [Phone pings](finish-setup.md#get-a-ping-on-your-phone) tell you when that happens.
 
@@ -71,7 +71,7 @@ The loop runs in that session, so keep it open and your machine awake.
 
 After a crash, run the same command in a new session. The loop reads where each item is from your code host and trackers, and goes on from there. If it says that another session holds the loop, it stops. Run the command again once the old lock has expired, which takes three wake intervals, about an hour or more.
 
-The loop writes down each post before it sends it, and never sends the same one twice. A post that was written down just before a crash may never go out.
+The loop writes down each post before it sends it, and never sends the same one twice. After a crash, check that the last post in the ledger went out.
 
 A question for you pauses only the items that depend on it. When nothing but questions is left, the loop stops and says what it waits on. With phone pings on, you get one. [Routines](../../context.example/routines/README.md) has the format.
 

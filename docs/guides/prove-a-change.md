@@ -40,7 +40,7 @@ If the old code passes the same check, the fix is unproven, however good it look
 
 ## Read the report
 
-Start with the answer and its limits. In a small sample repo, the question about retries got this:
+Start with the answer and its limits. In a sample repo, the question about retries got this:
 
 ```text
 On the code in this repo, a retry can't charge an order twice. I measured that

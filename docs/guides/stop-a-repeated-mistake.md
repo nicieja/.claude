@@ -10,7 +10,7 @@ At the end of this guide, a mistake that agents keep making has the strongest gu
 
 ## Say that it's a repeat
 
-An agent should do this after any correction. It can still miss one, so say it in the session where the mistake happened:
+Say it in the session where the mistake happened, and give the mistake in your own words:
 
 ```text
 You keep rewriting a test in the same commit as the code it checks. Make sure it can't happen again.
@@ -41,7 +41,7 @@ To see the change before it's made, add "show me first" to your message.
 Look through my past sessions for corrections I keep repeating, and fix them for good.
 ```
 
-The agent searches your Claude Code sessions from the last 60 days. In the current repo, it also reads the reverts and the review comments on your last 20 pull requests. A mistake counts once it has happened in two sessions or two pull requests. Sessions in Codex and Cursor aren't included.
+The agent searches your Claude Code sessions from the last 60 days. In the current repo, it also reads the reverts and the review comments on your last 20 pull requests. A mistake counts once it has happened in two sessions or two pull requests.
 
 ## Fix the copies in your code
 
@@ -51,7 +51,7 @@ A mistake in code has usually been copied. Point at one instance:
 jobs/receipts.py hides its errors. Find every copy of that mistake, and fix them all.
 ```
 
-The report says which file came first, and which commit spread the mistake. It also lists similar code that was right and stayed. This is part of one from a small sample repo:
+The report says which file came first, and which commit spread the mistake. It also lists similar code that was right and stayed. This is part of one from a sample repo:
 
 ```text
 The mistake was in three files: receipts.py and two copies, refunds.py and

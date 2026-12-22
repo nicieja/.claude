@@ -36,9 +36,9 @@ has none of it, so say what changed and why, with each reason explained.
 
 The agent gets this before the description is posted, so it can rewrite it and try again. That's level 1 on the list, for the commands that the hook knows.
 
-The hook can count words and spot a private path. It can't tell whether a reason is any good. That part is still a written rule in [`AGENTS.md`](../../AGENTS.md), and the two work together.
+The hook counts the words and spots the private paths. Whether a reason is any good takes judgment, so that part stays a written rule in [`AGENTS.md`](../../AGENTS.md).
 
-Prose works the same way. When an agent edits a Markdown file, [a linter](../guides/finish-setup.md#lint-your-prose) flags phrases that sound machine-written, and the agent rewrites them in the same turn. The linter only knows wording. A skill or a person still has to say whether the page helps anyone.
+Prose works the same way. When an agent edits a Markdown file, [a linter](../guides/finish-setup.md#lint-your-prose) flags phrases that sound machine-written, and the agent rewrites them in the same turn.
 
 ## A repeat moves up a level
 
@@ -63,11 +63,11 @@ A check that has only ever passed may be looking at nothing. That's also why [pr
 
 When a mistake belongs to one repo, its check starts out private. It's a script in `~/.claude/context/<project>/checks/`, and the skills that build a change or get it ready to merge run it on the changed files. The repo and its CI don't change, and neither does anything for the team.
 
-It has a weakness. An agent that works outside those skills can skip it. Moving the check into the repo fixes that, and that move is my call. In a team's repo, I propose it in a pull request.
+A check that proves useful can move into the repo, where it covers everyone. That move is my call, and in a team's repo, I propose it in a pull request.
 
 ## What is left for me
 
-My own review is the weakest layer, because I can't read every line. When I correct something in review, that points to a gap in a stronger layer.
+My review is the last layer, and it isn't the main one. When I correct something there, a stronger layer needs a new check.
 
 Some rules can't become code, because following them takes judgment. Those stay in prose, and [they have to show that they help](rules-on-trial.md).
 

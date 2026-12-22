@@ -35,7 +35,7 @@ The refusal gives the agent the exact line. The agent adds it and tries again, w
 | Comments and notes | The tools for Linear, Intercom, and Better Stack that the guard lists by name |
 | Messages | Slack and Gmail tools |
 
-A tool that isn't on this list isn't checked. Add its name to `POSTING_TOOLS` in the outward guard.
+To cover another tool, add its name to `POSTING_TOOLS` in the outward guard.
 
 ## The guard can't read it
 
@@ -72,20 +72,18 @@ The message says that the branch adds comment or suppression lines that `/code-u
 
 The agent runs that skill and commits what it leaves before it pushes again. The skill also records the comments it kept, and those pass from then on. A push of the default branch isn't checked.
 
-## Gaps in the outward guard
+## Cover the rest
 
-The outward guard knows the usual commands and a list of tool names. It doesn't stop these:
+The outward guard stops the usual commands and a list of tools. Use these for what it lets through:
 
-| Allowed | What to use instead |
+| What the guard allows | What stops it |
 | --- | --- |
 | A normal push, to your default branch too | Branch protection on GitHub |
 | Deleting a remote branch or a repository, and a mirror push, which overwrites every branch | Branch protection, and permission rules in Claude Code |
-| A merge through another program such as `curl`, with a flag between `pr` and `merge`, or through a connected tool that isn't on the guard's list | Branch protection on GitHub |
-| Linear's newer tools, such as `MergePullRequest` and `PostComment`. The guard has only the older names | Claude Code's [permission rules](https://code.claude.com/docs/en/permissions) |
+| A merge by another route, such as `curl`, extra flags on `gh`, or a connected tool that isn't on the guard's list | Branch protection on GitHub |
+| Linear's newer tools, such as `MergePullRequest` and `PostComment` | Claude Code's [permission rules](https://code.claude.com/docs/en/permissions) |
 | Deploys, and changes to production | Permission rules, and credentials that the agent doesn't have |
 | A PR description that `gh` fills in from the commits | Reading it yourself |
-
-For these, the agent has only the rule in `AGENTS.md`.
 
 ## Turn a guard off
 
@@ -96,4 +94,4 @@ In the `hooks` block of `~/.claude/settings.json`, delete each command that runs
 | Outward guard | Both that run `outward_guard.py`, one for shell commands and one for connected tools |
 | Comment gate | The one that runs `comment_gate.py`. It's in the same list as the outward guard for shell commands |
 
-The rule in `AGENTS.md` still asks the agent to wait for you. Without the hook, following it is up to the agent.
+The rule in `AGENTS.md` still asks the agent to wait for you.

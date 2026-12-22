@@ -9,12 +9,11 @@ If you followed the steps in the README, skip to [Check that it works](#check-th
 
 ## Before you start
 
-- [Claude Code](https://code.claude.com/docs), installed and signed in.
+- [Claude Code](https://code.claude.com/docs) on macOS, installed and signed in.
 - `git` and `python3`. The hooks are Python scripts.
 - For work on pull requests, `jq` and [`gh`](https://cli.github.com), signed in.
 - A repo of your own with at least two commits, for the last step.
 - A name in `git config --global user.name`. The guard uses its first word in the signature for posts.
-- macOS. The setup hasn't been tested on Linux or Windows.
 
 If your `~/.claude` is already a git repo, stop here. These steps would mix its history with this one.
 
@@ -53,7 +52,7 @@ cp -n ~/.claude/settings.json.example ~/.claude/settings.json
 
 If you already have a `settings.json`, this leaves it alone. Keep a copy of yours, then open both files and copy the `hooks` block from the example. When you have hooks of your own, add the library's to the same lists.
 
-One hook sends pings to your phone. It fails until you [set a topic](finish-setup.md#get-a-ping-on-your-phone), so delete the `Notification` block if you don't want them.
+One hook sends pings to your phone. [Set a topic](finish-setup.md#get-a-ping-on-your-phone) to get them, or delete the `Notification` block.
 
 ## Try the guard on a fake merge
 
@@ -85,7 +84,7 @@ Then open a session in one of your own repos, and ask for proof of something you
 Prove that my last commit works.
 ```
 
-Claude says that it's starting the `test-prove` skill, which it picked from your words. It runs your code in a separate folder, and your own files don't change. In a small sample repo, the last commit was meant to stop a payment from being charged twice. This is part of the report:
+Claude says that it's starting the `test-prove` skill, which it picked from your words. It runs your code in a separate folder, and your own files don't change. In a sample repo, the last commit was meant to stop a payment from being charged twice. This is part of the report:
 
 ```text
 $ python3 -B check_retry.py wt-base      # c3c5a2c, the old code
@@ -94,7 +93,7 @@ $ python3 -B check_retry.py wt-head      # 24050a1
 PASS  fact 1, one pay() call: 40 distinct sequences, ... 0 charged twice or more
 ```
 
-The same check fails on the old code and passes on the new. The report also said what was still unproven, and that the test suite would have passed either way.
+The same check fails on the old code and passes on the new. The repo's own tests passed on both, so they would never have caught the bug.
 
 ## Next steps
 

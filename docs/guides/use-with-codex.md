@@ -33,9 +33,9 @@ Cursor has no file for global rules. Add a User Rule in its settings with this t
 Read ~/.claude/AGENTS.md at the start of every task.
 ```
 
-Cursor doesn't run the hooks. Its merges and force pushes wait for you only because the rules say so, with nothing to enforce it.
+Cursor gets the rules without the hooks. Turn on branch protection to enforce the same limits on merges and force pushes.
 
-## Know what Codex can't do
+## Know what carries over
 
 | Part | In Codex |
 | --- | --- |

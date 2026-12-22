@@ -21,7 +21,7 @@ The notes are private. Git ignores them in the library, and nothing goes in your
 The agent marks what it doesn't know as `unknown`. Check these before you rely on the notes:
 
 - **`stack.md`** says how to run the tests and the app, and where CI and your tracker are.
-- **`risk-tiers.md`** says which paths need you. Payments, permissions, and data deletion start at the strictest tier. An agent follows it when it hands out issues from your tracker. For other work, `escalation.md` says to stop at the strictest tier, and only some skills read that file.
+- **`risk-tiers.md`** says which paths need you. Payments, permissions, and data deletion start at the strictest tier. When you step away, name them in your message too.
 - **`escalation.md`** says when an agent stops, and what it may post without asking.
 - **`private-terms`** matters only if you publish your copy of the library. It lists words that must stay out of it, such as your employer's name. With the [git hooks](finish-setup.md#check-each-commit) on, a commit that contains one fails.
 

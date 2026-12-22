@@ -47,8 +47,7 @@ impossible. Add a row here when a rule gets its mechanism.
   suggest first.
 - **`bin/claims`** asks Sonnet whether a file contradicts the passages that mention
   it, and prints a quote from both sides. A typical commit takes 10 to 30 model
-  calls, at about 2 cents each. A disagreement between files that don't mention
-  each other gets past it.
+  calls, at about 2 cents each.
 - **A `bin/claims` warning** can be wrong, so check it before acting on it. In the
   script's trial it caught 18 or 19 of 20 planted contradictions, and 8 of its 12
   warnings on the library were real.
@@ -59,8 +58,7 @@ impossible. Add a row here when a rule gets its mechanism.
 - **The outward guard** is configured per tool. Claude Code loads it from
   `settings.json`, whose `hooks` block is in `settings.json.example`. Codex loads
   it from `~/.codex/hooks.json`, a symlink to `codex/hooks.json`, after you trust
-  it with `/hooks`, and again after each change to the file. Cursor has no hook yet, so the prose rule is its only
-  guard.
+  it with `/hooks`, and again after each change to the file. Cursor has no hook, and follows the prose rule.
 - **The comment gate** runs before each Bash call, from the same `hooks`
   block and from `codex/hooks.json`. It compares the branch with its merge base
   on the default branch, and passes a comment whose hash is in

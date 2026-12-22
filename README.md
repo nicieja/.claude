@@ -13,7 +13,7 @@ You can only walk away from work you trust. A better prompt won't get you there,
 
 ## Set up
 
-You need [Claude Code](https://code.claude.com/docs), `git`, and `python3`. Work on pull requests also needs `jq` and [`gh`](https://cli.github.com), signed in. I've tested the setup on macOS only.
+You need [Claude Code](https://code.claude.com/docs) on macOS, `git`, and `python3`. Work on pull requests also needs `jq` and [`gh`](https://cli.github.com), signed in.
 
 > [!IMPORTANT]
 > This changes every Claude Code session on your machine. Without asking first, agents will edit files in your repos and may post signed comments on your own pull requests and issues. Claude Code's own permission prompts still follow your settings. Before you start, read [what it changes](docs/reference/what-it-changes.md) and [how to remove it](docs/guides/remove.md).
@@ -51,7 +51,7 @@ The guard refuses, and tells the agent what to do:
 {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Merging a PR needs the user's OK (AGENTS.md, \"Always my OK\"). Ask them. They can run it themselves with `! <command>`."}}
 ```
 
-That tested the script on its own. To see it stop Claude Code, [try it in a new session](docs/guides/quickstart.md#check-that-it-works). The [quickstart](docs/guides/quickstart.md) has more on each step.
+To see it stop Claude Code itself, [try it in a new session](docs/guides/quickstart.md#check-that-it-works). The [quickstart](docs/guides/quickstart.md) has more on each step.
 
 ## Say what you want
 
@@ -67,6 +67,6 @@ The rules say "I" and "me", and agents take that to mean you. Read "When to act 
 
 - [All the docs](docs/README.md): each idea and guide, and pages to look things up.
 - [Skills and commands](docs/reference/skills.md): what you can ask for.
-- [Refused commands](docs/reference/guards.md): why a hook stopped a command, and what it misses.
+- [Refused commands](docs/reference/guards.md): why a hook stopped a command, and what to do next.
 - [Codex and Cursor](docs/guides/use-with-codex.md): how to share the setup with them.
 - [License](LICENSE): MIT.

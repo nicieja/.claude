@@ -34,7 +34,7 @@ still means what its name says, using a new list of drift signs in its guide
 Review PR 123.
 ```
 
-The review looks for what tests miss, such as a bug in a rare case or a design that will be hard to undo. It gives a list of findings and a recommendation. In a small sample repo, a change that refuses empty orders got this:
+The review looks for what tests miss, such as a bug in a rare case or a design that will be hard to undo. It gives a list of findings and a recommendation. In a sample repo, a change that refuses empty orders got this:
 
 ```text
 Recommendation: approve. The guard is in the right place, next to the rule it

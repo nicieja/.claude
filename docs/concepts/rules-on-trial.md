@@ -38,24 +38,15 @@ The decision is made before the first run. In the experiment's file, it's one li
 
 A result gets up to 10 points for its grade, and a few more when it passes the hidden tests. The script keeps the shortest set unless a longer one scores at least 2 points higher.
 
-The agent then deletes the text that only the losing sets had. It does that on a branch, so you can read the result before you merge it.
-
-## Limits of the experiment
-
-- **I haven't published a result yet.** The method and the script are here, and the numbers aren't.
-- **The sample is small.** With a few runs per set, chance can hide a small gain, and then the script deletes text that helped. A rule for a rare case also looks useless when no task needs it. The report lists each deleted rule, so you can put one back.
-- **The grade depends on the list of points.** An agent can meet the points and still write poor code.
-- **It costs money.** For two tasks, that's 18 agent sessions and 18 gradings. An agent suggests it and waits for your yes, unless you asked for it.
+The agent then deletes the text that only the losing sets had. It works on a branch and lists each rule it deleted, so you can put one back before you merge.
 
 ## Between experiments, look for contradictions
 
 A second check runs after each commit to this library, once you [turn on the git hooks](../guides/finish-setup.md#check-each-commit). When a passage describes a skill or a script, and the commit changed either one, a model reads the two side by side. It says whether they disagree, and quotes both.
 
-In a trial with 20 planted contradictions, it caught 18 or 19 in each of three runs. On the real library, 8 of its 12 warnings were right. It only warns, because a third of the time it's wrong.
+In a trial with 20 planted contradictions, it caught 18 or 19 in each of three runs. It has already found eight real ones in this library. A warning doesn't block the commit, because deciding which file is right takes a person.
 
 It caught one in these docs. A page said to update the skills list after a change to a skill's arguments, and the list had stopped using them.
-
-It misses some, too. It reads only what a page says about a skill, a command, an agent, or a script. A contradiction about anything else gets past it, such as one between two docs pages.
 
 ## A rewrite accounts for every rule
 

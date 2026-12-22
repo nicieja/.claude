@@ -14,7 +14,7 @@ When you've stepped away and there's no answer on file, the agent uses the repo'
 
 ## A combined answer
 
-Combining means that the repo's skill runs, with a note from you added to it. This is one from a small sample repo, whose own review skill checks money amounts and tests:
+Combining means that the repo's skill runs, with a note from you added to it. This is one from a sample repo, whose own review skill checks money amounts and tests:
 
 ```text
 - pr-review → compose: project:review-changes; also name the one fact that makes the change safe, and how you checked it. (2026-12-22)
@@ -31,7 +31,7 @@ the user's standing instruction for it. Apply it on this run.
   and how you checked it.
 ```
 
-The team's file is unchanged, and nothing is different for your teammates. In Codex, the hook adds your notes only at the start of a session.
+The team's file is unchanged, and nothing is different for your teammates.
 
 ## The mechanism is public, and the configuration is private
 

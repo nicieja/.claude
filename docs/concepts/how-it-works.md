@@ -42,7 +42,7 @@ A repo's own `CLAUDE.md` loads next to the library's, and Claude reads both. Nei
 
 ## The parts together
 
-This is a real run in a small sample repo, from this message:
+This is a real run in a sample repo, from this message:
 
 ```text
 Refuse to place an order that has no items.

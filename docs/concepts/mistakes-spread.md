@@ -14,7 +14,7 @@ So a workaround becomes the pattern for the next agent, and so does a guard agai
 
 ## Follow a mistake to its source
 
-When an agent finds a mistake, it assumes there are copies. This is a real run in a small sample repo, after I pointed at one file that hid its errors:
+When an agent finds a mistake, it assumes there are copies. This is a real run in a sample repo, after I pointed at one file that hid its errors:
 
 1. **It described the mistake**, which was to catch every error and return nothing.
 2. **It traced the source.** The receipts job came first. The stock and refund jobs were copies of it, added in a commit called "Add stock and refund jobs, like receipts".
@@ -31,7 +31,7 @@ So the search covers my open pull requests, and those of agents that work for me
 
 ## Cut the extras
 
-Agents add more than you ask for, and each addition is one more thing to copy. An agent looks for these in its own work before it hands it over. It misses some, so you can [ask for a pass that does nothing else](../guides/from-idea-to-pr.md#cut-what-it-doesnt-need):
+Agents add more than you ask for, and each addition is one more thing to copy. An agent looks for these in its own work before it hands it over. You can also [ask for a pass that does nothing else](../guides/from-idea-to-pr.md#cut-what-it-doesnt-need):
 
 | What agents add | What happens to it |
 | --- | --- |
@@ -40,7 +40,7 @@ Agents add more than you ask for, and each addition is one more thing to copy. A
 | A comment, unless it's on a short list, such as a license or a limit that an outside API sets | It's deleted. An explanation of your own code goes too, and the code gets a clearer name |
 | A test that checks the framework, or repeats another test | It's deleted |
 
-A hook backs this up for comments. When a branch adds one that hasn't been reviewed, the hook refuses the push. It misses comments at the end of a line, some file types, and pushes from the default branch.
+A hook backs this up for comments. When a branch adds one that hasn't been reviewed, the hook refuses the push.
 
 A silent guard is worse than no guard. It turns a crash with a clear message into a wrong number that nobody notices.
 

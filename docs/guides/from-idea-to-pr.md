@@ -35,7 +35,7 @@ Refuse to place an order that has no items.
 
 The agent reads the surrounding code first and matches its style. A bug fix starts with a test or a script that shows the bug. Before it reports, another agent reviews the diff.
 
-It leaves a new feature uncommitted, for you to read. For a bug fix, it commits the failing test first, so switch to a new branch before you start. The report has three parts to look at closely. The request about empty orders gave this in a small sample repo:
+It leaves a new feature uncommitted, for you to read. For a bug fix, it commits the failing test first, so switch to a new branch before you start. The report has three parts to look at closely. The request about empty orders gave this in a sample repo:
 
 ```text
 Check
@@ -67,9 +67,9 @@ Comments and tests get a pass of their own. Ask for the ones you need:
 Remove the comments this change doesn't need.
 Remove the tests this branch doesn't need.
 ```
- [Mistakes spread as fast as the work](../concepts/mistakes-spread.md#cut-the-extras) explains why the extras matter.
+[Mistakes spread as fast as the work](../concepts/mistakes-spread.md#cut-the-extras) explains why the extras matter.
 
-A hook also refuses to push [most new comments](../concepts/mistakes-spread.md#cut-the-extras) that haven't been reviewed. The refusal tells the agent to review them first.
+A hook backs this up. It refuses a push with new comments that haven't been reviewed, and tells the agent to review them first.
 
 ## Open the pull request
 

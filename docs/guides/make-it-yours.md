@@ -2,7 +2,7 @@
 
 At the end of this guide, the library follows your rules and has the skills you want, in a fork that can still merge updates.
 
-The rules were written by one person about their own work. Agents read "I" and "me" in them as you, which makes it your job to change what you don't agree with.
+Agents read "I" and "me" in the rules as you, so change whatever you don't agree with.
 
 ## Point it at your own fork
 
