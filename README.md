@@ -19,9 +19,9 @@ git clone git@github.com:nicieja/.claude.git ~/.claude
 A clone brings only the tracked half. `bin/setup` reports which machine-local
 pieces are missing, such as the prose linter, the agent hooks, the git hooks,
 and phone notifications, and prints the fix for each. It runs nothing itself,
-except that `bin/setup --apply` fills in the Codex config and makes the Codex
-links. [docs/setup.md](docs/setup.md) covers each piece, and how Codex and
-Cursor read the same rules.
+except that `bin/setup --apply` fills in the Codex config and its links, and
+makes `context/` a local git repo. [docs/setup.md](docs/setup.md) covers each
+piece, and how Codex and Cursor read the same rules.
 
 ## Skills
 
@@ -60,10 +60,11 @@ the work, and for the rules the agent works under.
 ### Proving the work
 
 An agent proves a change by running it, because reading a diff proves little.
-Each project gets a harness with two parts. A script launches the app, drives
-it the way a user would, and collects evidence the same way in every session.
-A feature map records what each feature does and how a user reaches it, so an
-agent handed a vague bug report doesn't have to guess which screen it's about.
+Each project gets a harness with two parts. The first is a script that launches
+the app and drives it the way a user would, collecting evidence the same way in
+every session. The other is a feature map, which records what each feature does
+and how a user reaches it. An agent handed a vague bug report can look up which
+screen it's about.
 
 Every claim in a report says how the agent knows it: measured, inferred, or a
 guess. When running something would settle a question about behavior, output,
@@ -83,9 +84,9 @@ it:
 3. A test.
 4. Prose in a skill or a rules file, last.
 
-The codebase is stronger than all four, because agents copy what they see. One
-workaround, one guard against a state that can't happen, or one comment that
-excuses a hack becomes the pattern the next agent extends. So the skills that
+The codebase is stronger than all four, because agents copy what they see. A
+workaround becomes the pattern the next agent extends, and so does a guard
+against a state that can't happen, or a comment that excuses a hack. So the skills that
 delete needless armor and comments are enforcement too. My own review is the
 weakest layer, since I can't read every line. A correction I give in review
 points to a gap in a stronger layer, and when the same correction comes back,
@@ -118,17 +119,17 @@ change I didn't ask for, get batched into one set of questions at the end, so
 the rest of the work doesn't stall behind them.
 
 When I say I'm stepping away, the agent sets a finish condition, a check that
-passes or fails, and gets more room. It commits, pushes its own branch, opens
-draft PRs, picks a reversible default for each of my decisions, and logs every
-one with its reason.
+passes or fails, and gets more room. It commits, pushes its own branch, and opens
+draft PRs. For each of my decisions it picks a reversible default, and logs it
+with its reason.
 
-Routines are the longest unattended runs. A scheduled routine is a prompt on a timer. A loop
-works through a campaign one wake at a time, such as a stack of PRs to bring to
-ready-to-merge. `/work-create-loop` designs a new loop with me and writes its files. A
+Routines are the longest unattended runs. Some are scheduled, which means a prompt on a timer.
+The others are loops, which work through a campaign one wake at a time, such as a
+stack of PRs to bring to ready-to-merge. `/work-create-loop` designs a new loop with me and writes its files. A
 restart picks a loop up where the last wake stopped:
 
-- Each wake rebuilds its view from the sources I'd check myself: the tracker,
-  the code host, and the error tracker. There's no separate memory, and a
+- Each wake rebuilds its view from the sources I'd check myself, which are the
+  code host and the two trackers, for issues and for errors. There's no separate memory, and a
   ledger records only what those sources don't.
 - A lock keeps two sessions from running the same loop.
 - Before an outward action, the loop writes the action's key to the ledger, so
@@ -143,14 +144,14 @@ restart picks a loop up where the last wake stopped:
 The global rules are written once, in the file most coding agents read. Claude
 Code imports it and adds a few rules of its own, and Codex reads it as its
 global instructions. The hooks that block an unsigned post or a merge without
-my OK run in Codex too, along with the compose notes and the phone ping, so the
+my OK run in Codex too, along with the compose notes and the phone ping. The
 same limits apply whichever agent is working. Commit hooks run on every commit,
 from either agent.
 
-Codex loads the same skills, which the setup script links in one by one. Some
-use tools Codex doesn't have, such as scheduling a wake-up. When Codex reaches
-a step that needs one, it stops and says the step needs Claude Code, instead of
-working around it. `/work-delegate` hands work to Codex first. It writes a
+The setup script links the same skills into Codex, one by one. A few of them use
+tools that Codex doesn't have, such as scheduling a wake-up. When Codex reaches a
+step that needs one, it stops there and says the step needs Claude Code.
+`/work-delegate` sends Codex the work that needs these skills. It writes a
 self-contained brief, runs `codex exec` in its own worktree, and later reviews
 the PR that comes back. When Codex stopped partway, the Claude session that
 picks up the results finishes the task from that step.

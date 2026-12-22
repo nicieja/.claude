@@ -36,7 +36,7 @@ Files:
   with why it was made and who made it. Other files cite an entry by its heading.
 - `routines/`: scheduled prompts and restartable `/loop` routines, with each loop's lock,
   ledger, and scripts. `routines/README.md` documents them, `/work-create-loop` writes a
-  new loop, and `/setup` starts them.
+  new loop. `/setup` starts the scheduled ones, and prints the start command for each loop.
 - `rules.md`: the project's rules that agents keep breaking, each with what enforces it.
 - `checks/`: private checks that enforce those rules for my agents, without changing the
   team's repo. `checks/README.md` has the contract.

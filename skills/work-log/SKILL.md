@@ -1,6 +1,6 @@
 ---
 name: work-log
-version: 1.0.0
+version: 1.0.1
 description: |
   Keep a decision log for a long or unattended run, so the user can audit it
   afterwards instead of rereading the whole transcript. log.sh writes one TSV
@@ -22,7 +22,7 @@ instead of the transcript. An independent reader then lists the rows I
 should check first.
 
 The stepping-away steer in `~/.claude/AGENTS.md` requires this log. So do
-`/work-triage` unattended runs and `/work-delegate`.
+`/work-triage` unattended runs. `/work-delegate` adds its dispatches when a log is open.
 
 ## Arguments
 

@@ -1,6 +1,6 @@
 ---
 name: production-incident
-version: 1.3.1
+version: 1.3.2
 description: |
   Investigate production issues by exploring the codebase and generating
   read-only diagnostic queries, executed directly through a confirmed
@@ -60,8 +60,8 @@ runs scripts and pastes output, schema discovered by glob).
 
 Channel detection and confirmation happen in `/production-query` (its Step 0.5), not here. When no
 channel is recorded, the first `/production-query` invocation detects candidate MCPs and asks the
-user once, then records the answer in stack.md. Every later invocation in this
-investigation reuses it silently.
+user once, then offers to record the pick in stack.md. Later invocations reuse a recorded
+channel without asking.
 
 In a monorepo, identify the responsible app before exploring: follow the architecture
 reading order from stack.md, or look for a services index / architecture doc at the

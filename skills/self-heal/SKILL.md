@@ -1,6 +1,6 @@
 ---
 name: self-heal
-version: 2.1.1
+version: 2.1.2
 description: |
   Sweep the prompt library (every skill, command, and agent, self-heal
   included) for accretion debt: the redundancy, bolt-on seams, duplicate
@@ -44,7 +44,7 @@ If a path is under `~/Library/Mobile Documents/` (iCloud) and the Read fails wit
 
 ## Cases for another skill
 
-- Stripping AI-slop from arbitrary prose or code → `/code-deslop`. self-heal repairs *structural accretion in the prompt library*, not emptiness in any text.
+- Stripping AI-slop from arbitrary prose → `/code-deslop`. self-heal repairs *structural accretion in the prompt library*, not emptiness in any text.
 - Restructuring working *code*, or reviewing a code diff → `/simplify` / `/pr-review`. self-heal only touches prompt markdown. It never reads source for logic.
 - It composes with `/code-deslop` (a heal may tighten sloppy prose inside a file as it goes), but self-heal is the one that sweeps the whole library. It also knows each artifact type's healthy-shape template and preserves a coverage ledger across a from-scratch rewrite.
 
@@ -76,7 +76,7 @@ Identify dead weight before polishing it. This step runs on bare and type sweeps
 
 ### Step 2: Load the guide
 
-Read `~/.claude/skills/self-heal/heal-guide.md` in full **before inspecting**. It contains the accretion taxonomy, the healthy-shape templates for the three types, the coverage-ledger method, and the worked examples. Load it every run. It is the spec, tuned over time. Do not work from memory.
+Read `~/.claude/skills/self-heal/heal-guide.md` in full **before inspecting**. It contains the accretion taxonomy, the healthy-shape template for each type, the coverage-ledger method, and the worked examples. Load it every run. It is the spec, tuned over time. Do not work from memory.
 
 Then run `~/.claude/bin/check`, or `~/.claude/bin/check --context` on a context run. Each failure it reports is a symptom for this run. A mechanical symptom that keeps coming back across files becomes a new `bin/check` rule, routed through `/self-improve`, instead of another round of hand fixes.
 

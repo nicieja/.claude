@@ -106,7 +106,7 @@ Ledger check: the commitment is preserved. ✅ Four mentions → two, zero behav
 
 ## Estimating the heal
 
-You may predict the consolidation up front. An example is "this looks ~40% shorter, mostly the Instructions". Treat it exactly as `/code-deslop` treats its cut estimate: a **prediction and never a target.** The moment you cut to hit a number, you start dropping content. Here that means dropping a ledger commitment, which is the one thing the skill exists to prevent. Prefer a range over a point estimate. Judgment decides every tie. Report the actual change against the estimate as a finding and never as a miss.
+You may predict the consolidation up front. An example is "this looks ~40% shorter, mostly the Instructions". Treat it as a **prediction and never a target.** The moment you cut to hit a number, you start dropping content. Here that means dropping a ledger commitment, which is the one thing the skill exists to prevent. Prefer a range over a point estimate. Judgment decides every tie. Report the actual change against the estimate as a finding and never as a miss.
 
 ## Examples
 
