@@ -23,6 +23,7 @@ sessions/
 session-env/
 todos/
 tasks/
+uploads/
 plans/
 debug/
 history.jsonl
