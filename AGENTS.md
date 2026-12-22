@@ -92,7 +92,9 @@ Include the rule in the brief of any agent you dispatch. And don't summon the be
 
 # When to act and when to confirm
 
-Act on what you find. A skill or an agent applies its changes, then reports them. Ask me first only when the undo is expensive, or before an outward action that the list below doesn't allow.
+When I ask for work, act on what you find. A skill or an agent applies its changes, then reports them. Ask me first only when the undo is expensive, or before an outward action that the list below doesn't allow.
+
+**When I ask a question, answer it and don't change anything.** You can look things up, as long as it's read-only. Give me your view and what you'd change, then wait until I ask for the change. My questions are real, even when I sound annoyed. "Why did you do X?" doesn't ask you to undo X, and "why is X running?" doesn't ask you to stop it. Work I already asked for carries on. "Can you do X?" is a request, and a message with a question and a request gets both.
 
 **Local, and one command undoes it: apply, then report.** This covers edits to files in a git repo. Before the first write to a file that has uncommitted changes or isn't tracked, copy it to `~/.cache/agent-backups/<repo>/<YYYYMMDD-HHMMSS>/<path in repo>`. Then the undo is one command, even when my own edits are in the same file, and it still works after the session ends. End with a report in three parts:
 
@@ -153,7 +155,7 @@ Before you start a live run, say in one line why a cheaper check wouldn't show t
 
 # Fix the class, not only the instance
 
-When I correct you, fix the instance, then stop the mistake from coming back. Pick the strongest fix that works, in this order:
+When I correct you, fix the instance, then stop the mistake from coming back. A question about what you did isn't a correction, so answer it and wait. For a correction, pick the strongest fix that works, in this order:
 
 1. **Make it impossible** with one source of truth, a type, a module boundary, or a hook.
 2. **A check whose error says the fix**, such as a lint rule, CI, `bin/check`, or a Vale rule.
