@@ -1,15 +1,15 @@
 ---
 name: code-worktree
-version: 1.1.0
+version: 1.1.1
 description: |
   Give a task that writes code its own git checkout, and keep it until the task
-  is done. Start records a completion condition that can pass or fail, creates
-  a worktree on a new branch from the freshly fetched default branch, or on an
-  existing branch such as an open PR's head, and locks
-  it with the task and the condition as the reason. `done` releases the
+  is done. Start records a completion condition that can pass or fail. It then
+  creates a worktree on a new branch from the freshly fetched default branch,
+  or on an existing branch such as an open PR's head. The task and the
+  condition are the reason on the worktree's lock. `done` releases the
   checkout only when the condition is met or the user ends the work. It tears
-  down the task's runtime and removes the checkout when it is clean and merged,
-  keeping the branch. `list` audits every worktree without changing any.
+  down the task's runtime and removes the checkout when it is clean and merged.
+  The branch stays. `list` audits every worktree without changing any.
 allowed-tools:
   - Read
   - Edit
@@ -47,7 +47,7 @@ Start runs Steps 0 to 4 and 8. `done` runs Steps 0, 5, 6, and 8. `list` runs Ste
 
 1. The primary checkout is `dirname "$(git rev-parse --path-format=absolute --git-common-dir)"`, which gives the same answer from any linked worktree. `<project>` and `<repo>` are its directory name.
 2. The default branch is `git symbolic-ref --short refs/remotes/origin/HEAD`, minus the `origin/` prefix. Run `git remote set-head origin --auto` once when the ref is missing.
-3. `<name>` is `git config --global user.name | awk '{print tolower($1)}'`.
+3. `<name>` is `git config --global user.name | cut -d' ' -f1 | tr 'A-Z' 'a-z'`.
 4. Read three lines from `~/.claude/context/<project>/stack.md`:
    - **Worktrees** gives the path and branch naming, the command that creates a checkout when the task needs services, the teardown, and the checkouts a desktop app manages. The defaults are the path `<primary>/../<repo>.<slug>` and the branch `<name>/<slug>`. Plain `git worktree add` serves every task, the teardown is the runtime's down command, and the app manages no checkouts.
    - **Local runtime** gives the up, down, restart, status, and logs commands for one checkout. Without it, the skill starts and stops no services, and a task that needs them waits for the user to say how.
