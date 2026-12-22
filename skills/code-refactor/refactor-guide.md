@@ -15,12 +15,15 @@ Code that reached its form through experiments and changed requirements still sh
 - **Imports in the wrong direction.** A builder imports its consumer to compute a value that only the consumer reads. The consumer computes the value, and the generated file loses the field.
 - **One call sequence in every caller.** Each caller wraps the engine in the same lines of code. One entry point replaces them. It takes one request object with the defaults in one place, and positional arguments become fields of that object.
 - **Many names for one concept.** A limit has one name in the core and another in the UI. Pick one name for the code. The flags and messages that users see keep their names.
+- **One rule as branches in several files.** The same check on a type, a status, or a flag repeats, and a new case means an edit in each place. One structure replaces the branches. The "Branches or structure" row in `~/.claude/skills/idea-primitive/design-guide.md` says when, and with which structure.
 - **Many tables for one set of values.** The same values are keyed in a different way in several files. One table replaces them, and each old table becomes a field of it.
 - **Long functions with many jobs.** Split them into named steps whose names say what each comment used to say.
 - **Repeats in markup and in tests.** The same markup repeats across layouts, or a lookup or a fixture repeats across tests. A component or a test helper replaces the repeats.
 - **Unread data.** A generated file, or a file that users download, has fields that its readers ignore. The writer drops them. Measure the size before and after, compressed as well as raw.
 - **Hand-written grouping.** A loop builds a map of lists where the runtime has a built-in, such as `Map.groupBy` or Ruby's `group_by`. Use the built-in only where each item goes under one key. A loop that files one item under many keys keeps its loop.
 - **Stale comments.** A comment explains a requirement that is gone. Delete it. When the code still needs explaining, change the code, per `/code-uncomment`.
+
+A concept can also drift from what it was made for while its code still looks clean. The Drift section of `~/.claude/skills/idea-primitive/design-guide.md` has the signs, and the survey reads the scope against them too.
 
 A cleanup that changes an output is outside this list, however small it is. It goes to the findings for later.
 
@@ -50,7 +53,7 @@ An edit repeated across many files, such as a rename or a change to every call s
 
 ## The baseline harness
 
-The harness pins every output of the code in scope before slice 1. After each slice, a diff against it decides whether the behavior is the same.
+The harness pins every output of the code in scope before slice 1. A focused run has a smaller one, often a test and a probe in the scratch directory, and only "What to pin" below applies to it. After each slice, a diff against it decides whether the behavior is the same.
 
 It is in a git-ignored directory inside the repo, such as `.claude/<slug>/`. The directory has `check.sh` and a probe script, plus the saved baseline and a log file. A new session can read it there, and `git check-ignore <path>` confirms that git ignores it. The plan gives the directory, and it tells how to rebuild the baseline if the directory is lost. The rebuild checks out the slice 0 commit in a `git worktree` and saves the outputs there.
 
@@ -60,6 +63,8 @@ It is in a git-ignored directory inside the repo, such as `.claude/<slug>/`. The
 2. **Script output.** Save the stdout of each script in scope and diff against it. Send stderr elsewhere.
 3. **A probe.** This is a short script that calls the entry point with the fewest tests, such as the path that the UI or an API client takes. Use real inputs, such as the case in a bug report, at two or more settings of each option. The probe prints what the consumers read. It also prints a hash of the intermediate artifact that the core consumes, such as a SQL string or a request body. The hash is stricter than the result, because two different inputs can give the same result.
 4. **The suite and the linter.** They run last.
+
+**A change to types alone** needs two pins of its own, because the outputs above can't see all of it. Hash the build output before and after, and the hashes must match. That proves the running code is the same. Then emit the declarations of each touched module before and after, with `tsc --declaration --emitDeclarationOnly` or the language's own tool, and diff them. Only the renamed names may differ. The build erases types, so only this second pin sees a constraint that got lost, such as a dropped `readonly`.
 
 ### Rules for the harness
 
@@ -73,6 +78,8 @@ It is in a git-ignored directory inside the repo, such as `.claude/<slug>/`. The
 ### The mutation test
 
 A check is trusted only after it fails once. In slice 0, change one constant in the core on purpose, such as a tiebreak weight or a rounding step, and run the check. It must fail at the step that should see the change. After the revert, it must pass again. The log records both runs.
+
+That proves the check works, and it says nothing about a rule that the probe's inputs never reach. So each slice breaks the rules it's about to move, one at a time, on the code as it is before the move. A rule that breaks without a failure needs new inputs first, and their output from the unchanged code joins the baseline. The log line of the slice lists the rules it broke.
 
 ### Planned output changes
 
@@ -118,13 +125,19 @@ Write the plan in the plans directory that Step 0 found, as `<area>-refactor.md`
 
 <How the code got to its current state. The requirements that changed, and the marks that the survey found, each with a file.>
 
-The goal is the same behavior in less code, with each concept in one module. This file is the checklist. Each slice has a box, and each box gets a log line when it is done.
+The goal is the same behavior in code that's easier to follow, with each concept in one module. This file is the checklist. Each slice has a box, and each box gets a log line when it is done.
+
+## Target
+
+<The modules, the types, and the calls between them that this code would have if it were built today. When code moves across a module boundary, the design that lost, and why.>
 
 ## Rules for every slice
 
 - **Behavior stays the same.** The checks compare every output with the baseline from slice 0. A slice that must change an output says which output, and the check then expects exactly that change.
 - **The public surface only gets smaller or clearer.** No export, method, or option grows without a concrete requirement.
 - **A new abstraction proves its reuse** with a second caller in the code today. Otherwise the code composes the parts directly.
+- **Break each rule before moving it.** The check has to fail for that rule on the old code. When it passes, add inputs that reach the rule first.
+- **Keep a slice only when the code is easier to follow.** It takes away a layer or a piece of mutable state, or a second name or a second place to edit for one rule. Otherwise revert it, and log it as dropped.
 - **Each slice ends in its own commit**, after the checks pass. Tick the box and add a log line with the date. The line also records what the slice found or deferred.
 - **Tests change only when the code under test moves or gets a new name.** A test that moves keeps its notes.
 - **No defensive code.** Validate at the boundary (<the inputs from outside>) and trust the data inside. A bad input crashes with a clear message. Keep the crashes that exist.

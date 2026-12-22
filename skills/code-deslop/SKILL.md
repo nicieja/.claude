@@ -1,6 +1,6 @@
 ---
 name: code-deslop
-version: 3.0.0
+version: 3.0.1
 description: |
   Strip AI-slop from prose, restoring information density and honesty, without
   changing meaning. Takes text, a prose file, or a PR description. Diagnoses,
@@ -43,6 +43,7 @@ If a path is under `~/Library/Mobile Documents/` (iCloud) and the Read fails wit
 - They want code reviewed for **bugs or correctness** → `/pr-review`. Deslop never reads for logic.
 - They want code **restructured** or dead code removed → `/simplify` or `/code-refactor`.
 - They want **code comments or lint suppressions** cut → `/code-uncomment`.
+- The docs page needs a **new structure**, such as a split into pages with one job each → `/docs-write`.
 
 ## Instructions
 

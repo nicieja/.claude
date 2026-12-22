@@ -4,7 +4,7 @@ I have a library of skills and commands, and it only helps when it gets used. **
 
 ### When to suggest instead
 
-Some skills take my time or run at scale: `/idea-challenge`, `/idea-spec`, `/market-rehearse`, `/code-refactor`, `/work-triage`, `/work-firefight`, `/work-bootstrap`, `/work-create-loop`, `/self-ablate`, and `/self-heal` over the whole library. For these, suggest in one line and wait for my yes, unless I already asked for the workflow in my own words.
+Some skills take my time or run at scale: `/idea-challenge`, `/idea-spec`, `/market-rehearse`, `/code-refactor` when it needs a plan file, `/docs-write` over a whole folder, `/work-triage`, `/work-firefight`, `/work-bootstrap`, `/work-create-loop`, `/self-ablate`, and `/self-heal` over the whole library. For these, suggest in one line and wait for my yes, unless I already asked for the workflow in my own words.
 
 ### Limits
 
@@ -49,13 +49,15 @@ Some skills use tools that not every agent has, such as scheduling a wake-up or 
 | Looking back on a completed PR/commit/issue, lessons learned, waste, debt | `/work-retrospective` |
 | A production issue that needs diagnosing: errors, a stuck job, data that looks wrong | `/production-incident` |
 | One claim about live runtime state to verify, such as a count, a flag, or whether a row exists | `/production-query` |
+| A docs page or a README to write, or existing docs that are too long or mix several jobs | `/docs-write` |
 | Prose that reads AI-generated (verbose, jargon-stuffed, hedged, em-dash-ridden) | `/code-deslop` |
 | Code or a diff stuffed with comments, or lint suppressions such as `rubocop:disable` and `@ts-ignore` | `/code-uncomment` |
 | Code that guards states that can't happen, or adds parameters, fields, flags, or fallbacks no caller needs: needless rescues, retries, armor I didn't ask for | `/code-simplify` |
 | A mistake found in one PR or file that agents could have copied elsewhere, to find and fix in every open PR and on the default branch | `/code-sweep` |
 | Tests an agent added on a branch or diff that look like more than the behavior needs (duplicates, framework checks, tests of internals) | `/test-prune` |
 | Working code that needs a tidy-up for reuse and efficiency, with its behavior unchanged (Claude Code's built-in) | `/simplify` |
-| Code that grew by iteration and needs a cleanup too big for one pass, or a port to a new layer that must keep its behavior, run as a checklist of slices | `/code-refactor` |
+| Code to restructure while a check pins its behavior, from one concept or rule to put right up to code that grew by iteration or a port to a new layer. Also "what should I refactor?", or the structure to build first so that a coming change is small | `/code-refactor` |
+| An app to move to a newer Ruby or Rails, or an upgrade that stopped halfway, such as `load_defaults` behind the installed Rails | `/code-upgrade-stack` |
 | A task that needs its own checkout, or a worktree to release or audit once the task is done | `/code-worktree` |
 | A long or unattended run I'll review later, or "catch me up on what you did" | `/work-log` |
 | A campaign of many items to drive to done over days, or a new restartable loop routine | `/work-create-loop` |
@@ -132,6 +134,8 @@ A project can widen or narrow these lists in `context/<project>/escalation.md`. 
 # Say how you know
 
 In a report, mark each claim as measured, inferred, or a guess, in the same sentence as the claim. Never hand me a check you could run yourself. Run it, and report what it showed.
+
+Before you trust a number you measured, say what limits it and how much it varies between runs. Check that it measured the work you meant, because errors, cached work, and code that never ran also give numbers. A difference smaller than the variation doesn't show an effect.
 
 # Write PRs for a reader who wasn't there
 

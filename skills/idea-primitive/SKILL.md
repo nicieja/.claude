@@ -1,12 +1,13 @@
 ---
 name: idea-primitive
-version: 2.0.0
+version: 2.1.0
 description: |
   Review a design, plan, RFC, or diff for the concept underneath the feature.
   Asks first whether the change adds a new primitive or composes existing
-  ones, and sets the scrutiny by the answer. Models the primitive (a checklist,
-  a ledger) instead of the feature named in the request, and builds only its
-  smallest version. Ends with findings on one severity scale and a verdict.
+  ones, and sets the scrutiny by the answer. Checks that an existing primitive
+  still means what its name says after the change. Models the primitive (a
+  checklist, a ledger) instead of the feature named in the request, and builds
+  only its smallest version. Ends with findings on one severity scale and a verdict.
   `design` works forward instead, for a concept that doesn't exist yet, and
   returns its meaning, owner, smallest contract, and names on every layer.
 allowed-tools:
@@ -20,7 +21,7 @@ allowed-tools:
 
 # Primitive
 
-Feature requests arrive named after the feature: *"build an onboarding module."* This skill checks a design, a plan, or a diff for the concept underneath that feature, which may be broader than the feature itself. The same check sets the depth of the review: composition of existing primitives gets a fast pass, and a new or altered primitive gets the slow review. The `design` mode asks the same questions before anything exists, and returns a design in place of a verdict.
+Feature requests arrive named after the feature: *"build an onboarding module."* This skill checks a design, a plan, or a diff for the concept underneath that feature, which may be broader than the feature itself. The same check sets the depth of the review: composition of existing primitives gets a fast pass while each one keeps its meaning, and a new or altered primitive gets the slow review. The `design` mode asks the same questions before anything exists, and returns a design in place of a verdict.
 
 ## Arguments
 
@@ -47,10 +48,10 @@ Pull the system context. That means the purpose and the scale targets, the const
 
 ### Step 1: Ask the first question
 
-Before any other finding, answer one question: **is this a new primitive, or a new composition of old ones?**
+Read `~/.claude/skills/idea-primitive/design-guide.md`. Then, before any other finding, answer one question: **is this a new primitive, or a new composition of old ones?**
 
-- A change that only composes existing primitives should pass fast. That's the payoff, since developers move quickly on solved concepts.
-- A change that introduces a new primitive, or materially alters one, gets the slow review. Force alignment, and treat the change the way an architectural guild would treat a change to the foundations.
+- A change that only composes existing primitives should pass fast. That's the payoff, since developers move quickly on solved concepts. It passes on one condition: each primitive still means what its name says once the change is in. Check each primitive that the change adds to, or reads in a new way, against the guide's drift signs. A new field, a new kind of entry, and a caller that wants one unrelated value all look like composition. When a sign holds, that primitive gets the slow review, and the rest still passes fast.
+- A change that introduces a new primitive, or materially alters one, gets the slow review. Force alignment, and treat the change the way an architectural guild would treat a change to the foundations. For an altered primitive, ask what you'd have built if the new requirement had been known from the start. When that differs from the change, the finding gives both designs and what the difference will cost.
 
 ### Step 2: Find the primitive
 
@@ -70,7 +71,7 @@ Other hand-waving ("this won't scale", "more flexible", "cleaner") gets the push
 
 ### Step 4: Check the choices around the primitive
 
-Read `~/.claude/skills/idea-primitive/design-guide.md` first. Settle the primitive with its decision table and contract sketch, and check each name the change adds against its naming rules.
+Settle the primitive with the guide's decision table and contract sketch, and check each name the change adds against its naming rules.
 
 - **Boundaries and coupling.** Where do services or modules start and stop? Responsibilities split along business capability, or along technical convenience? Flag places where coupling exceeds cohesion. A boundary that "happens to work" hasn't been tested by a real change yet.
 - **Data.** Which component holds the source of truth, the consistency model, and the migration path when the schema changes. The data model is harder to change than the code, so review a schema change or a public API with more care.
@@ -125,7 +126,7 @@ End with a verdict. Either the change can go out as it is or after the blockers 
 
 ## Key Rules
 
-1. **Ask "new primitive or new composition?" first.** The answer sets the scrutiny.
+1. **Ask "new primitive or new composition?" first.** The answer sets the scrutiny. A composition passes fast only while each primitive still means what its name says.
 2. **Model the primitive, and build its smallest version.** Choosing the name is nearly free. Machinery for an unnamed future is speculative generality.
 3. **Don't invent a primitive to feel clever.** If the only honest name is the feature itself, that's the answer.
 4. **Primitives are deployment-agnostic.** They remain in the monolith until a concrete reason calls for a service.

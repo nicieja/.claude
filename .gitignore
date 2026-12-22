@@ -51,6 +51,8 @@ chrome/
 jobs/
 daemon/
 daemon*
+rm-guard/
+cc-plugin-buddy/
 .claude
 .last-cleanup
 .last-update-result.json

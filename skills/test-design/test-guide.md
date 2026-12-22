@@ -94,4 +94,11 @@ A test stays when it protects a behavior that a user or a caller depends on, and
 - It covers several topics at once and a focused test already covers the one that matters.
 - It is a near-duplicate of a clearer test.
 
+To tell whether a test protects behavior or pins internals, imagine two edits to the code under it:
+
+- **Break the behavior.** Return a wrong value, or skip an effect or do it twice. A test that still passes doesn't protect anything. Often its assertion is looser than the promise, or its expected value came from running the code.
+- **Rework the internals** while every result stays the same. A test that fails now is pinned to the internals, and each refactor will have to rewrite it.
+
+A good test fails after the first edit and passes after the second. Use the same two edits on a test you're about to write. Assert what the code's user sees. The payload that an outside service receives is behavior, and a call to an internal helper isn't.
+
 When near-duplicates compete, the clearest one stays. A test that would stay but reads badly gets a one-line rewrite suggestion, and the ruling does not depend on the rewrite.

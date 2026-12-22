@@ -1,6 +1,6 @@
 ---
 name: test-design
-version: 1.0.0
+version: 1.1.0
 description: |
   Decide what to test and why, then write tests that protect the behaviors users
   depend on. Takes a diff, a feature, a file, or a suite. Starts from capabilities,

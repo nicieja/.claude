@@ -1,6 +1,6 @@
 ---
 name: code-build
-version: 1.3.0
+version: 1.4.0
 description: |
   Build a slice of code from a plan, a spec, or a request, in the style of the
   codebase that receives it. Frames the smallest slice and reads the local
@@ -34,6 +34,7 @@ Build the slice so that it reads as if one careful engineer wrote both the featu
 
 - The idea is half-formed and needs a plan first → `/idea-spec`.
 - The change needs a cleanup pass → `/code-simplify`, or `/code-refactor` for a restructure across many files.
+- The change would edit many files for one rule → `/code-refactor for <the change>` first, which gives the rule one place. Then build on it.
 - The diff needs a review before merge → `/pr-review`.
 - Defensive code, or an addition with no caller, to cut → `/code-simplify`.
 - The tests for the change need design → `/test-design`.
@@ -86,7 +87,7 @@ An open question in the plan that running something would answer goes to `/idea-
 
 Build it end-to-end, in the style of the surrounding code, with intent-carrying names. Don't add a speculative abstraction or an unrequested guard.
 
-**A bug fix starts with a repro.** Reproduce the bug on the layer where it shows, as `/test-prove` Step 5 describes, and commit the failing repro before the fix. When a test isn't practical, use the closest executable check, such as a script or a request against the running app, and say why. Test one hypothesis at a time, and revert the code written for a hypothesis the evidence refuted. Each line of the fix needs evidence behind it, so code that only might help stays out. Never weaken an assertion or edit a test to match the code. When two fixes that rest on the same assumption have both failed, stop fixing. Write the assumption down as one sentence, and test it before trying a third fix.
+**A bug fix starts with a repro.** Reproduce the bug on the layer where it shows, as `/test-prove` Step 5 describes, and commit the failing repro before the fix. When a test isn't practical, use the closest executable check, such as a script or a request against the running app, and say why. Test one hypothesis at a time, and revert the code written for a hypothesis the evidence refuted. Fix the first place where the state went wrong, which is often not where the error showed. Ask whether the system may be in the state that broke the code. If it may, the code that broke has to handle that state. If it may not, find what produced the state, because a guard at the symptom hides the bug. Each line of the fix needs evidence behind it, so code that only might help stays out. Never weaken an assertion or edit a test to match the code. When two fixes that rest on the same assumption have both failed, stop fixing. Write the assumption down as one sentence, and test it before trying a third fix.
 
 ### Step 4: Verify
 
