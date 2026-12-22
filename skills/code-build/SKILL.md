@@ -1,6 +1,6 @@
 ---
 name: code-build
-version: 1.3.0
+version: 1.4.0
 description: |
   Build a slice of code from a plan, a spec, or a request, in the style of the
   codebase that receives it. Frames the smallest slice and reads the local
@@ -34,6 +34,7 @@ Build the slice so that it reads as if one careful engineer wrote both the featu
 
 - The idea is half-formed and needs a plan first → `/idea-spec`.
 - The change needs a cleanup pass → `/code-simplify`, or `/code-refactor` for a restructure across many files.
+- The change would edit many files for one rule → `/code-refactor for <the change>` first, which gives the rule one place. Then build on it.
 - The diff needs a review before merge → `/pr-review`.
 - Defensive code, or an addition with no caller, to cut → `/code-simplify`.
 - The tests for the change need design → `/test-design`.
