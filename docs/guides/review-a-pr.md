@@ -2,7 +2,7 @@
 
 At the end of this guide, you know what a pull request does, what's wrong with it, and whether it works.
 
-The skills here leave your code and the pull request as they are. Posting a review is up to you.
+Each step starts with a sentence from you. Use your own words, because the agent picks the skill by what you ask for. The steps leave your code and the pull request as they are, and posting a review is up to you.
 
 ## Before you start
 
@@ -12,10 +12,10 @@ The skills here leave your code and the pull request as they are. Posting a revi
 ## Read it in order
 
 ```text
-/pr-guide 123
+Help me read PR 123 before I review it.
 ```
 
-Use the number or the URL of the pull request. Without either, the skill takes your current branch.
+Use the number or the URL of the pull request. Without either, the agent takes your current branch. Say that you're about to review it. If you only ask to be walked through it, you get a plain explanation instead.
 
 The guide splits the diff into a few sections, with the core of the change first. Each one has two sentences on what the part does, then its code. This is the start of the guide for [this repo's first pull request](https://github.com/nicieja/.claude/pull/1):
 
@@ -31,7 +31,7 @@ still means what its name says, using a new list of drift signs in its guide
 ## Find the problems
 
 ```text
-/pr-review 123
+Review PR 123.
 ```
 
 The review looks for what tests miss, such as a bug in a rare case or a design that will be hard to undo. It gives a list of findings and a recommendation. In a small sample repo, a change that refuses empty orders got this:
@@ -60,17 +60,17 @@ A finding marked `Unverified` depends on data that the review couldn't see.
 ## Prove that it works
 
 ```text
-/test-prove 123
+Prove that PR 123 works.
 ```
 
-This one runs the code, in a separate checkout. It states the one fact that makes the change safe, then tries to break it. For a bug fix, it also runs the old code, to show that the bug was real. For the same sample change, it printed this:
+This time the agent runs the code, in a separate checkout. It states the one fact that makes the change safe, then tries to break it. For a bug fix, it also runs the old code, to show that the bug was real. For the same sample change, it printed this:
 
 ```text
 old code   FAIL | place() refuses    | observed: returned 0
 new code   PASS | place() refuses    | observed: OrderError: An order with no items can't be placed
 ```
 
-It can also test a claim in your own words, such as `/test-prove "a retry can't charge twice"`.
+You can also ask about one claim, such as "Prove that a retry can't charge twice."
 
 ## Post your review
 
@@ -78,10 +78,10 @@ Write the review yourself, from what you found. An agent can post a comment on a
 
 ## Check that it works
 
-`/pr-review` gives one recommendation, such as approve or request changes. `/test-prove` lists what it left unproven, and the cheapest check for each. Its scripts and output are in `~/.cache/agent-evidence/`.
+The review gives one recommendation, such as approve or request changes. The proof lists what it left unproven, and the cheapest check for each. Its scripts and output are in `~/.cache/agent-evidence/`.
 
 ## Next steps
 
-- [Set up the project](set-up-a-project.md), so that `/test-prove` knows how to run your app.
+- [Set up the project](set-up-a-project.md), so that an agent knows how to run your app.
 - [From an idea to a pull request](from-idea-to-pr.md) covers your own changes.
-- [Skills and commands](../reference/skills.md#pr-review) has every form of these skills.
+- [Skills and commands](../reference/skills.md) lists what else you can ask for.

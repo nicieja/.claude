@@ -1,8 +1,8 @@
 # .claude
 
-This is a library of skills, rules, and hooks for Claude Code and Codex. It's for engineers who already use one of them, and who want to hand over a whole task instead of watching each turn.
+This is a library of skills, rules, and hooks for Claude Code and Codex. It's for engineers who already use one of them, and who want to hand over a whole task instead of watching each turn. You say what you want done in your own words, and the agent picks the skill for it.
 
-The rules tell an agent to act first, then report what it did and how to undo it. It edits files in your repos, and may post signed comments on your own pull requests, without asking. Claude Code's own permission prompts still work the way your settings have them.
+The rules tell an agent to act first, then report what it did and how to undo it. It edits files in your repos, and may post signed comments on your own pull requests and issues, without asking. [What it changes](docs/reference/what-it-changes.md) has the full list. Claude Code's own permission prompts still work the way your settings have them.
 
 Merges, deploys, and force pushes wait for you. A script refuses the usual commands for a merge or a force push before they run. It has [gaps](docs/reference/guards.md#gaps-in-the-outward-guard), and a deploy has only the rule.
 
@@ -71,25 +71,25 @@ The [quickstart](docs/guides/quickstart.md#check-that-it-works) goes on to check
 
 ## Read a pull request
 
-Start a new Claude Code session, because the rules load when a session starts. Then type this:
+Start a new Claude Code session, because the rules load when a session starts. Then ask for help with a pull request:
 
 ```text
-/pr-guide https://github.com/nicieja/.claude/pull/1
+Help me read https://github.com/nicieja/.claude/pull/1 before I review it.
 ```
 
-You get the pull request as numbered sections, with the core of the change first. The skill only reads. [Review a pull request](docs/guides/review-a-pr.md) goes on to finding problems and proving that a change works.
+You get the pull request as numbered sections, with the core of the change first. The agent only reads it. [Review a pull request](docs/guides/review-a-pr.md) goes on to finding problems and proving that a change works.
 
 ## Build a change
 
 Open Claude Code in one of your repos, and describe a small change:
 
 ```text
-/code-build refuse to place an order that has no items
+Refuse to place an order that has no items.
 ```
 
-The skill leaves a new feature uncommitted, and its report ends with the command that undoes it. [From an idea to a pull request](docs/guides/from-idea-to-pr.md) covers the plan before it and the pull request after it.
+The agent leaves a new feature uncommitted, and its report ends with the command that undoes it. [From an idea to a pull request](docs/guides/from-idea-to-pr.md) covers the plan before it and the pull request after it.
 
-You don't have to type a skill's name. Most skills start when your message matches them, and the agent says which one it's starting.
+There are no skill names to learn. The agent goes by what you ask for, and says which skill it's starting. For a very small change, it may do the work without one.
 
 ## Make the rules yours
 
@@ -99,7 +99,7 @@ Claude Code doesn't load `CLAUDE.mine.md`. Copy what you still want from it into
 
 ## Find your way around
 
-- [Skills and commands](docs/reference/skills.md): what each one does and when it runs, with the forms you can type.
+- [Skills and commands](docs/reference/skills.md): what you can ask for, and what the agent runs when you do.
 - [All the docs](docs/README.md): guides by the job you want to do, and pages to look things up.
 - [Refused commands](docs/reference/guards.md): why a hook stopped a command, and what to do next.
 - [How it works](docs/concepts/how-it-works.md): what loads when, and which rule takes precedence.

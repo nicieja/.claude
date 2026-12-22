@@ -36,10 +36,10 @@ The prose linter has rules of its own. `vale/.vale.ini` turns them on and off, a
 1. Run `git rm -r skills/<name>`.
 2. Delete its row from the trigger map in `AGENTS.md`.
 3. Run `bin/docs`, which updates [the skills page](../reference/skills.md).
-4. Run `bin/check`. It lists each file and line that still tells someone to type the skill. Other mentions, such as a path to its folder, take a search for its name.
+4. Run `bin/check`. It lists each file and line that still has the skill's name as a command. Other mentions, such as a path to its folder, take a search for its name.
 5. For Codex, `bin/setup --apply` removes the skill's link.
 
-To keep a skill and stop it from running on its own, delete only its row. Then add its name to `TRIGGER_EXEMPT` in `bin/check`, and run `bin/docs`. You can still type it, and another skill can still start it.
+To keep a skill and stop it from running on its own, delete only its row. Then add its name to `TRIGGER_EXEMPT` in `bin/check`, and run `bin/docs`. It then runs when you type its name after a slash, or when another skill starts it.
 
 ## Add a skill
 
@@ -79,5 +79,5 @@ A merge doesn't change your `settings.json`, because it's your own copy. When `s
 
 - [Finish the setup](finish-setup.md#check-each-commit) so that `bin/check` runs on each commit.
 - [What enforces each rule](../reference/enforcement.md) shows which rules have a check behind them.
-- [`/self-improve`](../reference/skills.md#self-improve) turns a correction you give an agent into a rule or a check.
+- When an agent repeats a mistake, ask it to [turn your correction into a rule or a check](../reference/skills.md#self-improve).
 - [Remove it](remove.md) takes the library out.

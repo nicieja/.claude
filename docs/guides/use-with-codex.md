@@ -45,11 +45,13 @@ Cursor doesn't run the hooks. Its merges and force pushes wait for you only beca
 | Notes for a project's skills | Load when a session starts, and not again when a skill runs |
 | The prose linter | Runs only on commits in this repo |
 
-Scheduling a wake-up is one such tool. Codex stops at that step, and says that the rest needs Claude Code. If you sent the work to Codex with `/work-delegate`, type [`/work-delegate check`](../reference/skills.md#work-delegate) in Claude Code to finish it. Otherwise, start the skill again there.
+Scheduling a wake-up is one such tool. Codex stops at that step, and says that the rest needs Claude Code. If Claude Code handed the work to Codex, ask Claude Code to check on it. Otherwise, ask for the same work there.
 
 ## Optional: hand work to Codex
 
-[`/work-delegate`](../reference/skills.md#work-delegate) writes a brief for a task and picks who builds it. Codex is one of the choices only in projects that list it in `context/<project>/delegation.md`, and it works in a checkout of its own. The [template](../../context.example/delegation.md) shows how to list it.
+Ask Claude Code for it, such as "Hand this to Codex: add a test for canceling an order twice." It writes a brief and [picks who builds it](../reference/skills.md#work-delegate).
+
+Codex is one of the choices only in projects that list it in `context/<project>/delegation.md`, and it works in a checkout of its own. The [template](../../context.example/delegation.md) shows how to list it.
 
 ## Check that it works
 

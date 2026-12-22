@@ -5,10 +5,10 @@
   bin/docs --check   write nothing, and exit 1 when the page is out of date
                      (bin/check runs this)
 
-A skill's entry comes from its SKILL.md, which gives the description and the
-forms under "## Arguments". When it runs, and whether it waits for a yes, come
-from AGENTS.md. A command's entry comes from its front matter. Only files that git
-tracks are listed, so a private skill doesn't end up on a public page.
+An entry says what the skill does, from its description, and when the agent picks
+it, from AGENTS.md. The reader says what they want in their own words, so the page
+leaves out the forms a skill can be typed in. Only files that git tracks are
+listed, so a private skill doesn't end up on a public page.
 
 Stdlib only.
 """
@@ -38,11 +38,11 @@ INTRO = """\
 
 # Skills and commands
 
-Look up what a skill does, when it runs, and what to type.
+Look up what you can ask for, and what the agent runs when you do.
 
-Most skills run on their own when the conversation matches them. You can also type any of
-them. Each entry lists the forms you can type. Many skills take options too, such as
-`--review` to stop and ask first, and the linked skill lists them.
+You don't need these names. Say what you want done, and the agent picks the skill and
+tells you which one it's starting. To pick one yourself, type its name after a slash. The
+linked skill lists the options it takes.
 
 In this text, "I" and "me" are the person running the agent, so that's you.
 """
@@ -102,51 +102,39 @@ def waits():
 
 def runs(name, triggered, waiting):
     if name not in triggered:
-        return "Runs only when you type it."
+        return f"The agent might not pick this one by itself. To run it, type `/{name}`."
     involved = f"when the conversation involves {triggered[name]}."
     if name not in waiting:
         return f"Runs {involved}"
     if not waiting[name]:
-        return f"Suggested {involved}\n\nWaits for your yes before it starts."
+        return (f"Suggested {involved}\n\n"
+                "Waits for your yes before it starts, unless you asked for that work yourself.")
     return f"Runs {involved}\n\nWaits for your yes in one case: {waiting[name]}."
 
 
-def skill_entry(name, triggered, waiting):
-    rel = f"skills/{name}/SKILL.md"
+def entry(rel, name, triggered, waiting):
     description = find(rel, r"^description: (?:\|\n)?((?-s:.+\n(?:  .*\n)*))", "description")
     summary = first_sentence(description).split(": ")[0].rstrip(".")
-    forms = re.findall(r"^- (`/.*?)(?=^- |\Z)", section(rel, "## Arguments"), re.M | re.S)
-    usage = "\n".join(f"- {first_sentence(form)}" for form in forms)
     return (f"### {name}\n\n{summary}.\n\n{runs(name, triggered, waiting)}\n\n"
-            f"{usage}\n\n[Read the skill](../../{rel})\n")
-
-
-def command_entry(name, triggered, waiting):
-    rel = f"commands/{name}.md"
-    description = find(rel, r"^description: ([^\n]+)", "description")
-    hint = re.search(r'^argument-hint: "?([^"\n]*)', read(rel), re.M)
-    typed = f"/{name} {hint.group(1)}" if hint else f"/{name}"
-    return (f"### {name}\n\n{description}.\n\n{runs(name, triggered, waiting)}\n\n"
-            f"- `{typed}`\n\n[Read the command](../../{rel})\n")
+            f"[Read the instructions](../../{rel})\n")
 
 
 def render():
     known = triggers(), waits()
-    skills = sorted(path.parent.name for path in tracked(":(glob)skills/*/SKILL.md"))
+    skills = {path.parent.name: path for path in tracked(":(glob)skills/*/SKILL.md")}
     for name in skills:
         if name.split("-")[0] not in GROUPS:
             fail(f"skills/{name}/SKILL.md", "docs/reference/skills.md has no section for the "
                  "skill's prefix", "add the prefix to GROUPS in bin/docs")
-    sections = [(title, [name for name in skills if name.split("-")[0] == prefix], skill_entry)
+    sections = [(title, {name: rel for name, rel in skills.items() if name.split("-")[0] == prefix})
                 for prefix, title in GROUPS.items()]
-    sections.append(("Commands", sorted(path.stem for path in tracked(":(glob)commands/*.md")),
-                     command_entry))
+    sections.append(("Commands", {path.stem: path for path in tracked(":(glob)commands/*.md")}))
 
     contents = ["| Section | Skills |", "| --- | --- |"]
     body = []
-    for title, names, entry in sections:
-        contents.append(f"| {title} | {', '.join(f'[{name}](#{name})' for name in names)} |")
-        body += [f"## {title}\n", *(entry(name, *known) for name in names)]
+    for title, files in sections:
+        contents.append(f"| {title} | {', '.join(f'[{name}](#{name})' for name in files)} |")
+        body += [f"## {title}\n", *(entry(rel, name, *known) for name, rel in files.items())]
     return "\n".join([INTRO, *contents, "", *body])
 
 

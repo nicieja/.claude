@@ -18,11 +18,13 @@ A change to the rules applies from the next session, and a change to a skill app
 
 ## The trigger map
 
-The trigger map is a table in `AGENTS.md` that decides when a skill starts. Each row pairs a situation with a skill, such as "test strategy, what to test, missing coverage" with `/test-design`. When your message matches a row, the agent says which skill it's starting, and you can stop it there. Press Esc, or say so.
+The trigger map is a table in `AGENTS.md` that decides when a skill starts. Each row pairs a situation with a skill, such as "test strategy, what to test, missing coverage" with `/test-design`. You say what you want in your own words, and you don't need to know the skills' names.
 
-A skill can also start another one. `/pr-open` runs `/test-prove` when nothing has tested the change yet.
+When your message matches a row, the agent says which skill it's starting. To stop it there, press Esc or say so. If it picks the wrong one, say what you want instead, or type a skill's name after a slash. For a very small task, the agent may do the work without a skill.
 
-Some skills take a lot of your time or start many agents. For those, the agent suggests the skill in one line and waits for your yes. You can also type any skill's name yourself. [The skills page](../reference/skills.md) says which ones wait, and [Make it yours](../guides/make-it-yours.md#drop-a-skill) covers how to turn one off.
+A skill can also start another one. When you ask for a pull request and nothing has tested the change yet, the agent proves that it works first.
+
+Some skills take a lot of your time or start many agents. For those, the agent suggests the skill in one line and waits for your yes, unless you asked for that work yourself. [The skills page](../reference/skills.md) says which ones wait, and [Make it yours](../guides/make-it-yours.md#drop-a-skill) covers how to turn one off.
 
 ## Which rule takes precedence
 
@@ -41,14 +43,14 @@ A repo's own `CLAUDE.md` loads next to the library's, and Claude reads both. Nei
 This is a real run in a small sample repo, from this message:
 
 ```text
-/code-build refuse to place an order that has no items
+Refuse to place an order that has no items.
 ```
 
 ```mermaid
 flowchart TD
-    A[Your message] --> B[The skill loads]
+    A[Your message] --> B[The agent picks a skill,<br>and its steps load]
     B --> C[The agent reads the code<br>and the project's notes]
-    C --> D[It writes a failing test,<br>then the fix]
+    C --> D[It writes a failing test,<br>then the change]
     D --> E[A second agent reviews the diff]
     E --> F[The report: changed, check, undo]
     F --> G{Does it leave<br>your machine?}
@@ -56,9 +58,9 @@ flowchart TD
     G -->|Yes| I[The rules say if it asks you first,<br>and the hooks check the command]
 ```
 
-- **The skill set the steps.** The new test failed on the old code with `OrderError not raised`, and passed after the fix.
-- **A second agent read the diff.** It saw only the code and the request. It noticed that a canceled order can be placed again, a bug that was there before.
-- **The agent left that bug alone.** Fixing it changes behavior nobody asked about, and the rules make that your call. It came back as a question.
+- **The agent picked the skill.** It said `Running /code-build for this one`, and followed the steps in it. The new test failed on the old code with `OrderError not raised`, and passed after the change.
+- **A second agent read the diff.** It saw only the code and the request, and had no findings.
+- **The agent left an old bug alone.** It noticed that a canceled order can be placed again. Fixing that changes behavior nobody asked about, and the rules make it your call. It came back as a question.
 - **The report ended with the undo**, as a command to paste:
 
   ```text
@@ -70,6 +72,6 @@ The change was left uncommitted. To push it, the agent asks first.
 ## See also
 
 - [Why it's built this way](trust.md): the reasons behind these parts.
-- [Skills and commands](../reference/skills.md): what each one does, and what to type.
+- [Skills and commands](../reference/skills.md): what you can ask for.
 - [What enforces each rule](../reference/enforcement.md): which rules have a script behind them.
 - [Set up a project](../guides/set-up-a-project.md): the notes in `context/`, and how to write them.

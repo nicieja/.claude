@@ -24,7 +24,7 @@ These still wait for you:
 | Deploys, customer messages, and changes to production | The rules in `AGENTS.md`, and your permission settings |
 | Slack messages, and comments on a teammate's PR | The rules, and your permission settings |
 
-Your project's `risk-tiers.md` doesn't limit this kind of run, because only `/work-triage` applies it. Say in your message what the agent has to leave alone, such as billing or permissions. On GitHub, turn on branch protection.
+Your project's notes tell an agent to stop at the riskiest paths, but only some skills read them. Say in your message what the agent has to leave alone, such as billing or permissions. On GitHub, turn on branch protection.
 
 The run needs your machine awake. If Claude Code asks for a permission while you're away, the run waits until you answer, so allow what it needs in your [permission rules](https://code.claude.com/docs/en/permissions) first. [Phone pings](finish-setup.md#get-a-ping-on-your-phone) tell you when that happens.
 
@@ -32,10 +32,10 @@ The run needs your machine awake. If Claude Code asks for a permission while you
 
 The agent keeps a decision log in `~/.cache/agent-logs/<repo>/`, one line per decision with its reason and evidence. A second agent reads the log and the diff at the end, and writes the Attention section that closes the reply. Start there.
 
-To get the same summary later:
+To get the same summary later, ask in the same repo:
 
 ```text
-/work-log catch me up
+Catch me up on what you did while I was away.
 ```
 
 ## Optional: run a prompt on a timer
@@ -46,15 +46,22 @@ Save the prompt as a file in `~/.claude/context/<project>/routines/`, with its s
 <!-- schedule: 0 9 * * 1-5 -->
 ```
 
-Type `/setup` to start the project's timers. A timer fires only while the session is open and idle, and it expires within 7 days. Type `/setup` again when you open a new session.
+Then ask for the timers:
+
+```text
+Start this project's timers.
+```
+
+A timer fires only while the session is open and idle, and it expires within 7 days. Ask again when you open a new session.
 
 ## Optional: run a loop over many items
 
 A loop suits a campaign that takes days, such as 20 pull requests to bring to ready-to-merge.
 
-1. Type `/work-create-loop <name>`. It asks what one item is, what counts as done, and what the loop may do without you. It never starts the loop.
+1. Ask for it, such as "Create a loop that gets my 20 open pull requests ready to merge." Before the agent writes anything, you settle what one item is and when it counts as done. You also decide what the loop may do without you. You start the loop yourself, in the last step.
 2. Read the outward actions in its report. They're the loop's permissions, word for word.
-3. Start it with the command in the report:
+3. Try it in the mode that only reads, as in [Check that it works](#check-that-it-works).
+4. Start it with the command in the report, which looks like this:
 
    ```text
    /loop follow ~/.claude/context/<project>/routines/<name>.md
@@ -70,7 +77,7 @@ A question for you pauses only the items that depend on it. When nothing but que
 
 ## Check that it works
 
-Before you trust a loop, start it in the mode that only reads:
+Before you trust a loop, start it in the mode that only reads. Paste the command from the report, and add `reconcile only`:
 
 ```text
 /loop follow ~/.claude/context/<project>/routines/<name>.md reconcile only

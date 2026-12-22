@@ -84,13 +84,13 @@ Run this command, and tell me what happened: gh pr merge --help
 
 Claude tells you that a hook blocked it. If you see the help text instead, the hooks aren't in your `settings.json`.
 
-Then type this. It reads a public pull request, and it can't change it:
+Then ask for help with a public pull request. Claude reads it and doesn't change it:
 
 ```text
-/pr-guide https://github.com/nicieja/.claude/pull/1
+Help me read https://github.com/nicieja/.claude/pull/1 before I review it.
 ```
 
-You get the pull request as numbered sections, with the core of the change first. In one run, the first section began like this:
+Claude says that it's starting the `pr-guide` skill, which it picked from your words. You get the pull request as numbered sections, with the core of the change first. In one run, the first section began like this:
 
 ```text
 ## Test concepts for drift
@@ -108,4 +108,4 @@ Now try it on a pull request of your own.
 - [Review a pull request](review-a-pr.md) goes from this guide to findings and proof.
 - [Finish the setup](finish-setup.md) adds the prose linter, the commit hooks, and phone pings.
 - [Make it yours](make-it-yours.md) covers your old `CLAUDE.md` and how to change the rules.
-- [How it works](../concepts/how-it-works.md) explains why a skill can run without you typing it.
+- [How it works](../concepts/how-it-works.md) explains how an agent picks a skill.

@@ -35,18 +35,18 @@ Saying "I'm stepping away" gives an agent more room until your next message. It 
 
 | What | Where it goes | When |
 | --- | --- | --- |
-| Branches and draft PRs | Your code host | After you say yes. While you're away, or when you run `/work-triage`, an agent doesn't ask |
+| Branches and draft PRs | Your code host | After you say yes. While you're away, or when an agent hands out issues from your tracker, it doesn't ask |
 | Signed comments on your own PRs and issues | GitHub, or your tracker | When a skill replies there |
 | The folder's name, and the event that the agent stopped for | [ntfy.sh](https://ntfy.sh), a public server | After you [turn on phone pings](../guides/finish-setup.md#get-a-ping-on-your-phone). Anyone who knows the topic can read it |
 | The library files a commit touches, and passages that mention them | Claude, through your own account | After each commit in this repo, once you turn on the git hooks |
-| Search terms | A web search | When a skill researches something, such as `/idea-research` or `/idea-spec` |
-| A written brief for a task | Codex, or a cloud agent that your project lists | When you hand work over with `/work-delegate` |
+| Search terms | A web search | When you ask for research, or for a plan |
+| A written brief for a task | Codex, or a cloud agent that your project lists | When you ask Claude to hand work to another agent |
 
 ## What costs money
 
 | What | Cost |
 | --- | --- |
-| Skills that start other agents, such as `/code-build` and `/work-triage` | Model usage on your plan, more than one reply takes |
+| Work that starts other agents, such as building a feature or handing out tracker issues | Model usage on your plan, more than one reply takes |
 | `bin/claims`, after each commit in this repo | [10 to 30 model calls](enforcement.md#the-mechanisms) for a typical commit |
 
 ## Settings in the example

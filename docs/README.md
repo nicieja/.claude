@@ -12,7 +12,7 @@ These pages cover a library of skills, rules, and hooks for Claude Code and Code
 | --- | --- |
 | [Review a pull request](guides/review-a-pr.md) | Read someone's change in order, find its problems, and prove it works |
 | [From an idea to a pull request](guides/from-idea-to-pr.md) | Plan, build, publish, and get to ready-to-merge |
-| [Set up a project](guides/set-up-a-project.md) | Tell the skills how one of your repos works |
+| [Set up a project](guides/set-up-a-project.md) | Tell agents how one of your repos works |
 | [Run without you](guides/run-unattended.md) | Step away from a task, or run a loop for days |
 | [Use it with Codex and Cursor](guides/use-with-codex.md) | Share the rules and skills with other agents |
 | [Finish the setup](guides/finish-setup.md) | Turn on the prose linter, the commit checks, and phone pings |
@@ -23,7 +23,7 @@ These pages cover a library of skills, rules, and hooks for Claude Code and Code
 
 | Page | What it's for |
 | --- | --- |
-| [Skills and commands](reference/skills.md) | What each one does, when it runs, and what to type |
+| [Skills and commands](reference/skills.md) | What you can ask for, and what the agent runs when you do |
 | [Refused commands](reference/guards.md) | The reason a command was stopped, and what to do next |
 | [What it changes](reference/what-it-changes.md) | What it touches, sends, and spends |
 | [What enforces each rule](reference/enforcement.md) | The rules that have a hook or a check behind them |

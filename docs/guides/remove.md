@@ -47,7 +47,7 @@ You have these only if you [finished the setup](finish-setup.md) or [set up Code
 
 ## Check that it works
 
-Start a new session and type `/pr-guide`. Claude Code no longer knows the command.
+Start a new session and ask Claude which skills it has. The library's skills, such as `pr-guide`, are gone from the list.
 
 Your settings, history, and own skills are still in `~/.claude`. A few files that git ignored are too, and you can delete the ones you don't need:
 
