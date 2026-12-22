@@ -50,7 +50,7 @@ impossible. Add a row here when a rule gets its mechanism.
   calls, at about 2 cents each. A disagreement between files that don't mention
   each other gets past it.
 - **A `bin/claims` warning** can be wrong, so check it before acting on it. In the
-  script's trial it caught 19 of 20 planted contradictions, and 8 of its 12
+  script's trial it caught 18 or 19 of 20 planted contradictions, and 8 of its 12
   warnings on the library were real.
 - **`.githooks/`** runs on every commit in this repo once `core.hooksPath`
   points at it. `bin/setup` reports when it doesn't. `git commit --no-verify`

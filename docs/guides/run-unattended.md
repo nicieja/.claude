@@ -30,7 +30,7 @@ The run needs your machine awake. If Claude Code asks for a permission while you
 
 ## Read what it decided
 
-The agent keeps a decision log in `~/.cache/agent-logs/<repo>/`, one line per decision with its reason and evidence. A second agent reads the log and the diff at the end, and writes the Attention section that closes the reply. Start there.
+The agent keeps a decision log in `~/.cache/agent-logs/<repo>/`, one line per decision with its reason and evidence. A second agent reads the log, the diff, and the report at the end, and flags what deserves your attention. The flags are in the Attention section at the end of the reply. Start there.
 
 To get the same summary later, ask in the same repo:
 
@@ -88,4 +88,4 @@ It prints a table with the state of each item, and changes none of them. Compare
 ## Next steps
 
 - [Refused commands](../reference/guards.md) lists what a hook stops even while you're away.
-- [Why it's built this way](../concepts/trust.md) explains what has to be true before you leave.
+- [Then you can leave](../concepts/leaving.md) explains the limits, and who checks the log.

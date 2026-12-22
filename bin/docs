@@ -20,17 +20,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PAGE = "docs/reference/skills.md"
 
-# The page's sections, in order, by the prefix of a skill's name.
+# The page's sections, in order, by the prefix of a skill's name. The ones that
+# set this library apart come first.
 GROUPS = {
-    "idea": "Plan and decide",
-    "code": "Write and clean up code",
+    "self": "Improve this library",
     "test": "Test and prove",
+    "code": "Write and clean up code",
+    "work": "Run longer work",
+    "idea": "Plan and decide",
     "pr": "Open and review PRs",
     "production": "Debug production",
-    "docs": "Write docs",
-    "work": "Run longer work",
     "market": "Position and launch",
-    "self": "Improve this library",
+    "docs": "Write docs",
 }
 
 INTRO = """\

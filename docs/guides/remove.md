@@ -6,7 +6,7 @@ Follow the steps in order. The hooks go first, because Claude Code runs them bef
 
 ## Take the hooks out of your settings
 
-Open `~/.claude/settings.json` and delete the `hooks` block that you copied in. Keep any hooks of your own.
+Open `~/.claude/settings.json` and delete each hook that runs a script from `.claude/bin/hooks/`. The others in the `hooks` block are your own, so keep them. If the whole file is a copy of the example, delete the file.
 
 ## Take the library's files out
 
@@ -29,6 +29,8 @@ git --git-dir ~/claude-library.git diff origin/main main
 If you moved to your own fork, use `upstream/main` in place of `origin/main`.
 
 ## Put your own rules back
+
+If you had a `CLAUDE.md` before the install, give it its name back:
 
 ```bash
 mv CLAUDE.mine.md CLAUDE.md
@@ -54,7 +56,6 @@ Your settings, history, and own skills are still in `~/.claude`. A few files tha
 | Left in `~/.claude` | What it is |
 | --- | --- |
 | `context/` | The notes on your projects, with their history |
-| `settings.mine.json` | Your settings from before the install. Delete it before you install again |
 | `ntfy-topic` | The topic for phone pings |
 | `codex/config.toml` | Your Codex config, if you set up Codex |
 | `vale/styles/` | The linter's downloaded rules |

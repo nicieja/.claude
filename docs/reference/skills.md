@@ -12,16 +12,214 @@ In this text, "I" and "me" are the person running the agent, so that's you.
 
 | Section | Skills |
 | --- | --- |
-| Plan and decide | [idea-challenge](#idea-challenge), [idea-goal](#idea-goal), [idea-moonshot](#idea-moonshot), [idea-primitive](#idea-primitive), [idea-prototype](#idea-prototype), [idea-research](#idea-research), [idea-slice](#idea-slice), [idea-spec](#idea-spec) |
-| Write and clean up code | [code-build](#code-build), [code-deslop](#code-deslop), [code-refactor](#code-refactor), [code-simplify](#code-simplify), [code-sweep](#code-sweep), [code-uncomment](#code-uncomment), [code-upgrade-stack](#code-upgrade-stack), [code-worktree](#code-worktree) |
+| Improve this library | [self-ablate](#self-ablate), [self-heal](#self-heal), [self-improve](#self-improve) |
 | Test and prove | [test-design](#test-design), [test-prove](#test-prove), [test-prune](#test-prune), [test-verify](#test-verify) |
+| Write and clean up code | [code-build](#code-build), [code-deslop](#code-deslop), [code-refactor](#code-refactor), [code-simplify](#code-simplify), [code-sweep](#code-sweep), [code-uncomment](#code-uncomment), [code-upgrade-stack](#code-upgrade-stack), [code-worktree](#code-worktree) |
+| Run longer work | [work-bootstrap](#work-bootstrap), [work-create-loop](#work-create-loop), [work-delegate](#work-delegate), [work-firefight](#work-firefight), [work-log](#work-log), [work-retrospective](#work-retrospective), [work-triage](#work-triage) |
+| Plan and decide | [idea-challenge](#idea-challenge), [idea-goal](#idea-goal), [idea-moonshot](#idea-moonshot), [idea-primitive](#idea-primitive), [idea-prototype](#idea-prototype), [idea-research](#idea-research), [idea-slice](#idea-slice), [idea-spec](#idea-spec) |
 | Open and review PRs | [pr-babysit](#pr-babysit), [pr-guide](#pr-guide), [pr-open](#pr-open), [pr-review](#pr-review) |
 | Debug production | [production-incident](#production-incident), [production-query](#production-query) |
-| Write docs | [docs-write](#docs-write) |
-| Run longer work | [work-bootstrap](#work-bootstrap), [work-create-loop](#work-create-loop), [work-delegate](#work-delegate), [work-firefight](#work-firefight), [work-log](#work-log), [work-retrospective](#work-retrospective), [work-triage](#work-triage) |
 | Position and launch | [market-launch](#market-launch), [market-pitch](#market-pitch), [market-rehearse](#market-rehearse) |
-| Improve this library | [self-ablate](#self-ablate), [self-heal](#self-heal), [self-improve](#self-improve) |
+| Write docs | [docs-write](#docs-write) |
 | Commands | [ack](#ack), [conversation](#conversation), [explain](#explain), [prompt](#prompt), [setup](#setup), [trace-requirement](#trace-requirement) |
+
+## Improve this library
+
+### self-ablate
+
+Audit a repo's agent-facing text (AGENTS.md, CLAUDE.md, skills, cursor rules, spec docs) and replace what it can with code.
+
+Suggested when the conversation involves agent-facing text (AGENTS.md, skills, rules, spec docs) to convert into checks, or to measure by ablation for whether it changes what agents do.
+
+Waits for your yes before it starts, unless you asked for that work yourself.
+
+[Read the instructions](../../skills/self-ablate/SKILL.md)
+
+### self-heal
+
+Sweep the prompt library (every skill, command, and agent, self-heal included) for accretion debt.
+
+Runs when the conversation involves skill/command/agent prompts gone patchy from piecemeal edits; consolidating the library, or a project's context layer.
+
+Waits for your yes in one case: over the whole library.
+
+[Read the instructions](../../skills/self-heal/SKILL.md)
+
+### self-improve
+
+Turn the current session, or the corrections that recur across past sessions, into durable harness improvements.
+
+Runs when the conversation involves self-improvement, "what did we learn this session, update the skills".
+
+[Read the instructions](../../skills/self-improve/SKILL.md)
+
+## Test and prove
+
+### test-design
+
+Decide what to test and why, then write tests that protect the behaviors users depend on.
+
+Runs when the conversation involves test strategy, what to test, missing coverage, flaky tests.
+
+[Read the instructions](../../skills/test-design/SKILL.md)
+
+### test-prove
+
+Prove that a diff works by running it, not by reading it.
+
+Runs when the conversation involves proving a change works by running it: reproducing a bug, checking what changed on the running app, "what could this break?".
+
+[Read the instructions](../../skills/test-prove/SKILL.md)
+
+### test-prune
+
+Cut the tests a slice added that don't protect a behavior.
+
+Runs when the conversation involves tests an agent added on a branch or diff that look like more than the behavior needs (duplicates, framework checks, tests of internals).
+
+[Read the instructions](../../skills/test-prune/SKILL.md)
+
+### test-verify
+
+Give a project a scripted way to prove its behavior.
+
+Runs when the conversation involves a project with no scripted way to run the app and prove a feature works, or a feature map that is missing or has drifted.
+
+[Read the instructions](../../skills/test-verify/SKILL.md)
+
+## Write and clean up code
+
+### code-build
+
+Build a slice of code from a plan, a spec, or a request, in the style of the codebase that receives it.
+
+Runs when the conversation involves building a feature or a slice of code from a plan, a spec, or a request.
+
+[Read the instructions](../../skills/code-build/SKILL.md)
+
+### code-deslop
+
+Strip AI-slop from prose, restoring information density and honesty, without changing meaning.
+
+Runs when the conversation involves prose that reads AI-generated (verbose, jargon-stuffed, hedged, em-dash-ridden).
+
+[Read the instructions](../../skills/code-deslop/SKILL.md)
+
+### code-refactor
+
+Restructure code while its behavior stays the same.
+
+Runs when the conversation involves code to restructure while a check pins its behavior, from one concept or rule to put right up to code that grew by iteration or a port to a new layer. Also "what should I refactor?", or the structure to build first so that a coming change is small.
+
+Waits for your yes in one case: when it needs a plan file.
+
+[Read the instructions](../../skills/code-refactor/SKILL.md)
+
+### code-simplify
+
+Cut what a change doesn't need.
+
+Runs when the conversation involves code that guards states that can't happen, or adds parameters, fields, flags, or fallbacks no caller needs: needless rescues, retries, armor I didn't ask for.
+
+[Read the instructions](../../skills/code-simplify/SKILL.md)
+
+### code-sweep
+
+Treat a mistake found in one PR or file as a class.
+
+Runs when the conversation involves a mistake found in one PR or file that agents could have copied elsewhere, to find and fix in every open PR and on the default branch.
+
+[Read the instructions](../../skills/code-sweep/SKILL.md)
+
+### code-uncomment
+
+Delete the comments and lint suppressions that code doesn't need, and flag the code they were covering for.
+
+Runs when the conversation involves code or a diff stuffed with comments, or lint suppressions such as `rubocop:disable` and `@ts-ignore`.
+
+[Read the instructions](../../skills/code-uncomment/SKILL.md)
+
+### code-upgrade-stack
+
+Move an app to a newer Ruby or Rails, one minor version per run.
+
+Runs when the conversation involves an app to move to a newer Ruby or Rails, or an upgrade that stopped halfway, such as `load_defaults` behind the installed Rails.
+
+[Read the instructions](../../skills/code-upgrade-stack/SKILL.md)
+
+### code-worktree
+
+Give a task that writes code its own git checkout, and keep it until the task is done.
+
+Runs when the conversation involves a task that needs its own checkout, or a worktree to release or audit once the task is done.
+
+[Read the instructions](../../skills/code-worktree/SKILL.md)
+
+## Run longer work
+
+### work-bootstrap
+
+Set a project up so agents can work in it with little hand-holding.
+
+Suggested when the conversation involves a repo with no `context/<project>/` yet, or setting a project up so agents can work in it with little hand-holding.
+
+Waits for your yes before it starts, unless you asked for that work yourself.
+
+[Read the instructions](../../skills/work-bootstrap/SKILL.md)
+
+### work-create-loop
+
+Create a restartable loop routine for a campaign of many items that runs over days, one wake at a time.
+
+Suggested when the conversation involves a campaign of many items to drive to done over days, or a new restartable loop routine.
+
+Waits for your yes before it starts, unless you asked for that work yourself.
+
+[Read the instructions](../../skills/work-create-loop/SKILL.md)
+
+### work-delegate
+
+Hand a task to another executor, and pick up what comes back.
+
+Runs when the conversation involves work to hand to a cloud agent, `codex exec`, or a background subagent, or a check on work handed off earlier.
+
+[Read the instructions](../../skills/work-delegate/SKILL.md)
+
+### work-firefight
+
+Pair with the human on a weekly firefighting rotation.
+
+Suggested when the conversation involves a firefighting rotation session, with urgent fires, the support backlog, the dead job queue, and Sentry triage.
+
+Waits for your yes before it starts, unless you asked for that work yourself.
+
+[Read the instructions](../../skills/work-firefight/SKILL.md)
+
+### work-log
+
+Keep a decision log for a long or unattended run, so the user can audit it afterwards instead of rereading the whole transcript.
+
+Runs when the conversation involves a long or unattended run I'll review later, or "catch me up on what you did".
+
+[Read the instructions](../../skills/work-log/SKILL.md)
+
+### work-retrospective
+
+Run a retrospective on a PR, commit, Linear issue, or freeform piece of work.
+
+Runs when the conversation involves looking back on a completed PR/commit/issue, lessons learned, waste, debt.
+
+[Read the instructions](../../skills/work-retrospective/SKILL.md)
+
+### work-triage
+
+Fetch Linear issues with no PR attached, orchestrate parallel subagents through staged pipelines (understand → design → build → verify → review), auto-advance T0 to T2 issues and collect user feedback between stages on T3 (or run unattended with tiers and recorded resolutions), and push draft PRs when complete.
+
+Suggested when the conversation involves tracker issues already shaped and ready to build, which need dispatching and no more planning.
+
+Waits for your yes before it starts, unless you asked for that work yourself.
+
+[Read the instructions](../../skills/work-triage/SKILL.md)
 
 ## Plan and decide
 
@@ -93,108 +291,6 @@ Waits for your yes before it starts, unless you asked for that work yourself.
 
 [Read the instructions](../../skills/idea-spec/SKILL.md)
 
-## Write and clean up code
-
-### code-build
-
-Build a slice of code from a plan, a spec, or a request, in the style of the codebase that receives it.
-
-Runs when the conversation involves building a feature or a slice of code from a plan, a spec, or a request.
-
-[Read the instructions](../../skills/code-build/SKILL.md)
-
-### code-deslop
-
-Strip AI-slop from prose, restoring information density and honesty, without changing meaning.
-
-Runs when the conversation involves prose that reads AI-generated (verbose, jargon-stuffed, hedged, em-dash-ridden).
-
-[Read the instructions](../../skills/code-deslop/SKILL.md)
-
-### code-refactor
-
-Restructure code while its behavior stays the same.
-
-Runs when the conversation involves code to restructure while a check pins its behavior, from one concept or rule to put right up to code that grew by iteration or a port to a new layer. Also "what should I refactor?", or the structure to build first so that a coming change is small.
-
-Waits for your yes in one case: when it needs a plan file.
-
-[Read the instructions](../../skills/code-refactor/SKILL.md)
-
-### code-simplify
-
-Cut what a change doesn't need.
-
-Runs when the conversation involves code that guards states that can't happen, or adds parameters, fields, flags, or fallbacks no caller needs: needless rescues, retries, armor I didn't ask for.
-
-[Read the instructions](../../skills/code-simplify/SKILL.md)
-
-### code-sweep
-
-Treat a mistake found in one PR or file as a class.
-
-Runs when the conversation involves a mistake found in one PR or file that agents could have copied elsewhere, to find and fix in every open PR and on the default branch.
-
-[Read the instructions](../../skills/code-sweep/SKILL.md)
-
-### code-uncomment
-
-Delete the comments and lint suppressions that code doesn't need, and flag the code they were covering for.
-
-Runs when the conversation involves code or a diff stuffed with comments, or lint suppressions such as `rubocop:disable` and `@ts-ignore`.
-
-[Read the instructions](../../skills/code-uncomment/SKILL.md)
-
-### code-upgrade-stack
-
-Move an app to a newer Ruby or Rails, one minor version per run.
-
-Runs when the conversation involves an app to move to a newer Ruby or Rails, or an upgrade that stopped halfway, such as `load_defaults` behind the installed Rails.
-
-[Read the instructions](../../skills/code-upgrade-stack/SKILL.md)
-
-### code-worktree
-
-Give a task that writes code its own git checkout, and keep it until the task is done.
-
-Runs when the conversation involves a task that needs its own checkout, or a worktree to release or audit once the task is done.
-
-[Read the instructions](../../skills/code-worktree/SKILL.md)
-
-## Test and prove
-
-### test-design
-
-Decide what to test and why, then write tests that protect the behaviors users depend on.
-
-Runs when the conversation involves test strategy, what to test, missing coverage, flaky tests.
-
-[Read the instructions](../../skills/test-design/SKILL.md)
-
-### test-prove
-
-Prove that a diff works by running it, not by reading it.
-
-Runs when the conversation involves proving a change works by running it: reproducing a bug, checking what changed on the running app, "what could this break?".
-
-[Read the instructions](../../skills/test-prove/SKILL.md)
-
-### test-prune
-
-Cut the tests a slice added that don't protect a behavior.
-
-Runs when the conversation involves tests an agent added on a branch or diff that look like more than the behavior needs (duplicates, framework checks, tests of internals).
-
-[Read the instructions](../../skills/test-prune/SKILL.md)
-
-### test-verify
-
-Give a project a scripted way to prove its behavior.
-
-Runs when the conversation involves a project with no scripted way to run the app and prove a feature works, or a feature map that is missing or has drifted.
-
-[Read the instructions](../../skills/test-verify/SKILL.md)
-
 ## Open and review PRs
 
 ### pr-babysit
@@ -247,84 +343,6 @@ Runs when the conversation involves one claim about live runtime state to verify
 
 [Read the instructions](../../skills/production-query/SKILL.md)
 
-## Write docs
-
-### docs-write
-
-Write a docs page or a README, or rework one that is too long or mixes several jobs.
-
-Runs when the conversation involves a docs page or a README to write, or existing docs that are too long or mix several jobs.
-
-Waits for your yes in one case: over a whole folder.
-
-[Read the instructions](../../skills/docs-write/SKILL.md)
-
-## Run longer work
-
-### work-bootstrap
-
-Set a project up so agents can work in it with little hand-holding.
-
-Suggested when the conversation involves a repo with no `context/<project>/` yet, or setting a project up so agents can work in it with little hand-holding.
-
-Waits for your yes before it starts, unless you asked for that work yourself.
-
-[Read the instructions](../../skills/work-bootstrap/SKILL.md)
-
-### work-create-loop
-
-Create a restartable loop routine for a campaign of many items that runs over days, one wake at a time.
-
-Suggested when the conversation involves a campaign of many items to drive to done over days, or a new restartable loop routine.
-
-Waits for your yes before it starts, unless you asked for that work yourself.
-
-[Read the instructions](../../skills/work-create-loop/SKILL.md)
-
-### work-delegate
-
-Hand a task to another executor, and pick up what comes back.
-
-Runs when the conversation involves work to hand to a cloud agent, `codex exec`, or a background subagent, or a check on work handed off earlier.
-
-[Read the instructions](../../skills/work-delegate/SKILL.md)
-
-### work-firefight
-
-Pair with the human on a weekly firefighting rotation.
-
-Suggested when the conversation involves a firefighting rotation session, with urgent fires, the support backlog, the dead job queue, and Sentry triage.
-
-Waits for your yes before it starts, unless you asked for that work yourself.
-
-[Read the instructions](../../skills/work-firefight/SKILL.md)
-
-### work-log
-
-Keep a decision log for a long or unattended run, so the user can audit it afterwards instead of rereading the whole transcript.
-
-Runs when the conversation involves a long or unattended run I'll review later, or "catch me up on what you did".
-
-[Read the instructions](../../skills/work-log/SKILL.md)
-
-### work-retrospective
-
-Run a retrospective on a PR, commit, Linear issue, or freeform piece of work.
-
-Runs when the conversation involves looking back on a completed PR/commit/issue, lessons learned, waste, debt.
-
-[Read the instructions](../../skills/work-retrospective/SKILL.md)
-
-### work-triage
-
-Fetch Linear issues with no PR attached, orchestrate parallel subagents through staged pipelines (understand → design → build → verify → review), auto-advance T0 to T2 issues and collect user feedback between stages on T3 (or run unattended with tiers and recorded resolutions), and push draft PRs when complete.
-
-Suggested when the conversation involves tracker issues already shaped and ready to build, which need dispatching and no more planning.
-
-Waits for your yes before it starts, unless you asked for that work yourself.
-
-[Read the instructions](../../skills/work-triage/SKILL.md)
-
 ## Position and launch
 
 ### market-launch
@@ -353,35 +371,17 @@ Waits for your yes before it starts, unless you asked for that work yourself.
 
 [Read the instructions](../../skills/market-rehearse/SKILL.md)
 
-## Improve this library
+## Write docs
 
-### self-ablate
+### docs-write
 
-Audit a repo's agent-facing text (AGENTS.md, CLAUDE.md, skills, cursor rules, spec docs) and replace what it can with code.
+Write a docs page or a README, or rework one that is too long or mixes several jobs.
 
-Suggested when the conversation involves agent-facing text (AGENTS.md, skills, rules, spec docs) to convert into checks, or to measure by ablation for whether it changes what agents do.
+Runs when the conversation involves a docs page or a README to write, or existing docs that are too long or mix several jobs.
 
-Waits for your yes before it starts, unless you asked for that work yourself.
+Waits for your yes in one case: over a whole folder.
 
-[Read the instructions](../../skills/self-ablate/SKILL.md)
-
-### self-heal
-
-Sweep the prompt library (every skill, command, and agent, self-heal included) for accretion debt.
-
-Runs when the conversation involves skill/command/agent prompts gone patchy from piecemeal edits; consolidating the library, or a project's context layer.
-
-Waits for your yes in one case: over the whole library.
-
-[Read the instructions](../../skills/self-heal/SKILL.md)
-
-### self-improve
-
-Turn the current session, or the corrections that recur across past sessions, into durable harness improvements.
-
-Runs when the conversation involves self-improvement, "what did we learn this session, update the skills".
-
-[Read the instructions](../../skills/self-improve/SKILL.md)
+[Read the instructions](../../skills/docs-write/SKILL.md)
 
 ## Commands
 

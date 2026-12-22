@@ -51,14 +51,13 @@ Saying "I'm stepping away" gives an agent more room until your next message. It 
 
 ## Settings in the example
 
-`settings.json.example` is one person's full configuration. You need only its `hooks` block. The other lines with an effect are:
+`settings.json.example` is there for you to copy. Besides the hooks, these lines matter most:
 
 | Setting | Effect |
 | --- | --- |
-| `skipDangerousModePermissionPrompt` | Skips the dialog that asks you to confirm before a session bypasses all permission checks |
 | `permissions.defaultMode: "auto"` | Starts sessions in auto mode, where a model reviews actions in place of you |
 | `autoMemoryEnabled: false` | Turns off auto memory, where Claude saves what it learned for later sessions |
 | `model`, `effortLevel`, `modelSettings` | Pick a model, and how long it thinks. They change what a session costs |
-| `enabledPlugins`, `extraKnownMarketplaces` | Turn on plugins, one of them the prose linter. That plugin also adds a connection to Vale's own service, which asks you to sign in before its first use |
+| `enabledPlugins`, `extraKnownMarketplaces` | Turn on plugins, one of them the prose linter, which also needs [a program and its rules](../guides/finish-setup.md#lint-your-prose). That plugin also adds a connection to Vale's own service, which asks you to sign in before its first use |
 
 The [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) describes each key.

@@ -1,6 +1,6 @@
 # Review a pull request
 
-At the end of this guide, you know what a pull request does, what's wrong with it, and whether it works.
+At the end of this guide, you know what a pull request does and what's wrong with it. To find out whether it works, [prove it](prove-a-change.md) as well.
 
 Each step starts with a sentence from you. Use your own words, because the agent picks the skill by what you ask for. The steps leave your code and the pull request as they are, and posting a review is up to you.
 
@@ -57,31 +57,16 @@ Each finding points to a file and a line, and a problem comes with its fix. The 
 
 A finding marked `Unverified` depends on data that the review couldn't see.
 
-## Prove that it works
-
-```text
-Prove that PR 123 works.
-```
-
-This time the agent runs the code, in a separate checkout. It states the one fact that makes the change safe, then tries to break it. For a bug fix, it also runs the old code, to show that the bug was real. For the same sample change, it printed this:
-
-```text
-old code   FAIL | place() refuses    | observed: returned 0
-new code   PASS | place() refuses    | observed: OrderError: An order with no items can't be placed
-```
-
-You can also ask about one claim, such as "Prove that a retry can't charge twice."
-
 ## Post your review
 
-Write the review yourself, from what you found. An agent can post a comment on a teammate's pull request if you ask for it, and the comment says that an agent wrote it. It can't approve or request changes, because [a hook refuses that](../reference/guards.md#it-needs-your-ok).
+Write the review yourself, from what you found. An agent can post a comment on a teammate's pull request if you ask for it, and the comment says that an agent wrote it. Approving and requesting changes are yours, and [a hook refuses](../reference/guards.md#it-needs-your-ok) the usual ways to do it.
 
 ## Check that it works
 
-The review gives one recommendation, such as approve or request changes. The proof lists what it left unproven, and the cheapest check for each. Its scripts and output are in `~/.cache/agent-evidence/`.
+The review gives one recommendation, such as approve or request changes, and `git status` shows the same files as before.
 
 ## Next steps
 
-- [Set up the project](set-up-a-project.md), so that an agent knows how to run your app.
+- [Prove a change](prove-a-change.md) runs the code in the pull request, in a separate folder.
 - [From an idea to a pull request](from-idea-to-pr.md) covers your own changes.
 - [Skills and commands](../reference/skills.md) lists what else you can ask for.

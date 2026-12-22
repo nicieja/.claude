@@ -58,15 +58,7 @@ An agent can send a push to your phone when it stops for you. Claude Code sends 
    ```
 
 2. Install the [ntfy](https://ntfy.sh) app, and subscribe to the topic in that file.
-3. Turn on the hook, which the quickstart left out:
-
-   ```bash
-   cd ~/.claude
-   merged=$(jq -s '.[0].hooks.Notification += .[1].hooks.Notification | .[0]' settings.json settings.json.example) &&
-     printf '%s\n' "$merged" > settings.json
-   ```
-
-   It adds the hook beside any of your own. Use it instead of the advice that `bin/setup` prints for phone pings, which is to copy the whole `hooks` block.
+3. Look for a `Notification` block in your `settings.json`. A copy of the example has it. When yours doesn't, copy that block from `settings.json.example`.
 
 A ping has the folder's name and the event, and never what you or the agent wrote. Git ignores the topic file, and `bin/check` fails a commit that contains the topic. Use the same topic on each of your machines.
 

@@ -14,7 +14,7 @@ Set this repo up so that agents can work in it.
 
 The agent reads the repo for its test commands, CI, review bots, and risky paths. It asks you up to four questions about what it couldn't find. The answers go in `~/.claude/context/<project>/`, where `<project>` is the repo's folder name.
 
-The notes are private. Git ignores them in the library, and nothing goes in your repo. [The context layer](../../context.example/README.md) describes each file.
+The notes are private. Git ignores them in the library, and nothing goes in your repo. [Your project comes first](../concepts/your-project-first.md) explains why they're kept apart. [The context layer](../../context.example/README.md) describes each file.
 
 ## Read the lines that matter most
 
@@ -45,7 +45,7 @@ If the app can't run on your machine, the report says so. Fix that before you le
 
 ## Optional: enforce a rule for your agents alone
 
-When agents keep breaking a rule in a team repo, ask for a check that runs for your agents only:
+When agents keep breaking a rule in a team repo, ask for a check that runs for your agents only. [Stop a repeated mistake](stop-a-repeated-mistake.md) has the longer version.
 
 ```text
 Agents keep adding print statements in this repo. Add a check that runs for my agents only.
@@ -63,5 +63,6 @@ The agent lists the files that exist, and says what each missing one would add.
 
 ## Next steps
 
+- [Prove a change](prove-a-change.md) uses the way to run your app.
 - [Take a change from idea to PR](from-idea-to-pr.md) puts the notes to use.
 - [Run without you](run-unattended.md) needs the risk tiers and a way to run the app.

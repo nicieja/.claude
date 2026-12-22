@@ -51,6 +51,26 @@ Undo
 - git restore orders.py tests/test_orders.py
 ```
 
+## Cut what it doesn't need
+
+Agents add guards and settings that nobody asked for. Take them out before anyone reviews the change:
+
+```text
+Cut what this change doesn't need.
+```
+
+A guard goes when no code can cause the problem it guards against. One that hides an error is changed to raise it. Where the right behavior is up to you, such as whether to retry a failed payment, the agent asks.
+
+Comments and tests get a pass of their own. Ask for the ones you need:
+
+```text
+Remove the comments this change doesn't need.
+Remove the tests this branch doesn't need.
+```
+ [Mistakes spread as fast as the work](../concepts/mistakes-spread.md#cut-the-extras) explains why the extras matter.
+
+A hook also refuses to push [most new comments](../concepts/mistakes-spread.md#cut-the-extras) that haven't been reviewed. The refusal tells the agent to review them first.
+
 ## Open the pull request
 
 To see the commits and the description before anything leaves your machine, ask for those alone. The agent makes real commits on your branch, and pushes nothing:
@@ -71,7 +91,7 @@ When you're happy with it, say "Open the pull request." The agent asks before it
 Get my pull request ready to merge.
 ```
 
-The agent waits for CI and reads the review comments. Each problem ends as a commit that fixes it or an explanation of why it's fine. When it can't tell, it asks you.
+The agent waits for CI and reads the review comments. Each problem ends as a commit that fixes it or an explanation of why it's fine. When it can't tell, it asks you. Comments about security, billing, or data always come to you.
 
 It asks before each push. Replies on your own pull request go out without asking, and each one says that an agent wrote it. The agent may also rerun a failed CI job once, and resolve the comments it fixed.
 
@@ -79,12 +99,13 @@ Taking the pull request out of draft is up to you, and so is the merge. [A hook 
 
 ## Check that it works
 
-The last report starts with a status. `Ready` means that CI passes on the latest commit, the branch has no conflicts, and each review comment has a fix or an answer. Comments that the agent answered without a fix are still open, for you to resolve.
+The last report starts with a status. `Ready` means that CI passes on the latest commit, the branch has no conflicts, and each review comment has a fix or an answer. Comments that the agent answered without a fix are still open, so that the reviewer can judge the answer.
 
 `Blocked` comes with the one thing that would let the agent continue. In a repo without CI, `Ready (local)` means that the tests pass, and that no other person has reviewed the branch.
 
 ## Next steps
 
+- [Prove a change](prove-a-change.md) goes deeper on a risky part.
 - [Run without you](run-unattended.md) lets an agent do these steps while you're away.
 - [Set up the project](set-up-a-project.md), so that an agent knows your tests and your risky paths.
-- [Skills and commands](../reference/skills.md) lists what else you can ask for, such as cutting what a change doesn't need.
+- [Skills and commands](../reference/skills.md) lists what else you can ask for.

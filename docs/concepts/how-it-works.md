@@ -4,6 +4,8 @@ This page explains what an agent loads and when, and which rule it follows when 
 
 The library is a set of text files and a few scripts. The files tell an agent how to work, and the scripts stop it when it goes too far. There is no background process. A script runs when a session you opened calls it, or on a commit in `~/.claude`.
 
+The rules are written once, in `AGENTS.md`, which most coding agents read. The hooks run in Claude Code and Codex.
+
 ## What loads, and when
 
 | Part | When an agent gets it |
@@ -33,7 +35,7 @@ From strongest to weakest:
 1. **A hook.** It refuses the commands it knows, whatever the rules or the conversation say. You can still run the command yourself.
 2. **What you say in the session.** "Show me first" makes an agent stop and wait. "I'm stepping away" gives it more room.
 3. **The project's notes** in `context/<project>/`. They can widen or narrow what an agent may do there, and they record which skill you chose when two overlap.
-4. **The project's own skills.** Until you've chosen, a project's skill is the default over a library skill that does the same job.
+4. **The project's own skills.** Until you've chosen, a project's skill is the default over a library skill that does the same job. [Your project comes first](your-project-first.md) explains why.
 5. **The library's rules and skills**, which cover everything else.
 
 A repo's own `CLAUDE.md` loads next to the library's, and Claude reads both. Neither has priority when they contradict each other. Say which one you want, or change the library's rule.
@@ -71,7 +73,7 @@ The change was left uncommitted. To push it, the agent asks first.
 
 ## See also
 
-- [Why it's built this way](trust.md): the reasons behind these parts.
+- [Corrections become code](corrections-become-code.md): why the library relies on scripts more than on rules.
 - [Skills and commands](../reference/skills.md): what you can ask for.
 - [What enforces each rule](../reference/enforcement.md): which rules have a script behind them.
 - [Set up a project](../guides/set-up-a-project.md): the notes in `context/`, and how to write them.
