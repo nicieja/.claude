@@ -1,6 +1,6 @@
 ---
 name: idea-spec
-version: 2.0.0
+version: 2.0.1
 description: |
   Take a half-formed task idea, research the codebase and the open web, settle
   its open questions by prototype, data check, or a question to the user, and
@@ -73,7 +73,7 @@ Follow these steps in order. A step that plainly doesn't apply is skipped, with 
    **If a `TEMPLATE.md` exists, ask the user via AskUserQuestion which format to follow** before writing the skeleton:
 
    - **Repo template (Recommended)**: copy `<path>/TEMPLATE.md`'s structure verbatim. The new plan then matches the existing ones in the directory. This matters more when the repo has a populated `active/` folder and a routine of moving plans to `completed/`.
-   - **Shape skill default**: use the seven-section skeleton (`Context`, `Research`, `Considerations`, `Implementation`, `Open questions`, `Out of scope`, `Verification`). Pick this when the repo template is heavy-process and gets in the way of a shaping artifact, or when the user just wants the skill's normal structure.
+   - **This skill's default**: use the seven-section skeleton (`Context`, `Research`, `Considerations`, `Implementation`, `Open questions`, `Out of scope`, `Verification`). Pick this when the repo template is heavy-process and gets in the way of a shaping artifact, or when the user just wants the skill's normal structure.
 
    Recommend the repo template by default (repos that bother to write a TEMPLATE.md usually want consistency), but let the user override in one click. Whichever they pick, one rule applies regardless: "Out-of-scope is one section near the end" (see Step 1).
 
@@ -205,7 +205,7 @@ Edit `## Research` with:
 - Each useful source as a bullet: `- [title](url) — 1-2 lines on what's worth borrowing`
 - A short paragraph: "What we'd borrow / what we wouldn't."
 
-**Skip this step entirely** when the work is obviously internal-only (a config tweak, a known-pattern refactor, a one-file change). Do not note the skip, just remove the section.
+**Skip this step** when the work is obviously internal-only (a config tweak, a known-pattern refactor, a one-file change). The section then has one line: `_External research skipped — internal scope._`
 
 ---
 
@@ -248,7 +248,7 @@ For each claim of this kind, invoke `/production-query` with the narrowest asser
 - `/production-query "the existing index_accounts_on_user_id is used by the proposed query plan"`
 - `/production-query "rows where status='active' AND archived_at IS NOT NULL exist"`
 
-`/production-query` writes the script, the user runs it, and returns one of `Confirmed`, `Refuted`, or `Inconclusive` with cited evidence. Use the verdicts to:
+`/production-query` runs the check through the project's query MCP, or hands the user a script when there is none. It returns one of `Confirmed`, `Refuted`, or `Inconclusive` with cited evidence. Use the verdicts to:
 
 - **`Confirmed`**: the assumption is true. Carry it into Step 6.
 - **`Refuted`**: the design rested on a wrong premise. Loop back to Step 5 (settle the questions again with the new information) or Step 3 (revise Context). Do not write `Implementation` on a refuted assumption.
@@ -267,8 +267,6 @@ Edit `## Implementation` with:
 - **Sequence**: what is built first and what comes after, and what depends on what
 - **Hard tradeoffs**: for each, state the tradeoff and the chosen side ("Use Solid Queue over Sidekiq because we're already on Rails 8 and want one fewer infra dep")
 - **Effort sense**: only if asked. Otherwise skip.
-
-Be detailed but not overly verbose.
 
 **Do not** add an "Out of scope" subsection inside `Implementation`. All out-of-scope content belongs in the canonical `## Out of scope` section near the end of the file (see Step 1), which is the one section for it in the whole file.
 

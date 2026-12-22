@@ -1,6 +1,6 @@
 ---
 name: test-design
-version: 1.1.0
+version: 1.1.1
 description: |
   Decide what to test and why, then write tests that protect the behaviors users
   depend on. Takes a diff, a feature, a file, or a suite. Starts from capabilities,
@@ -115,7 +115,7 @@ A test you haven't seen fail is a test you don't trust. Green-on-first-run is th
 3. Restore the production code. The test must PASS.
 4. If the mutation didn't break the test, the test isn't testing the line you think it is. Strengthen the assertion or pick a different mutation that the test should catch.
 
-**Skip this loop only when** the test is intrinsically a tautology (e.g., a snapshot test that locks the current output by design). Document the skip in a comment. Tautology tests have a place, but never lump a regression test in with them.
+**Skip this loop only when** the test is intrinsically a tautology (e.g., a snapshot test that locks the current output by design). State the skip in the report. Tautology tests have a place, but never lump a regression test in with them.
 
 ### Step 7: Deliver
 

@@ -1,17 +1,17 @@
 ---
 name: self-heal
-version: 2.1.0
+version: 2.1.1
 description: |
   Sweep the prompt library (every skill, command, and agent, self-heal
   included) for accretion debt: the redundancy, bolt-on seams, duplicate
   rules, and tonal drift that build up when files are edited by stapling new
   instructions into convenient spots. Opens sweeps with a transcript usage
   audit that flags dead artifacts and asks which to remove. Ranks the worst,
-  then heals the ones it recommends: it re-integrates each file from scratch so
-  it reads like one author wrote it in one sitting, without regressing any
-  baked-in rule, and commits the run. The prompt-library analog of /simplify.
-  `context <project>` heals a project's private context layer the same way,
-  turning a log of replaced decisions back into the rules in force.
+  then heals the ones it recommends. It re-integrates each file from scratch so
+  it reads like one author wrote it in one sitting, and it keeps every
+  baked-in rule. Commits the run. The prompt-library analog of /simplify.
+  `context <project>` heals a project's private context layer the same way. A
+  log of replaced decisions becomes the rules in force again.
 allowed-tools:
   - Read
   - Edit
@@ -82,7 +82,7 @@ Then run `~/.claude/bin/check`, or `~/.claude/bin/check --context` on a context 
 
 ### Step 3: Inspect in parallel
 
-Dispatch read-only `Explore` subagents across the resolved set, batched so none is overloaded (one per type, or chunks of about 6 to 8 files). Hand each inspector the relevant healthy-shape template from the guide so its read is grounded. Each returns, per file:
+Dispatch `reviewer` agents across the resolved set, batched so none is overloaded (one per type, or chunks of about 6 to 8 files). Hand each inspector the relevant healthy-shape template from the guide so its read is grounded. Each returns, per file:
 
 - a **debt score** (0 to 5),
 - the symptoms found, each with a line cite (redundancy, bolt-on seam, duplicate rule, length bloat, patching cross-reference, tonal seam),

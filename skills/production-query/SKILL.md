@@ -1,6 +1,6 @@
 ---
 name: production-query
-version: 1.3.0
+version: 1.3.1
 description: |
   Generate one read-only diagnostic script (Rails console, SQL,
   EXPLAIN) to verify or refute a specific claim about runtime state.
@@ -44,7 +44,7 @@ The caller states the finding only after the verdict comes back. A `Refuted` cla
 
 ## Instructions
 
-Follow these steps in order. Do not skip any.
+Follow these steps in order. Skip one only where the step itself allows it, and say why.
 
 ---
 
@@ -104,12 +104,12 @@ Queries only: `find`, `find_by`, `where`, `pluck`, `count`, `exists?`, `EXPLAIN`
 
 **Common Rails / Ruby gotchas (Rails-console mode):**
 
-- **Rails 8 strict pluck/order/select**: raw SQL fragments in `pluck`, `order`, or `select` raise `ActiveRecord::UnknownAttributeReference`. Wrap in `Arel.sql(...)`:
+- **Raw SQL in `pluck` and `order`**: since Rails 6.1, a raw SQL expression in either one raises `ActiveRecord::UnknownAttributeReference`. Wrap in `Arel.sql(...)`:
   ```ruby
   state_expr = Arel.sql("locations.address->>'state'")
   scope.pluck(:id, state_expr)
   ```
-  In `where`, parameterized SQL strings (`scope.where("col = ?", v)`) are still fine. The rule is specifically about pluck/order/select arguments.
+  `select` takes raw SQL as it is, and so do parameterized strings in `where` (`scope.where("col = ?", v)`).
 - **Ruby string interpolation can't contain escaped double-quotes**: `"#{Foo.where(\"col = ?\", x).count}"` is a parse error. Ruby treats the inner `\"` as the end of the outer string. Hoist:
   ```ruby
   q = Foo.where("col = ?", x)
@@ -119,7 +119,7 @@ Queries only: `find`, `find_by`, `where`, `pluck`, `count`, `exists?`, `EXPLAIN`
 **Style:**
 
 - Single-purpose: query exactly what's needed for the verdict, nothing else
-- Under 30 lines
+- Short enough to read in full before it runs
 - `puts` with clear section labels (`puts "=== Counts ==="`)
 - One comment line per section that says what the section reads, for the person who pastes it into a production console
 - Wrapped in `begin/rescue => e` with `puts e.full_message`

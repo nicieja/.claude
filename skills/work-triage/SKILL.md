@@ -1,9 +1,9 @@
 ---
 name: work-triage
-version: 1.4.0
+version: 1.5.0
 description: |
   Fetch Linear issues with no PR attached, orchestrate parallel subagents
-  through staged pipelines (explore → plan → build → test → review),
+  through staged pipelines (understand → design → build → verify → review),
   auto-advance T0 to T2 issues and collect user feedback between stages on T3
   (or run unattended with tiers and recorded resolutions), and push draft PRs
   when complete.
@@ -46,7 +46,7 @@ Operations this skill needs:
 
 ## Instructions
 
-Follow these steps in order. Do NOT skip steps.
+Follow these steps in order. Skip a step only when it doesn't apply, and say why.
 
 ---
 
@@ -62,8 +62,8 @@ Follow these steps in order. Do NOT skip steps.
 2. **Resolve stage deference.** Read `context/<project>/resolutions.md` for entries
    of the form `triage.<stage>`. Then scan the project's skills (`<root>/skills/`,
    `<root>/.claude/skills/`, `<root>/.agents/skills/`) for ones whose output covers a
-   pipeline stage's job (verifying changes end-to-end, opening PRs, walking a PR to
-   merge, reviewing a diff). For each overlapping stage without a recorded
+   pipeline stage's job (end-to-end checks, opening a PR, walking a PR to
+   merge, or reviewing a diff). For each overlapping stage without a recorded
    resolution: interactively, ask one AskUserQuestion per stage (use the project's
    skill (Recommended) / use the built-in stage / compose) and append the answer to
    `resolutions.md` as `- triage.<stage> → <choice> (<date>)`, in the format of `~/.claude/context.example/resolutions.md`. Unattended, an
@@ -176,6 +176,7 @@ Always pass these into every agent prompt:
 - All Linear comments on the issue (excluding bot/automation comments), newest first
 - The prior-analysis synthesis from step 1.4, that is, what is **pre-established (confirmed)** vs **still to verify**
 - Results from ALL prior stages for this issue
+- The absolute path of the issue's worktree, once Build has created it. Later stages work there and don't get `isolation`
 - Any user feedback from the previous stage
 
 Subagents must treat the synthesis as authoritative for what's pre-established: don't re-derive root causes that comments have already confirmed, don't re-explore files when comments name specific paths. But they verify everything in the "still to verify" list.
@@ -189,10 +190,10 @@ The pipeline is a sequence of **work phases**, and the agent types are not fixed
 
 #### Phase: Diagnose (bugs and customer-reported issues)
 - **Goal:** confirm the root cause with production data before building a fix
-- **Work:** generate a read-only diagnostic script for the project's production console (flavor and access mode per `stack.md`, Rails console by default) for the user to run in production. The script must be read-only (no mutations). **Before writing any script, read the actual model files and schema to verify every method name, attribute, and association path you plan to use.** Never assume a model has the method without checking first. Present the script, wait for the user to paste output, then analyze. Iterate if needed. Only proceed to Build once the root cause is confirmed by production data.
-- **Agent selection:** this phase is handled by the orchestrator (you), not a subagent. You generate the script directly.
+- **Work:** run a read-only diagnostic against production, with no mutations. `/production-query` Step 0.5 decides the channel. With a query MCP the user has confirmed, run the query yourself. Otherwise, write a script for the console in `stack.md` (Rails by default) and hand it to the user. **Before writing any query or script, read the actual model files and schema to verify every method name, attribute, and association path you plan to use.** Never assume a model has the method without checking first. In script mode, present the script and wait for the user to paste the output. Analyze the output, and iterate if needed. Only proceed to Build once the root cause is confirmed by production data.
+- **Agent selection:** this phase is handled by the orchestrator (you), not a subagent. You write the query or script directly.
 - **When to use:** every bug or customer-reported issue. The Understand phase tells you *what the code does*; Diagnose tells you *what actually happened*, and the two differ more often than code review suggests. A root cause that looks obvious from the code still gets checked against production data. Use the identifiers in the ticket (record IDs, account slugs, thread links, environment) to target the exact scenario described. Skip for features, refactors, and chores with no production state to diagnose.
-- **Diagnose moves into Build in two cases:** the ticket lacks identifiers or lacks any production state to query (a pure system-prompt gap, say), or the prior-analysis synthesis (step 1.4) marks the root cause as pre-established in confirmed, non-hedged language with no broken production state to repair. In both, the Build agent produces `tmp/diagnostic_<issue_id>.rb`, a read-only console script the user runs after deploy to re-validate the cause against production data. The cause is then verified by the run rather than assumed. Hedged, contradictory, or hypothetical comments do not qualify, and Diagnose runs in those cases.
+- **Diagnose moves into Build in two cases:** the ticket lacks identifiers or lacks any production state to query (a pure system-prompt gap, say), or the prior-analysis synthesis (step 1.4) marks the root cause as pre-established in confirmed, non-hedged language with no broken production state to repair. In both, the Build agent produces `tmp/diagnostic_<issue_id>.rb` (or the extension the project's console uses), a read-only console script the user runs after deploy to re-validate the cause against production data. The cause is then verified by the run rather than assumed. Hedged, contradictory, or hypothetical comments do not qualify, and Diagnose runs in those cases.
 
 #### Phase: Design
 - **Goal:** create a build plan
@@ -203,20 +204,20 @@ The pipeline is a sequence of **work phases**, and the agent types are not fixed
 - **Cloud executor:** hand the issue to `/work-delegate` instead of building it here when two things hold. `~/.claude/context/<project>/delegation.md` lists a cloud executor, and the repo's own skills cover the issue. Its pickup reviews the PR when it comes back. Build locally when the work needs skills that exist only in `~/.claude`.
 - **Isolation:** `worktree` (each issue gets its own isolated copy of the repo)
 - **Goal:** write the code
-- **Work:** write the code described in the plan. Write clean code following existing codebase patterns. Do NOT commit, just write the files.
+- **Work:** write the code described in the plan. Do NOT commit, just write the files.
 - **Agent selection:** pick the agent best suited for writing production code, and tell it to load the `code-build` skill before it writes anything. Its handoff matches the evidence bundle below, with its `Design rationale` section titled `Why this shape`. If the issue is primarily a refactor, also tell it to keep behavior the same and to follow the slice rules in `~/.claude/skills/code-refactor/refactor-guide.md`, without that skill's plan file, checkpoint, or commits.
-- **Diagnostic scripts for bugs:** for a bug or customer-reported issue, the Build agent also produces `tmp/diagnostic_<issue_id>.rb`. This is a read-only Rails console script that targets the records and identifiers listed in the Linear issue. The user runs it in production to verify that the fix addresses the real issue. When Diagnose moved into Build, this script is the diagnosis.
+- **Diagnostic scripts for bugs:** for a bug or customer-reported issue, the Build agent also produces that `tmp/diagnostic_<issue_id>` script. It's read-only, written for the console in `stack.md`, and targets the records and identifiers listed in the Linear issue. The user runs it in production to verify that the fix addresses the real issue. When Diagnose moved into Build, this script is the diagnosis.
 - **Evidence bundle:** the Build agent's completion report must end with five short sections: `What changed`, `Why this shape`, `What you ran`, `Residual risk`, and `Undo`. Verify and Review receive it, and the PR body's How-to-test section contains its verified commands.
 
 #### Phase: Verify
 - **Goal:** ensure the code works
-- **Work:** write and run tests for the changes. Ensure adequate coverage. Run the test suite and fix any failures. Then run each executable in `~/.claude/context/<project>/checks/` with the changed files as arguments, and fix what they report. For a change a user would notice, drive it on the running app with the repo's verify skill, or `~/.claude/context/<project>/verify/SKILL.md` when the repo has none. Keep the evidence for the PR.
+- **Work:** write and run tests for the changes. Run the test suite and fix any failures. Then run each executable in `~/.claude/context/<project>/checks/` with the changed files as arguments, and fix what they report. For a change a user would notice, drive it on the running app with the repo's verify skill, or `~/.claude/context/<project>/verify/SKILL.md` when the repo has none. Keep the evidence for the PR.
 - **Agent selection:** pick the agent best suited for test automation, and tell it to load the `test-design` skill. Each test it adds comes with the red-then-green proof from that skill. Build's changes are uncommitted in the worktree, so prove red with a mutation, or stash only the production files under test and pop them before continuing. Never revert or check out over the Build work.
 - **Stage deference:** when Step 0.2 recorded a project skill for this stage, instruct the stage agent to run that skill (via the Skill tool) inside the worktree instead of improvising a test plan. Its output is passed to the pipeline exactly like the built-in stage's would be.
 
 #### Phase: Review
 - **Goal:** catch issues before PR
-- **Work:** review all changes for code quality, security, correctness, adherence to codebase patterns, and missing edge cases.
+- **Work:** review all changes for code quality, security, correctness, adherence to codebase patterns, and edge cases that the system can actually produce.
 - **Agent selection:** prefer the `reviewer` agent, with a brief that loads the `pr-review` skill. If the issue touches security-sensitive areas, add a focus line to the brief: "This change touches security on the critical path: `<the detail>`. Give it extra depth, and apply the matching checklist in your guide."
 - **Output requirement:** the Review must group findings by severity (`Blocking` / `Should fix` / `Suggestion`) and end with a verdict (`approve` / `approve with non-blocking comments` / `request changes` / `rework`). The auto-fix loop in Step 4.5 keys off these labels. Instruct the agent to use them explicitly.
 - **Deterministic pre-checks (fail closed):** before the review agent runs, the orchestrator checks: (a) diff size within the project's norm (default: flag above ~500 changed lines or 20 files), (b) no deny-listed T3 surface touched (else raise the tier per Step 1.5 and pause auto-advance for the issue), (c) tests changed alongside behavior, or the Build report justifies why not. Failures become mandatory Review findings. The review agent may tighten these outcomes but never loosen them. Stage deference applies here too when recorded.
@@ -235,8 +236,8 @@ This is the core loop. Repeat until all issues are complete or the user says Don
       ```
       | ID      | Title                   | Stage      | Status     |
       |---------|-------------------------|------------|------------|
-      | ENG-123 | Add user export feature | Implement  | Complete   |
-      | ENG-456 | Fix billing calculation | Explore    | Running    |
+      | ENG-123 | Add user export feature | Build      | Complete   |
+      | ENG-456 | Fix billing calculation | Understand | Running    |
       | ENG-789 | Update API docs         | —          | Queued     |
       ```
 
@@ -263,13 +264,13 @@ This is the core loop. Repeat until all issues are complete or the user says Don
 
    b. **Construct a feedback message** from the Review's blocking findings: verbatim quotes of each blocker, with file:line references. Don't paraphrase, because the Build agent needs the specifics.
 
-   c. **Re-dispatch Build** in the worktree (background) with the original issue context and all prior stage results, plus the Review's blocking findings as the feedback payload and an explicit instruction to address each blocker. Keep `isolation: "worktree"` on the same worktree path so the iteration builds on the existing state, not a fresh tree.
+   c. **Re-dispatch Build** in the worktree (background) with the original issue context and all prior stage results, plus the Review's blocking findings as the feedback payload and an explicit instruction to address each blocker. Put the absolute path of the existing worktree in its prompt, and leave out `isolation`. `isolation: "worktree"` makes a fresh copy from the default branch, without the code Build already wrote.
 
    d. **Re-dispatch Verify** when Build completes (background). Pass the blockers and the new Build output so Verify knows what to re-test.
 
    e. **Re-dispatch Review** when Verify completes (background). Pass the blockers and the new diff so Review can confirm they were addressed (or surface that they weren't).
 
-   f. **Exit the auto-fix loop** when Review returns clean. Clean means the `Blocking` list is empty and the verdict is `approve` or `approve with non-blocking comments`. Then ask the user normally per the standard loop in 1.d.
+   f. **Exit the auto-fix loop** when Review returns clean. Clean means the `Blocking` list is empty and the verdict is `approve` or `approve with non-blocking comments`. Then the issue moves on. A T0 to T2 issue goes to Step 5 without asking (item 4). A T3 issue asks as in 1.d, and so does every issue after a "pause".
 
    g. **Pause respects the user.** If the user has explicitly said "pause" (turning off auto-advance), do NOT auto-fix either. Ask normally, even on blockers. The auto-fix loop is part of forward motion, and pause means stop all forward motion.
 
@@ -288,28 +289,26 @@ When all pipeline stages complete for an issue:
 
 1. **Start the issue in Linear** (marks it as "In Progress" and yields the branch name): update the issue to its started state through the Linear MCP tools, then read the issue's branch name field and create that branch in the worktree (`git checkout -b <branch>`). If it conflicts with the worktree's existing branch, the Linear-provided branch name takes precedence.
 
-2. **Commit and push** the worktree changes:
+2. **Commit and push** the worktree changes. Stage by path the files that Build and Verify reported, never with `git add -A`. List anything left over in the Step 6 summary.
    ```bash
    cd <worktree_path>
-   git add -A
+   git status --short
+   git add <paths>
    git commit -m "<concise summary of changes>"
    git push -u origin HEAD
    ```
 
-3. **Create a draft PR** linked to the Linear issue:
+3. **Create a draft PR** linked to the Linear issue. Write the body to a file in the session's scratchpad or a `mktemp` path, and pass its absolute path. `bin/hooks/outward_guard.py` refuses a body built with `$(...)`, because it can't read one.
    ```bash
    gh pr create --draft \
      --title "<descriptive title — no issue ID prefix>" \
-     --body "<PR body — see format below>" \
+     --body-file <absolute path of the body file> \
      --head <branch_name>
    ```
 
-   **PR body format.** The PR description must read like an investigation report. Synthesize outputs from ALL pipeline phases (Understand, Diagnose, Build, Review) into one standalone document. Someone reading the PR tomorrow should understand the problem, root cause, reasoning, and solution without any other context. The sections are the ones `/pr-open` uses (its Step 3), with an Investigation section after Why. **Do NOT include the Linear issue ID anywhere in the PR body.** That rules out `**Issue:** ENG-123 —` prefixes and "Resolves ENG-123" footers. Linear links the PR automatically via the issue-ID-bearing branch name.
+   **PR body format.** The PR description reads like a short investigation report. Take what a reviewer needs from each phase (Understand, Diagnose, Build, Review), and leave out the rest. The same hook refuses a body over 600 words. Someone reading the PR tomorrow should understand the problem, root cause, reasoning, and solution without any other context. The sections are the ones `/pr-open` uses (its Step 3), with an Investigation section after Why. **Do NOT include the Linear issue ID anywhere in the PR body.** That rules out `**Issue:** ENG-123 —` prefixes and "Resolves ENG-123" footers. Linear links the PR automatically via the issue-ID-bearing branch name.
 
-   **IMPORTANT (shell escaping):** use a single-quoted HEREDOC delimiter (`<<'EOF'`) so that backticks and dollar signs pass through literally, as do other special characters. Do NOT escape backticks with backslashes. Inside `<<'EOF'`, backticks are plain text and render as inline code on GitHub. Never use double-quoted HEREDOC (`<<EOF`) or bare strings for PR bodies.
-
-   ```bash
-   gh pr create --draft --title "..." --body "$(cat <<'EOF'
+   ```markdown
    ## Why
 
    <Problem statement from the Linear issue: what was observed vs expected.
@@ -339,8 +338,6 @@ When all pipeline stages complete for an issue:
    <Test commands that ran, with results, and the diagnostic script if applicable.>
 
    🤖 Generated with [Claude Code](https://claude.com/claude-code)
-   EOF
-   )"
    ```
 
 4. **Mark the issue's record completed.**
@@ -393,7 +390,7 @@ interactive flow, all non-negotiable:
 1. **Choose agents at run time.** Examine available `subagent_type` options for each phase and pick the best fit. Never assume a fixed mapping, because new agent types may be added at any time.
 2. **One subagent per issue at a time.** Pipeline phases are sequential within an issue. Never run Design and Build simultaneously for the same issue.
 3. **Multiple issues in parallel.** Different issues can have agents running in parallel. Use `run_in_background: true` for all agent dispatches.
-4. **Worktree isolation for Build.** The Build phase uses `isolation: "worktree"` so parallel issues don't conflict with each other.
+4. **Worktree isolation for Build.** Build's first run uses `isolation: "worktree"` so parallel issues don't conflict with each other. Later stages and fix rounds get that worktree's path instead.
 5. **Always show status.** After every agent completion, show the status table for ALL issues rather than just the one that completed.
 6. **User feedback between phases for T3 only.** T0 to T2 issues auto-advance from the start, until the user says "pause".
 7. **Draft PRs only.** Never create ready-for-review PRs. Always use `--draft`.

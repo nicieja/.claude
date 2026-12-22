@@ -1,12 +1,13 @@
 ---
 name: test-verify
-version: 1.1.0
+version: 1.1.1
 description: |
-  Give a project a scripted way to prove its behavior: a private verify skill
-  that launches the app, drives a feature the way a user would, and captures
-  evidence, plus a feature map of what each feature does and how a user reaches
-  it. Writes it to context/<project>/verify/ and proves it end to end once.
-  `maintain` compares the map with the source, then runs every feature live.
+  Give a project a scripted way to prove its behavior. Its private verify skill
+  launches the app, then uses a feature the way a user would and captures
+  evidence. With it comes a feature map of what each feature does and how a
+  user reaches it. Writes both to context/<project>/verify/, and proves the
+  skill end to end once. `maintain` compares the map with the source, then
+  runs every feature live.
   When the repo already has a verify skill, that one owns verification, and
   this skill adds only a feature map when the repo's skill has none.
 allowed-tools:
@@ -25,8 +26,8 @@ allowed-tools:
 "It compiles" and "the tests pass" don't prove a feature works. An agent that
 can run the app and use the feature the way a user does can check its own work,
 which makes it safe to leave alone. This skill
-writes that ability for one project, as a private skill other skills read, and
-updates it as the app changes.
+writes that ability for one project, as a private skill that other skills read.
+It also updates it as the app changes.
 
 The skill it writes is private by default, in `~/.claude/context/<project>/verify/`.
 Only my local agents can see it there. Moving it into the repo, where cloud
@@ -108,7 +109,7 @@ Follow the new skill's own instructions end to end: launch, doctor, drive one ma
 `/test-verify maintain` keeps the private skill true to the app. It edits only `~/.claude/context/<project>/verify/`, never the product code. In map-only mode, it launches and drives the app the way the repo's verify skill does. A gap in that harness goes into the feature file's **Gotchas** and into the report, as a proposal for the repo's owners.
 
 1. **Index.** Fix missing, extra, or dead entries in `features/README.md`.
-2. **Source pass.** Dispatch one read-only `Explore` agent per feature file, in parallel. Each explains how the feature works from the source and cites the drift it finds. It also returns one recipe to verify the feature live.
+2. **Source pass.** Dispatch one `reviewer` agent per feature file, in parallel. Each explains how the feature works from the source and cites the drift it finds. It also returns one recipe to verify the feature live.
 3. **Reconcile.** Merge the recipes, and spot-check the cited drift. Look at recent changes for a user-facing feature the map lacks, and add it only with a source path behind it.
 4. **Live pass.** Drive every feature at least once, following the skill's own Launch section. Run the doctor before the first drive and after any failed one. Keep the evidence through every cleanup, and stop whatever a drive started.
 5. **Triage.**

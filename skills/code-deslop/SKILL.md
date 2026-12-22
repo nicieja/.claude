@@ -1,6 +1,6 @@
 ---
 name: code-deslop
-version: 3.0.1
+version: 3.0.2
 description: |
   Strip AI-slop from prose, restoring information density and honesty, without
   changing meaning. Takes text, a prose file, or a PR description. Diagnoses,
@@ -98,7 +98,7 @@ Pass 1 hits the passages identified in Step 2. Later passes hit whatever verific
 
 **Cap at ~3 passes.** If it still hasn't converged, stop and say so plainly: what's left, and why it resisted. Don't spin or pad the count. The answer can be "this is as tight as it gets," never a faked number.
 
-**Every pass obeys the guardrails.** Meaning remains untouched (Rule 3), and **don't-over-compress wins every tie** (Rule 7): the loop may never flatten specificity to chase the goal. Its only two exits are *converged* and *justified*. "I tried, the gap is just a finding" is not an exit.
+**Every pass obeys the guardrails.** Meaning remains untouched (Rule 3), and **don't-over-compress wins every tie** (Rule 7): the loop may never flatten specificity to chase the goal.
 
 ### Step 4: Self-check
 
@@ -106,7 +106,6 @@ Once the loop has converged, reread the result against the **original** (the who
 
 - **Meaning intact?** Check that no fact changed, that no claim was invented, and that no real distinction was lost across the passes while "tightening."
 - **Not over-compressed?** Dense-but-real content (specific and essential) is not slop. Make sure no pass flattened it into vagueness.
-- **Did the loop exit cleanly?** It ended on *converged* or *justified*, and a timid stop presented as a finding does not count.
 - **Vale clean?** Re-run it on the result. Any alert left is one you can defend, such as a term the author uses on purpose or a dash the sentence depends on. State each one in Step 5's close.
 
 Fix anything that fails, silently.
@@ -117,7 +116,7 @@ Fix anything that fails, silently.
 - **File input:** the passes already wrote the result to the file, so confirm the path. The backup from Step 3 is the Undo source. Print instead if the user asked for that, and leave the file unchanged.
 - **PR input:** print the deslopped description in a fenced code block. Updating the PR itself (`gh pr edit`) is a post, so it follows the outward rule in `~/.claude/AGENTS.md`.
 
-Report **how the loop converged**, not a bare gap. Give the percent reduced over N passes against the goal. State which exit it took: *met the goal* ("converged at ~28% over 2 passes; goal was 25 to 40%") or *justified the shortfall* ("revised the goal to ~8% after pass 2 because the body was essential", followed by the reason). A shortfall is reportable only once it's been justified in the loop, and it is never a substitute for the pass you didn't run.
+Report **how the loop converged**, not a bare gap. Give the percent reduced over N passes against the goal. State which exit it took: *met the goal* ("converged at ~28% over 2 passes; goal was 25 to 40%") or *justified the shortfall* ("revised the goal to ~8% after pass 2 because the body was essential", followed by the reason).
 
 Close with **one honest line** separating *cosmetic* from *substantive* changes. If a passage is empty (form with no substance to recover), say so plainly. Deslop can tighten prose but cannot supply judgment that was never there.
 

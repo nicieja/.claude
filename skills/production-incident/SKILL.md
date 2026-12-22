@@ -1,14 +1,14 @@
 ---
 name: production-incident
-version: 1.3.0
+version: 1.3.1
 description: |
   Investigate production issues by exploring the codebase and generating
   read-only diagnostic queries, executed directly through a confirmed
   query MCP (Metabase, a Postgres connector) when the session has one,
-  or as console scripts the user runs by hand (Rails console by default;
-  the project's stack.md can override). Iterative workflow: explore code,
-  run a read-only diagnostic, analyze output, generate fix script with
-  dry-run safety, and check the dry run before the apply. Fix scripts are
+  or as console scripts the user runs by hand (Rails console by default,
+  unless the project's stack.md names another). Explores the code, then runs
+  read-only diagnostics until the root cause is confirmed. The fix script has
+  dry-run safety, and the dry run is checked before the apply. Fix scripts are
   always human-run.
 ---
 
@@ -212,7 +212,7 @@ end
 - Before/after comparison with `puts` for every changed attribute
 - `raise ActiveRecord::Rollback` when `dry_run` is true
 - If fixing multiple records, process them in a loop with per-record safety checks and output
-- Under 100 lines
+- Short enough for the user to read in full before running it
 - Independently runnable
 - For non-Rails consoles (per stack.md), preserve the same safety structure. That means an explicit dry-run flag that defaults to on, a transaction or an equivalent rollback path, safety checks before any mutation, and before/after output.
 

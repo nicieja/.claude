@@ -1,6 +1,6 @@
 ---
 name: work-retrospective
-version: 1.1.0
+version: 1.1.1
 description: |
   Run a retrospective on a PR, commit, Linear issue, or freeform piece of
   work. Read the data and any cross-referenced material, apply the retro
@@ -71,7 +71,7 @@ Read the diff and the message.
 
 **For a Linear issue:** fetch the issue (description, state, comments, linked PRs) through the Linear MCP tools (load them via ToolSearch if deferred). If Linear is unavailable in this session, say so once and work from the other sources.
 
-**Cross-references: follow them.** The principle is plural: *all relevant pull requests, comments, Linear issues and discussions*.
+**Cross-references: follow them**, to all relevant pull requests, comments, Linear issues, and discussions.
 - PR body mentions `XXX-NNNN` → fetch the Linear issue
 - Linear issue lists linked PRs → fetch them via `gh pr view`
 - A comment links to a Notion / Slack / blog URL → `WebFetch` if it looks essential
@@ -88,7 +88,7 @@ Don't write the retro yet. Hold the facts in mind.
 
 Ask **1 to 3 questions max via `AskUserQuestion`, one per call**. Skip any whose answer is obvious from the data.
 
-- *"Was this typical work, or a painful piece?"* Typical drives general-workflow lessons, and painful drives rogue-dependency / false-assumption lessons. The value-stream principle requires both reads.
+- *"Was this typical work, or a painful piece?"* Typical drives general-workflow lessons, and painful drives rogue-dependency / false-assumption lessons.
 - *"What success criterion would you use in hindsight?"* The answer goes into the Numbers section. If the user can't state one, that's signal.
 - *"Any prior signals to fold in, such as interruption counts you track, notes from previous retros, or related Slack threads?"* This invites existing data into the retro. Interruption-count data, where it exists, is a primary input to retrospectives, not just a future-facing recommendation.
 
@@ -133,7 +133,7 @@ Each improvement is written as a task:
 - **Effort**: rough estimate (h / d / w)
 - **When**: set *Now* if it's a tweak to agentic config (a new skill, hook, agent definition, settings change) or any other low-cost change the user could make today; *Queued* otherwise.
 
-Source principle: *"Improvements that can be made to agentic work should be proposed immediately."* For *Now* items, end the retro with a one-line nudge to act on them right after this conversation. `/work-retrospective` itself remains read-only, but it should hand the user a clear next move.
+Propose an improvement to agentic work immediately. For *Now* items, end the retro with a one-line nudge to act on them right after this conversation. `/work-retrospective` itself remains read-only, but it should hand the user a clear next move.
 
 Aim for about three sharp improvements, which beat ten weak ones. *"We should think about..."* is not an improvement. Either it states an action or it's not on the list.
 
@@ -143,7 +143,7 @@ Aim for about three sharp improvements, which beat ten weak ones. *"We should th
 
 When the data shows symptoms of longer-horizon problems, state the practice that would help, but only when the data triggers it. Cap at one or two.
 
-- Repeated "I dropped this for X" / "got pulled off" → recommend an **interruption-count exercise** next sprint. (The *count your interruptions* principle applies here. It can't be measured from one PR, only recommended.)
+- Repeated "I dropped this for X" / "got pulled off" → recommend an **interruption-count exercise** next sprint. (It can't be measured from one PR, only recommended.)
 - Recurring tech-debt themes → suggest a **quarterly technical-debt retro**.
 - Same impediment showing up across multiple retros (if the user mentions it) → escalate.
 
@@ -199,7 +199,7 @@ Wrap the final retro in a fenced code block as **GitHub-flavored markdown** (ren
 
 After the code fence, add (in this order, skipping any that don't apply):
 
-1. **If real wins came up**, add one short line nudging the user to actually mark them (a thanks-message, a Slack shout-out, anything tangible). The principle is *celebrate*, not *list*.
+1. **If real wins came up**, add one short line nudging the user to actually mark them (a thanks-message, a Slack shout-out, anything tangible).
 2. **If any improvement is tagged `When: Now`**, one line that states the immediate next move (e.g. *"The CI-check improvement is a `Now` item. Say the word and we can shape it."*).
 3. *"Copy this into wherever the team reviews retros."*
 
@@ -208,7 +208,7 @@ After the code fence, add (in this order, skipping any that don't apply):
 ## Key Rules
 
 1. **Read-only.** Do not edit files, commit, write to Linear, or comment on PRs. The artifact is the message.
-2. **Cite the data.** Each finding traceable to a PR comment, file path, commit SHA, or Linear comment. *"Review thread on `app/models/order.rb`"* beats *"the code review process"*.
+2. **Cite the data.** Each finding traceable to a PR comment, file path, commit SHA, or Linear comment. *"Review thread on `app/models/order.rb`"* beats *"how we review code"*.
 3. **One question per `AskUserQuestion` call.** Never batch.
 4. **Skip empty sections silently.** No headers with *"none"* under them.
 5. **Improvements are tasked out** with title, why, and effort. *"We should consider..."* is not an improvement.

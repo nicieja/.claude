@@ -1,6 +1,6 @@
 ---
 name: idea-moonshot
-version: 1.1.0
+version: 1.1.1
 description: |
   Generate the 10x version of a plan, spec, PR, ticket, UX flow,
   or architecture proposal. Reveals the gap between where the
@@ -36,7 +36,7 @@ This skill is *generative*. It does not grill or challenge, and it does not tell
 
 ## Instructions
 
-Follow these steps in order. Do not skip.
+Follow these steps in order. A step that doesn't apply is skipped (Key Rule 6).
 
 ---
 
@@ -122,13 +122,7 @@ Present the output in exactly this structure, with these section headings:
 - <3 to 5 bullets total>
 ```
 
-End there. Do not:
-
-- Propose the "practical adjacent step" or "what you could deliver next quarter"
-- Rate the current proposal on a stars scale ("this is a 4-star experience")
-- Tell the user they're settling
-- Suggest a roadmap or next actions
-- Ask "want me to build this?" or "should I file a ticket?"
+End there, with no smaller next step, rating, roadmap, or offer to build it.
 
 The gap is the artifact. What the user does with it is their decision, made outside this skill.
 
@@ -141,4 +135,4 @@ The gap is the artifact. What the user does with it is their decision, made outs
 3. **Generative and never adversarial.** Leave out grilling, "you're settling", and any challenge. Paint the picture and let the user draw the conclusion.
 4. **Without prescription.** The output stops at the gap. Next steps are the user's call.
 5. **Apex only.** Skip the 1→11 ladder and the intermediate rungs. The user already decided: just the top.
-6. **Skip silently when a step doesn't apply.** No "no Linear ticket found" padding. If freeform text was provided, work with the text.
+6. **Skip a step that doesn't apply, and keep the skip out of the artifact.** No "no Linear ticket found" padding. If freeform text was provided, work with the text.

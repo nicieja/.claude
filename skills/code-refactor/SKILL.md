@@ -1,6 +1,6 @@
 ---
 name: code-refactor
-version: 2.3.0
+version: 2.3.1
 description: |
   Restructure code while its behavior stays the same. A focused refactor moves
   one idea behind a check that was seen failing, without a plan file. A port to
@@ -165,7 +165,7 @@ After the planned slices, dispatch the `reviewer` agent (`subagent_type: "review
 - The idioms of the codebase, such as its comment density and its naming.
 - The findings for later, which it must not report again.
 - The instruction to report only and to edit no file.
-- The report format. Each finding gives the file and line and the change, and why the change is simpler and what it risks. The most valuable finding comes first, with about 15 at most. Behavior bugs go in a separate list.
+- The report format. Each finding gives the file and line and the change, and why the change is simpler and what it risks. The most valuable finding comes first. Leave out a finding too small for its own slice. Behavior bugs go in a separate list.
 
 Its findings become new slices before the docs slice, each marked "From slice N", or findings for later. Run the new slices with Step 6. Keep your own judgment. A finding that changes behavior goes to the findings for later, even when the agent calls it a cleanup.
 

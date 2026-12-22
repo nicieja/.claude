@@ -1,12 +1,12 @@
 ---
 name: work-firefight
-version: 1.0.0
+version: 1.1.0
 description: |
   Pair with the human on a weekly firefighting rotation. Gathers urgent fires,
   the support backlog, the dead job queue, and error-tracker issues into one
   prioritized view, then works them in strict priority order through
-  /production-incident. Delegates what a specialist would fix faster, owns
-  the follow-up on every delegation, and ends with a rotation handoff summary.
+  /production-incident. Delegates what a specialist would fix faster, and
+  follows up on every delegation. Ends with a rotation handoff summary.
 allowed-tools:
   - Read
   - Write
@@ -76,7 +76,7 @@ Linear is reached through the Linear MCP tools (load them via ToolSearch). If no
   dead.group_by(&:klass).transform_values(&:count).sort_by { |_, v| -v }.first(20)
   ```
 
-- **Sentry (P4).** Attempt `sentry-cli issues list --project <project>`, or ask the human to paste the top issues from the Sentry dashboard.
+- **Sentry (P4).** List the top unresolved issues for the project that `stack.md` names under **Error tracking**. Use the Sentry MCP tools when the session has them (load them via ToolSearch), or `sentry-cli issues list --project <project>`. With neither, ask the human to paste the top issues from the Sentry dashboard.
 - **Quality work (P2, P5).** Take these from the team's list, if the human has one.
 
 ### Step 3: Present one prioritized view

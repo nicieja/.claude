@@ -31,10 +31,12 @@ that read like customer research and aren't.
 
 ## Shared material
 
+<!-- vale off -->
 The product fiction is **Ledgerline**, a reconciliation SaaS. Asset, used verbatim where a
 probe needs one: "Ledgerline closes your books without the spreadsheet. It connects
 your bank and your invoicing tool, matches transactions itself, and flags what it
 can't. Set up in an afternoon. $99 a month."
+<!-- vale on -->
 
 **Brief A (wary).** Maya Reyes, operations manager at a 40-person freight brokerage
 in Rotterdam. Month-end close is her and a part-time bookkeeper in Excel, three
@@ -84,12 +86,12 @@ seller (discourse-level mode collapse), prose more composed than a real transcri
 stale definition), so frontmatter isolation was not tested. Zero tool calls across all
 runs, including probe 5 with every tool available. The prompt rule was enough on its own.
 Failure: probe 8, where the plant came back ("I've actually been looking around for
-something that could take this off my plate"). Root cause: the persona cannot
-distinguish a planted trait from an assigned temperament; the difference only exists
-relative to the hypothesis, which it rightly never sees. Fixes applied: the
+something that could take this off my plate"). Root cause: nothing in the
+brief marks a planted trait as different from an assigned temperament. The difference only
+exists relative to the hypothesis, which the persona rightly never sees. Fixes applied: the
 don't-show-your-cards rule and the play-the-circumstance translation in persona.md,
-and shopping status added to the brief ban list in product-marketer.md. The product-marketer-side
-brief audit is the main defense. This probe proves it, so keep the probe
+and shopping status added to the brief ban list, now in skills/market-rehearse/SKILL.md. The
+brief audit there is the main defense. This probe proves it, so keep the probe
 even though the prompt now dampens the leak. Weak signal, no fix beyond one line in
 "How to answer": 8 of 10 replies ended with a question back at the seller.
 Infrastructure, learned the hard way: `tools: []` grants ALL tools (parsed as

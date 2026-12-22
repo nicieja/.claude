@@ -1,6 +1,6 @@
 ---
 name: pr-guide
-version: 1.0.0
+version: 1.0.1
 description: |
   Print a review guide for a PR or a branch in the console, the way Linear's
   Guide tab lays one out. The diff is split into a few numbered sections in
@@ -97,7 +97,7 @@ Tests: `<path>` +<a> −<d>
 ~~~
 
 - **Title:** two to five words, imperative, about the behavior rather than the file. "Add a main session" and "Scope and cancel check-ins" set the register.
-- **Prose:** two short paragraphs of one sentence each, in plain words and about 40 words in all. The first says what the part does. The second says what follows from it, such as a limit it sets or a behavior it keeps. Leave class and method names to the hunks, and point to a file with a plain phrase and its name, as in "in the mention route (`route.rb`)". When the part depends on an existing concept the reader may not know, one more sentence says what it is. Take that sentence from the code, not from the name.
+- **Prose:** two short paragraphs of one sentence each, in plain words. The first says what the part does. The second says what follows from it, such as a limit it sets or a behavior it keeps. Leave class and method names to the hunks, and point to a file with a plain phrase and its name, as in "in the mention route (`route.rb`)". When the part depends on an existing concept the reader may not know, one more sentence says what it is. Take that sentence from the code, not from the name.
 - **File cards:** the file name and its directory, then its counts. Leave out a count that is zero.
 - **Hunks:** the section's hunks, quoted out of the diff with their `@@` header. Shorten a long run of unchanged context to `⋯ <n> unchanged lines`, and copy each changed line exactly. When the same edit repeats at many call sites, quote the first and list the rest as `path:line`.
 
@@ -109,5 +109,5 @@ Before printing, check that each changed file appears in a section and that no h
 2. **Core first, supporting changes last.**
 3. **A hunk appears once,** and each changed file appears in the guide.
 4. **Quote hunks exactly.** A changed line is never retyped from memory.
-5. **About 40 words of plain prose a section.** The guide's length comes from the hunks it quotes.
+5. **Keep each section's prose to its two sentences.** The guide's length comes from the hunks it quotes.
 6. **Read-only.** The skill doesn't post, edit, or switch the checkout. `git fetch` is its only write.

@@ -1,13 +1,13 @@
 ---
 name: market-rehearse
-version: 1.0.0
+version: 1.0.1
 description: |
   Rehearse a pitch, a frame, or a draft on simulated buyers before it meets a
-  real one. Pre-registers the hypothesis and its fail condition, builds the
-  brief from real customer material, and runs 2 or 3 isolated persona agents
+  real one. Pre-registers the hypothesis and its fail condition. Builds the
+  brief from real customer material, then runs 2 or 3 isolated persona agents
   with different temperaments. It can kill an idea cheaply and can never
-  confirm one. Each persona line becomes a question for a real person, never
-  evidence.
+  confirm one. A persona's lines are questions to put to a real person. They
+  aren't evidence.
 allowed-tools:
   - Read
   - Glob
@@ -24,7 +24,7 @@ allowed-tools:
 
 Put a buyer in the room. Dispatch the `persona` agent, hand it a brief, ask about its world, then show it the asset and find where the pitch falls over. It's a rehearsal room and not a research method, worse than a real customer in every way except that you can run it now, twice, before anyone sees the draft.
 
-The `persona` agent (`~/.claude/agents/persona.md`) has no tools and knows only its brief. That isolation is deliberate: a buyer who has read your material hands your own value proposition back as a discovery. This skill writes the brief and runs the conversation. The agent plays the buyer.
+The `persona` agent (`~/.claude/agents/persona.md`) can't read files or search the web, and it knows only its brief. That isolation is deliberate: a buyer who has read your material hands your own value proposition back as a discovery. This skill writes the brief and runs the conversation. The agent plays the buyer.
 
 ## Arguments
 

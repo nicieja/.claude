@@ -1,10 +1,10 @@
 ---
 name: work-create-loop
-version: 1.0.0
+version: 1.0.1
 description: |
   Create a restartable loop routine for a campaign of many items that runs over
-  days, one wake at a time. Frames the campaign with me, counts where past
-  items of the same kind stalled, and turns the counts into the loop's rules.
+  days, one wake at a time. Frames the campaign with me. Counts where past
+  items of the same kind stalled, and the counts become the loop's rules.
   Writes the routine with its ledger and status script into
   ~/.claude/context/<project>/, in the format of
   context.example/routines/README.md, plus the loop's escalation subsection.
@@ -23,7 +23,7 @@ allowed-tools:
 
 # Create a loop
 
-Some work takes days and more items than one session holds, such as a stack of PRs from a cloud agent or a goal list to close. A loop works through it one wake at a time, and a restart picks up where the last wake stopped. The first loop took about four days by hand. Most of that went into the design: what past items of the same kind got stuck on, and which actions the loop may take without me. This skill does that design with me, then writes the files and proves the loop restarts cold.
+Some work takes days and more items than one session holds, such as a stack of PRs from a cloud agent or a goal list to close. A loop works through it one wake at a time, and a restart picks up where the last wake stopped. Most of the work in a loop is its design: what past items of the same kind got stuck on, and which actions the loop may take without me. This skill does that design with me, then writes the files and proves the loop restarts cold.
 
 ## Arguments
 

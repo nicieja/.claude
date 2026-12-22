@@ -1,14 +1,14 @@
 ---
 name: pr-open
-version: 1.0.0
+version: 1.0.1
 description: |
   Publish the current branch as a pull request. Before anything leaves the
   machine, it proves the diff and sets aside changes unrelated to the task.
   New commits are small and ordered, under the project's message convention.
-  The body runs to about 40 lines, and its Scope section lists what the PR
-  leaves out. After asking first, it pushes the branch and opens the PR as a
-  draft unless the project opens them ready. Ends with the URL and an offer to
-  hand the PR to pr-babysit.
+  The body has only what a reviewer needs, and its Scope section lists what
+  the PR leaves out. After asking first, it pushes the branch and opens the PR
+  as a draft unless the project opens them ready. Ends with the URL and an
+  offer to hand the PR to pr-babysit.
 allowed-tools:
   - Read
   - Write
@@ -78,7 +78,7 @@ Leave the commits that were on the branch before the run as they are. Squashing,
 
 ### Step 3: Write the body
 
-The title follows the convention, in about 70 characters. The body is about 40 lines at most, with no SHAs, and it ends with the session's PR attribution line. Write it for a reviewer who has none of the user's context, as `~/.claude/AGENTS.md` says under "Write PRs for a reader who wasn't there". Explain each reason instead of pointing to where it was decided. `bin/hooks/outward_guard.py` refuses a body that leaks the user's setup. Use these sections in this order, and drop any that would be empty, except Scope:
+The title follows the convention, in about 70 characters. The body has only what a reviewer needs to judge the change. It has no SHAs, and it ends with the session's PR attribution line. Write it for a reviewer who has none of the user's context, as `~/.claude/AGENTS.md` says under "Write PRs for a reader who wasn't there". Explain each reason instead of pointing to where it was decided. `bin/hooks/outward_guard.py` refuses a body that leaks the user's setup. Use these sections in this order, and drop any that would be empty, except Scope:
 
 - **Why**: the problem or the request in two sentences or fewer. Link the issue when there is one.
 - **What changed**: the behavior first, then the code behind it. A rename shows both sides, as in `cancel_order → order.cancel`.
