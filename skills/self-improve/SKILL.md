@@ -119,7 +119,7 @@ Route 5 stays a written proposal.
   customer, or industry-domain vocabulary, and neutral SaaS examples only.
   Project-specific content goes to `context/<project>/`, never to tracked files.
 - Context files are created from their `context.example/` templates when missing.
-- A new check in this library gets a row in `docs/enforcement.md`. A private project check gets a row in `context/<project>/rules.md`.
+- A new check in this library gets a row in `docs/reference/enforcement.md`. A private project check gets a row in `context/<project>/rules.md`.
 - A tracked file that already has uncommitted changes is being edited now. Skip its
   lesson, apply the rest, and ask about it at the end of the run.
 - A lesson that changes a workflow gets a minimal headless run (`claude -p` in a scratch repo) that sets up the situation without hinting at the answer. Report what the run did.

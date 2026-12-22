@@ -25,7 +25,7 @@ The guide describes the change and stops there. Reviewing it is the user's job, 
 ## Arguments
 
 - `/pr-guide` (bare): the current branch, from `git merge-base origin/<default> HEAD` to the working tree. Uncommitted changes count. When the branch has a PR, its body gives the why.
-- `/pr-guide <PR number | url>`: `gh pr view <arg> --json number,url,title,body,author,baseRefName,headRefName,commits,files` and `gh pr diff <arg>`. To read code around a hunk without a checkout, run `git fetch origin pull/<n>/head`, then `git show FETCH_HEAD:<path>`.
+- `/pr-guide <PR number | url>`: that PR. Read it with `gh pr view <arg> --json number,url,title,body,author,baseRefName,headRefName,commits,files` and `gh pr diff <arg>`. To read code around a hunk without a checkout, run `git fetch origin pull/<n>/head`, then `git show FETCH_HEAD:<path>`.
 - `/pr-guide <branch>`: `git fetch origin <branch>`, then the diff against its merge base with the default branch.
 - A path after any form limits the guide to that path.
 

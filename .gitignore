@@ -5,6 +5,9 @@
 settings.local.json
 settings.json
 codex/config.toml
+# The files that docs/guides/quickstart.md sets aside
+CLAUDE.mine.md
+settings.mine.json
 ntfy-topic
 
 # Caches

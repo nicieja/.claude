@@ -1,4 +1,6 @@
-# What enforces what
+# What enforces each rule
+
+Look up which script or hook enforces a rule, and where the rule is written.
 
 A rule in prose works only when an agent reads it and follows it. These rules
 also have a mechanism that fails when someone breaks them, whichever agent or
@@ -11,8 +13,8 @@ impossible. Add a row here when a rule gets its mechanism.
 
 | Rule | Stated in | Enforced by |
 |---|---|---|
-| Prose has no AI tells: em dashes, stock vocabulary, tricolons, and the rest of the `ai-tells` rules | README, "Verification"; `docs/setup.md`, "Prose linting" | Vale, through the Claude Code edit hook and `.githooks/pre-commit` |
-| A commit message has no AI tells | README, "Verification"; `docs/setup.md`, "Prose linting" | `.githooks/commit-msg`, with Vale's commit-message rules |
+| Prose has no AI tells: em dashes, stock vocabulary, tricolons, and the rest of the `ai-tells` rules | `docs/guides/finish-setup.md`, "Lint your prose" | Vale, through the Claude Code edit hook and `.githooks/pre-commit` |
+| A commit message has no AI tells | `docs/guides/finish-setup.md`, "Lint your prose" | `.githooks/commit-msg`, with Vale's commit-message rules |
 | Every backticked `/<skill>` reference names a skill, a command, or a known built-in | This file | `bin/check` |
 | The trigger map and the skills directory agree, in both directions | `AGENTS.md`, "Trigger map" | `bin/check` |
 | A skill's frontmatter `name` matches its directory, and an agent's matches its file | This file | `bin/check` |
@@ -20,8 +22,8 @@ impossible. Add a row here when a rule gets its mechanism.
 | Every `gh`, `git`, or `gt` command that a Markdown file shows is one the outward guard allows | This file | `bin/check`, which passes each one to `bin/hooks/outward_guard.py` |
 | What a file says about another file is true, and still is after either one changes | This file | `bin/claims`, which `.githooks/post-commit` runs. It only warns |
 | Tracked files don't contain project- or employer-specific words | `AGENTS.md`, "The context layer" | `bin/check` and `.githooks/commit-msg`, with the words from each `context/<project>/private-terms` |
-| Tracked files and commit messages don't contain the ntfy topic | `docs/setup.md`, "Phone notifications" | `bin/check` and `.githooks/commit-msg`, with the topic from `ntfy-topic` |
-| Tracked files outside `docs/references/` don't credit where an idea came from | `AGENTS.md`, "The context layer" | `bin/check` |
+| Tracked files and commit messages don't contain the ntfy topic | `docs/guides/finish-setup.md`, "Get a ping on your phone" | `bin/check` and `.githooks/commit-msg`, with the topic from `ntfy-topic` |
+| Tracked files outside `docs/notes/` don't credit where an idea came from | `AGENTS.md`, "The context layer" | `bin/check` |
 | A command in the trigger map has no `allowed-tools` line, because the model can't load such a command through the Skill tool | This file | `bin/check` |
 | A skill that acts, then reports (its Instructions open with "Acting and confirming follow"), has Check and Undo parts in its report | `AGENTS.md`, "When to act and when to confirm" | `bin/check` |
 | A comment or message posted under my account ends with the signature line | `AGENTS.md`, "When to act and when to confirm" | `bin/hooks/outward_guard.py`, a pre-tool hook in Claude Code and Codex |
@@ -32,18 +34,23 @@ impossible. Add a row here when a rule gets its mechanism.
 | A compose note in `context/<project>/resolutions.md` applies whenever its project skill runs, and a personal note whenever my skill runs | `AGENTS.md`, "Project skills take precedence" | `bin/hooks/compose_notes.py`, which adds the notes at session start, after `/compact`, and when the skill loads |
 | In conversation mode, every reply is short | `commands/conversation.md` | `bin/hooks/conversation_mode.py`, which repeats the rules on every prompt while the mode is on |
 | A docs page has the headings its type's template requires, at a length within the type's limits, and its relative links resolve | `skills/docs-write/SKILL.md`, Steps 4 and 5 | `skills/docs-write/check-page.py`, which `/docs-write` runs. In a project, `context/<project>/checks/docs-pages` runs it when that check exists |
+| A page in this repo's docs is in the folder for its type, and follows that type's template | This file | `bin/check`, which runs `check-page.py` with the type the folder gives |
+| `docs/reference/skills.md` matches the skills, the commands, and the trigger map | This file | `bin/docs --check`, which `bin/check` runs |
 | A project's `decisions.md` states the calls in force, one entry under a topic for each, and other files cite an entry by its heading | `context.example/decisions.md` | `bin/check --context`, which the context repo's pre-commit hook runs. Plain `bin/check` lints the template |
 
 ## The mechanisms
 
 - **`bin/check`** reads the tracked files, plus new files that git doesn't ignore. Run it by hand, or let the
   pre-commit hook run it.
+- **`bin/docs`** writes `docs/reference/skills.md`. Run it after you change a
+  skill's description or arguments, a command's front matter, or the trigger map.
 - **`bin/claims`** asks Sonnet whether a file contradicts the passages that mention
   it, and prints a quote from both sides. A typical commit takes 10 to 30 model
-  calls, at about 2 cents each. In its trial it caught 19 of 20 planted
-  contradictions, and 8 of its 12 warnings on the library were real, so check a
-  warning before acting on it. A disagreement between files that don't mention
+  calls, at about 2 cents each. A disagreement between files that don't mention
   each other gets past it.
+- **A `bin/claims` warning** can be wrong, so check it before acting on it. In the
+  script's trial it caught 19 of 20 planted contradictions, and 8 of its 12
+  warnings on the library were real.
 - **`.githooks/`** runs on every commit in this repo once `core.hooksPath`
   points at it. `bin/setup` reports when it doesn't. `git commit --no-verify`
   skips it. `.githooks/context/` does the same for the context repo, where

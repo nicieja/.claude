@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Write docs/reference/skills.md, the page that lists each skill and command.
+
+  bin/docs           write the page
+  bin/docs --check   write nothing, and exit 1 when the page is out of date
+                     (bin/check runs this)
+
+A skill's entry comes from its SKILL.md, which gives the description and the
+forms under "## Arguments". When it runs, and whether it waits for a yes, come
+from AGENTS.md. A command's entry comes from its front matter. Only files that git
+tracks are listed, so a private skill doesn't end up on a public page.
+
+Stdlib only.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+PAGE = "docs/reference/skills.md"
+
+# The page's sections, in order, by the prefix of a skill's name.
+GROUPS = {
+    "idea": "Plan and decide",
+    "code": "Write and clean up code",
+    "test": "Test and prove",
+    "pr": "Open and review PRs",
+    "production": "Debug production",
+    "docs": "Write docs",
+    "work": "Run longer work",
+    "market": "Position and launch",
+    "self": "Improve this library",
+}
+
+INTRO = """\
+<!-- Written by bin/docs. Edit the skill or AGENTS.md, then run bin/docs. -->
+
+# Skills and commands
+
+Look up what a skill does, when it runs, and what to type.
+
+Most skills run on their own when the conversation matches them. You can also type any of
+them. Each entry lists the forms you can type. Many skills take options too, such as
+`--review` to stop and ask first, and the linked skill lists them.
+
+In this text, "I" and "me" are the person running the agent, so that's you.
+"""
+
+
+def read(rel):
+    return (REPO / rel).read_text(encoding="utf-8")
+
+
+def tracked(pattern):
+    out = subprocess.run(
+        ["git", "-C", str(REPO), "ls-files", pattern], capture_output=True, text=True, check=True)
+    return [Path(line) for line in out.stdout.splitlines()]
+
+
+def one_line(text):
+    return " ".join(text.split())
+
+
+def first_sentence(text):
+    return re.match(r".*?(?<!e\.g)[.?!][\"')]?(?= |$)|.*", one_line(text)).group()
+
+
+def fail(rel, problem, fix):
+    print(f"{rel}:1: {problem}. Fix: {fix}")
+    sys.exit(1)
+
+
+def find(rel, pattern, what):
+    """The pattern's first group in a file. A file without a match fails the run."""
+    found = re.search(pattern, read(rel), re.M | re.S)
+    if not found:
+        fail(rel, f"has no {what}, which bin/docs needs", "add it, as the other files have it")
+    return found.group(1)
+
+
+def section(rel, heading):
+    """The text under a heading, up to the next heading."""
+    return find(rel, rf"^{re.escape(heading)}\n(.*?)(?=^#|\Z)", f"`{heading}` section")
+
+
+def triggers():
+    """Map a skill or command to the conversations that run it."""
+    found = {}
+    for row in section("AGENTS.md", "### Trigger map").splitlines():
+        cells = row.strip("| ").rsplit(" | ", 1)
+        for name in re.findall(r"`/([a-z0-9-]+)`", cells[-1]):
+            found[name] = cells[0][0].lower() + cells[0][1:]
+    return found
+
+
+def waits():
+    """Map each skill that waits for a yes to when it does, or to '' for always."""
+    text = one_line(section("AGENTS.md", "### When to suggest instead")).split(". ")[0]
+    return {name: when.strip() for name, when in re.findall(r"`/([a-z0-9-]+)`([^,]*)", text)}
+
+
+def runs(name, triggered, waiting):
+    if name not in triggered:
+        return "Runs only when you type it."
+    involved = f"when the conversation involves {triggered[name]}."
+    if name not in waiting:
+        return f"Runs {involved}"
+    if not waiting[name]:
+        return f"Suggested {involved}\n\nWaits for your yes before it starts."
+    return f"Runs {involved}\n\nWaits for your yes in one case: {waiting[name]}."
+
+
+def skill_entry(name, triggered, waiting):
+    rel = f"skills/{name}/SKILL.md"
+    description = find(rel, r"^description: (?:\|\n)?((?-s:.+\n(?:  .*\n)*))", "description")
+    summary = first_sentence(description).split(": ")[0].rstrip(".")
+    forms = re.findall(r"^- (`/.*?)(?=^- |\Z)", section(rel, "## Arguments"), re.M | re.S)
+    usage = "\n".join(f"- {first_sentence(form)}" for form in forms)
+    return (f"### {name}\n\n{summary}.\n\n{runs(name, triggered, waiting)}\n\n"
+            f"{usage}\n\n[Read the skill](../../{rel})\n")
+
+
+def command_entry(name, triggered, waiting):
+    rel = f"commands/{name}.md"
+    description = find(rel, r"^description: ([^\n]+)", "description")
+    hint = re.search(r'^argument-hint: "?([^"\n]*)', read(rel), re.M)
+    typed = f"/{name} {hint.group(1)}" if hint else f"/{name}"
+    return (f"### {name}\n\n{description}.\n\n{runs(name, triggered, waiting)}\n\n"
+            f"- `{typed}`\n\n[Read the command](../../{rel})\n")
+
+
+def render():
+    known = triggers(), waits()
+    skills = sorted(path.parent.name for path in tracked(":(glob)skills/*/SKILL.md"))
+    for name in skills:
+        if name.split("-")[0] not in GROUPS:
+            fail(f"skills/{name}/SKILL.md", "docs/reference/skills.md has no section for the "
+                 "skill's prefix", "add the prefix to GROUPS in bin/docs")
+    sections = [(title, [name for name in skills if name.split("-")[0] == prefix], skill_entry)
+                for prefix, title in GROUPS.items()]
+    sections.append(("Commands", sorted(path.stem for path in tracked(":(glob)commands/*.md")),
+                     command_entry))
+
+    contents = ["| Section | Skills |", "| --- | --- |"]
+    body = []
+    for title, names, entry in sections:
+        contents.append(f"| {title} | {', '.join(f'[{name}](#{name})' for name in names)} |")
+        body += [f"## {title}\n", *(entry(name, *known) for name in names)]
+    return "\n".join([INTRO, *contents, "", *body])
+
+
+def main(argv):
+    text = render()
+    if argv != ["--check"]:
+        (REPO / PAGE).write_text(text, encoding="utf-8")
+    elif read(PAGE) != text:
+        print(f"{PAGE}:1: doesn't match the skills. Fix: run bin/docs")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

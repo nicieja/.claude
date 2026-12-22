@@ -159,9 +159,9 @@ into the Keep column as if it had been examined.
 
 ## Arguments
 
-- `/code-simplify` (bare): the uncommitted diff, `git diff HEAD`. When the tree is clean,
-  the branch's diff from its merge-base with the default branch, because `/code-build` may
-  already have committed. When the branch has no changes either, the file under
+- `/code-simplify` (bare): the uncommitted diff, `git diff HEAD`, or the branch's diff when
+  the tree is clean. The branch's diff starts at its merge-base with the default branch, and
+  it's there because `/code-build` may already have committed. When the branch has no changes either, the file under
   discussion. Failing all three, ask once: "What should I simplify?"
 - `/code-simplify <file path>`: read the file and audit its guards.
 - `/code-simplify <PR number | url | branch>`: fetch with `gh` and audit what the diff **adds**.

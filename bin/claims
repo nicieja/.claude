@@ -4,7 +4,8 @@
 A passage is a paragraph, a list item, or a table row of a Markdown file. When it
 mentions a skill, a command, an agent, a hook, a script, or a skill's guide, the
 model reads it next to that file. A passage about Claude Code's Agent tool is read
-next to the tool, which the model call loads.
+next to the tool, which the model call loads. The page that bin/docs writes is left out,
+because `bin/docs --check` keeps it the same as its sources.
 
   bin/claims [<base>]   what changed since <base>, or since HEAD~1: every passage
                         that changed, and every passage about a file that changed
@@ -29,6 +30,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 MODEL = "sonnet"
 CALLS_AT_ONCE = 24
+GENERATED = "docs/reference/skills.md"
 
 PASSAGE_START = re.compile(r"\s*(?:[-*+]|\d+\.)\s|\||#")
 AGENT_TOOL = "the Agent tool"
@@ -103,7 +105,7 @@ def find_claims():
     targets[AGENT_TOOL] = re.compile(AGENT_TOOL_MENTION)
     claims = defaultdict(list)
     for doc in files:
-        if not doc.endswith(".md"):
+        if not doc.endswith(".md") or doc == GENERATED:
             continue
         for line, passage in passages((REPO / doc).read_text(encoding="utf-8")):
             for target, pattern in targets.items():

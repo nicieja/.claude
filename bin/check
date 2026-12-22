@@ -2,7 +2,7 @@
 """Lint this library's files: the tracked ones, plus new ones git doesn't ignore.
 
 Each failure prints as `path:line: problem. Fix: ...` and the exit code is 1
-when anything fails. The rules come from docs/enforcement.md.
+when anything fails. The rules come from docs/reference/enforcement.md.
 
   bin/check                 every rule, over the tracked files
   bin/check --terms FILE…   only the private-terms rule, over the files given,
@@ -42,7 +42,7 @@ INLINE_COMMAND = re.compile(r"(?<!`)`((?:gh|git|gt) [^`\n]+)`(?!`)")
 PLACEHOLDER = re.compile(r"(?<!<)<\w[^<>\n]*>")
 # The line an act-then-report skill opens its Instructions with.
 ACT_RULE = "Acting and confirming follow"
-# Phrasing that credits where an idea came from. docs/references/ keeps source notes.
+# Phrasing that credits where an idea came from. docs/notes/ keeps source notes.
 CREDIT = re.compile(r"(?i:\b(?:ported|adapted|borrowed|copied|lifted|taken)\s+from\b"
                     r"|\binspired\s+by\b|\bcourtesy\s+of\b|\bcredit(?:s|ed)?\s+to\b)"
                     r"|\b(?:in|from|by)\s+[A-Z][a-z]+\s+[A-Z][a-z]+['’]s\b")
@@ -56,6 +56,14 @@ DECISION_CITE = re.compile(r"\(decisions: ((?:[^()]|\([^()]*\))+)\)")
 # A cite inside a code span is an example of the format, not a cite.
 CODE_SPAN = re.compile(r"`[^`]*`")
 DATE_CITE = re.compile(r"decisions\.md`?,?\s+\d{4}-\d{2}-\d{2}")
+# The type of each docs page, by where it is. docs/notes/ has source notes, which aren't pages.
+PAGE_TYPES = {
+    r"README\.md": "readme",
+    r"docs/README\.md": "index",
+    r"docs/guides/[^/]+\.md": "guide",
+    r"docs/concepts/[^/]+\.md": "concept",
+    r"docs/reference/[^/]+\.md": "lookup",
+}
 
 failures = []
 
@@ -231,7 +239,7 @@ def check_act_then_report(skills):
 
 def check_credits(files):
     for rel in files:
-        if rel.startswith("docs/references/"):
+        if rel.startswith("docs/notes/"):
             continue
         for n, line in enumerate((read(rel) or "").splitlines(), 1):
             if CREDIT.search(line):
@@ -239,13 +247,26 @@ def check_credits(files):
                      "delete the credit, and state the rule in this library's own words")
 
 
-def check_hooks():
-    out = subprocess.run([sys.executable, str(REPO / "bin/hooks/test_hooks.py")],
+def check_script(script, *args):
+    """Run another check, and add the failures it prints."""
+    out = subprocess.run([sys.executable, str(REPO / script), *args], cwd=REPO,
                          capture_output=True, text=True)
     if out.returncode:
         failures.extend(out.stdout.splitlines() or [
-            f"bin/hooks/test_hooks.py:1: crashed: {out.stderr.strip().splitlines()[-1]}. "
+            f"{script}:1: crashed: {out.stderr.strip().splitlines()[-1]}. "
             "Fix: run it directly to see the traceback"])
+
+
+def check_pages(files):
+    pages = [rel for rel in files if re.match(r"(README|docs/(?!notes/).*)\.md$", rel)
+             and (REPO / rel).exists()]
+    for pattern, kind in PAGE_TYPES.items():
+        check_script("skills/docs-write/check-page.py", "--type", kind,
+                     *(rel for rel in pages if re.fullmatch(pattern, rel)))
+    for rel in pages:
+        if not any(re.fullmatch(pattern, rel) for pattern in PAGE_TYPES):
+            fail(rel, 1, "the folder gives this page no type",
+                 "move it to docs/guides/, docs/concepts/, or docs/reference/")
 
 
 def private_terms():
@@ -350,7 +371,9 @@ def main(argv):
         check_credits(files)
         check_decisions(REPO / "context.example/decisions.md")
         check_terms(files, private_terms())
-        check_hooks()
+        check_pages(files)
+        check_script("bin/docs", "--check")
+        check_script("bin/hooks/test_hooks.py")
     for line in failures:
         print(line)
     return 1 if failures else 0

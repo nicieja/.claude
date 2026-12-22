@@ -29,7 +29,7 @@ Most upgrades stop halfway. The gem moves and the tests pass, and then `load_def
 - `/code-upgrade-stack rails <version>`: move Rails to that version. A minor version such as `8.1` means its newest patch.
 - `/code-upgrade-stack ruby <version>`: the same for Ruby.
 - `/code-upgrade-stack rails` or `/code-upgrade-stack ruby`: move to the next minor version.
-- `/code-upgrade-stack` (bare): when the app has a Rails upgrade to finish, finish it. Otherwise ask once: "Ruby or Rails, and which version?"
+- `/code-upgrade-stack` (bare): finish the Rails upgrade that stopped halfway, or ask once when there's none, "Ruby or Rails, and which version?"
 - `audit` before any of these, or `--review` / "ask first": stop after the report in Step 4.
 
 ## Cases for another skill

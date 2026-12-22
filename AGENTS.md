@@ -162,4 +162,4 @@ When I correct you, fix the instance, then stop the mistake from coming back. Pi
 
 When the mistake is in code that agents copy, `/code-sweep` sweeps the open PRs and the default branch for it, and fixes the source the copies came from.
 
-In a team repo, a new check starts private in `context/<project>/checks/`, and moving it into the repo is my call. `/self-improve` does this at the end of a session, and `~/.claude/docs/enforcement.md` lists the rules here that already have a mechanism.
+In a team repo, a new check starts private in `context/<project>/checks/`, and moving it into the repo is my call. `/self-improve` does this at the end of a session, and `~/.claude/docs/reference/enforcement.md` lists the rules here that already have a mechanism.

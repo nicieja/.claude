@@ -24,7 +24,7 @@ Take a piece of completed work and extract the learning. Read the PR/commit/Line
 - `/work-retrospective <commit SHA>`: retro one commit (7+ hex chars)
 - `/work-retrospective <Linear ID>`: retro a Linear issue (e.g. `ENG-1234`) or `linear.app/...` URL
 - `/work-retrospective <description>`: retro a freeform piece of work
-- `/work-retrospective`: bare. Ask once "What work do you want to retro?"
+- `/work-retrospective` (bare): ask once, "What work do you want to retro?"
 
 ## Cases for another skill
 - Planning future work, not reflecting on past work → `/idea-spec`

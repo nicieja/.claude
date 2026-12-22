@@ -34,7 +34,7 @@ A planned refactor has two halves. The first half reads and plans, and the code 
 - `/code-refactor <scope>`: refactor the scope. A scope is a path or a list of files, a feature or module by name, a symbol, a branch, or a PR by number or URL. For a symbol, the scope is the files that define it or import it. For a PR, the scope is the files it changes, and the slices commit to its branch. Ask before a checkout.
 - `/code-refactor <plan path>`: continue the plan at its first open slice.
 - `/code-refactor for <the next change>`: build the structure that makes that change small, and leave the change itself out. The change is a sentence, an issue, or the path of its plan.
-- `/code-refactor` (bare): if the plans directory has a refactor plan with open slices, continue it and say which plan. If it has none, find targets, as **Find targets** says.
+- `/code-refactor` (bare): continue the refactor plan that has open slices in the plans directory, or find targets when there's none. Say which plan you continue. **Find targets** says how to find them.
 - Steers in plain words. "Focused" and "plan it" set the size before Step 2 does. "Plan only" stops after the plan is published in Step 4. "One slice" runs the next open slice and stops. "You commit" stages each slice for you to commit. `--review` / "ask first" waits for your go-ahead after Step 4, or after the target design in a focused run.
 
 ## Cases for another skill
