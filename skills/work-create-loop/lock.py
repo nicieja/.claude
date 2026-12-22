@@ -23,11 +23,11 @@ def main(argv):
     path = Path(argv[0])
     max_age = datetime.timedelta(minutes=int(argv[1]))
     session = os.environ["CLAUDE_CODE_SESSION_ID"]
-    now = datetime.datetime.now(datetime.UTC)
+    now = datetime.datetime.now(datetime.timezone.utc)
     if path.exists():
         holder, since = path.read_text().split()
         if holder != session:
-            if now - datetime.datetime.fromisoformat(since) < max_age:
+            if now - datetime.datetime.strptime(since, "%Y-%m-%dT%H:%M:%S%z") < max_age:
                 print(f"held by {holder} since {since}")
                 return 1
             print(f"took over from {holder}")

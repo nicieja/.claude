@@ -44,13 +44,13 @@ Follow these steps in order. A step that plainly doesn't apply is skipped, with 
 
    **A small change doesn't need a plan.** When the seed is a change to one or two files, a plan costs more than it saves. Say so, offer `/code-build`, and stop, unless the user still wants the plan.
 
-2. **Project-skill check.** Some repos have their own skill for this job. Check `~/.claude/context/<project>/resolutions.md` first (`<project>` = repo directory name): if it records a resolution for `shape`, follow it silently. Otherwise scan the project's skills (`<root>/skills/*/SKILL.md`, `<root>/.claude/skills/`, `<root>/.agents/skills/`, plus any project-scoped entries already in the available-skills listing) for one whose *output* covers turning an idea into a shaped plan or brief. No overlap → proceed. Overlap → ask via AskUserQuestion, one question:
+2. **Project-skill check.** Some repos have their own skill for this job. Check `~/.claude/context/<project>/resolutions.md` first (`<project>` = repo directory name): if it records a resolution for `idea-spec`, follow it silently. Otherwise scan the project's skills (`<root>/skills/*/SKILL.md`, `<root>/.claude/skills/`, `<root>/.agents/skills/`, plus any project-scoped entries already in the available-skills listing) for one whose *output* covers turning an idea into a shaped plan or brief. No overlap → proceed. Overlap → ask via AskUserQuestion, one question:
 
    - **Use the project's skill (Recommended)**: invoke it via the Skill tool and end here. The project's workflow is the local law.
    - **Use this skill**: proceed as normal.
    - **Compose**: this skill's process with the project skill's output conventions (artifact home, format, naming).
 
-   Append the choice to `resolutions.md` (create it if missing): `- shape → <choice> (<date>)`, in the format of `~/.claude/context.example/resolutions.md`. Later runs follow it without asking. Unattended runs never ask. When there is no recorded resolution, skip this work and note the conflict in the run report. Leave the decision for an interactive session.
+   Append the choice to `resolutions.md` (create it if missing): `- idea-spec → <choice> (<date>)`, in the format of `~/.claude/context.example/resolutions.md`. Later runs follow it without asking. Unattended runs never ask. When there is no recorded resolution, skip this work and note the conflict in the run report. Leave the decision for an interactive session.
 
 3. **Find (or create) the plan directory.** First find the repo root:
    ```bash
