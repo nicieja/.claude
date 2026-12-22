@@ -41,7 +41,7 @@ I asked for proof in a sample repo, where the last commit made every attempt sen
 
 The other rows give the zeros their meaning, because they show that the check can fail. The third row looks safe until the app calls `pay()` again, which one column wouldn't have shown. The last row shows what the fix depends on, which is a processor that remembers its keys.
 
-It found two more things. The test suite passed on the old code too, so no test protected the fix. And refunds in that repo had never worked. The code called a function that didn't exist, and hid the error.
+It also found that the test suite passed on the old code, so no test protected the fix.
 
 ## The app, the way a user reaches it
 
@@ -65,7 +65,7 @@ Proof tells you whether a change works. Whether the code is any good takes judgm
 
 ## See also
 
-- [Prove a change](../guides/prove-a-change.md): what to ask for, and how to read the report.
+- [Is that a real bug?](../guides/is-that-real.md): what to say when a review bot finds another high severity problem.
 - [Set up a project](../guides/set-up-a-project.md#give-agents-a-way-to-run-the-app): give agents a way to run your app.
 - [Corrections become code](corrections-become-code.md): checks have to fail first too.
-- [Review a pull request](../guides/review-a-pr.md): whether the code is any good.
+- [`pr-review`](../reference/skills.md#pr-review): whether the code is any good.

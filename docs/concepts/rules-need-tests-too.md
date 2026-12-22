@@ -26,6 +26,13 @@ Agents do one or two real tasks from the repo's past, starting from the commit b
 
 Each task runs three times per set. A different model then grades every result against a list of points, without knowing which set it came from. The agents never see the tests that also check their work.
 
+The script stops the usual ways that a prompt test goes wrong:
+
+- **Finding the answer.** Each run gets a new repo with one commit, so the real change isn't in the history.
+- **Help from other rules.** A run that loaded text its set leaves out is a leak, and nothing gets a score until that run is repeated.
+- **Blocked tools.** When a run is denied a tool, the script stops, because that run measured the permissions and not the text.
+- **A model that grades itself.** The script checks which model did the grading, and stops when it's the one that did the work.
+
 The decision is made before the first run. In the experiment's file, it's one line:
 
 ```json
@@ -42,7 +49,7 @@ The agent then deletes the text that only the losing sets had. It works on a bra
 
 A second check runs after each commit to this library, once you [turn on the git hooks](../guides/finish-setup.md#check-each-commit). When a passage describes a skill or a script, and the commit changed either one, a model reads the two side by side. It says whether they disagree, and quotes both.
 
-In a trial with 20 planted contradictions, it caught 18 or 19 in each of three runs. It has already found eight real ones in this library. It runs after the commit and never blocks one. Each warning quotes both files, and you say which one is wrong.
+In a trial with 20 planted contradictions, it caught 18 or 19 in each of three runs. On this library, 8 of its 12 warnings were real. It runs after the commit and never blocks one. Each warning quotes both files, and you say which one is wrong.
 
 It caught one in these docs. A page said to update the skills list after a change to a skill's arguments, and the list had stopped using them.
 

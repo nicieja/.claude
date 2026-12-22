@@ -1,30 +1,43 @@
 # How it works
 
-The library is a set of text files and a few scripts. The files tell an agent how to work, and the scripts refuse a few actions outright, such as a merge or an unsigned comment. There is no background process. A script runs when a session you opened calls it, or on a commit in `~/.claude`.
+`AGENTS.md` and the skills say what an agent should do. The hooks and checks run whether it read them or not, at fixed points in a session and in a commit.
 
-The rules are written once, in `AGENTS.md`, which most coding agents read. The hooks run in Claude Code and Codex.
+## In a session
 
-## What loads, and when
+```mermaid
+flowchart TD
+    A["<b>The session starts</b><br>compose_notes.py adds<br>this repo's notes"] --> B["<b>A skill loads</b><br>compose_notes.py adds<br>the note for that skill"]
+    B --> C["<b>The agent calls a tool</b><br>outward_guard.py and<br>comment_gate.py read it first"]
+    C -->|allowed| D["The call runs"]
+    C -->|refused| E["The agent gets the reason,<br>and what to do next"]
+    E --> C
+    D --> F["<b>The agent waits for you</b><br>notify_phone.py pings<br>your phone"]
+```
 
-| Part | When an agent gets it |
+| Script | Runs on | What it does |
+| --- | --- | --- |
+| `outward_guard.py` | `PreToolUse`, for Bash and connected tools | Refuses a merge, a force push, an approval, or an unsigned post. It also refuses a post whose text it can't read, and a pull request description that leaks your private context |
+| `comment_gate.py` | `PreToolUse`, for Bash | Refuses a push when the branch adds comment lines that haven't been reviewed |
+| `compose_notes.py` | `SessionStart`, `UserPromptExpansion`, and `PostToolUse` for skills | Hands a skill the note you recorded for it, and repeats them all after `/compact` |
+| `conversation_mode.py` | `UserPromptExpansion` and `UserPromptSubmit` | Repeats the rules for short replies on every prompt, while that mode is on |
+| `notify_phone.py` | `Notification` | Pings your phone when an agent waits for you |
+
+[Refused commands](../reference/guards.md) has each refusal, and what to do about it. Codex [runs the same two guards](../guides/use-with-codex.md#know-what-carries-over).
+
+## On a commit
+
+With the [git hooks](../guides/finish-setup.md#check-each-commit) on, a commit to the library goes through three more:
+
+| Git hook | What it runs |
 | --- | --- |
-| `CLAUDE.md`, whose first line loads `AGENTS.md` | At the start of each session, in every repo |
-| The name and description of each skill | At the start of each session |
-| A skill's full instructions | When the skill runs |
-| `context/<project>/` | When a skill needs one of its files. The notes you've recorded for a skill load at the start of a session, and again when that skill runs |
-| [Hooks](../reference/guards.md) | Before each shell command and connected tool, and at a few other points |
+| `pre-commit` | `bin/check` on every file, with the tests for the hooks, and Vale on the Markdown you changed |
+| `commit-msg` | Vale and the search for private words, on the message |
+| `post-commit` | `bin/claims`, which asks a model whether your change contradicts another file |
 
-A change to the rules applies from the next session, and a change to a skill applies right away.
+`bin/check` and `bin/claims` go further than a linter:
 
-## The trigger map
-
-The trigger map is a table in `AGENTS.md` that decides when a skill starts. Each row pairs a situation with a skill, such as "test strategy, what to test, missing coverage" with `/test-design`. You say what you want in your own words, and you don't need to know the skills' names.
-
-When your message matches a row, the agent says which skill it's starting. To stop it there, press Esc or say so. If it picks the wrong one, say what you want instead, or type a skill's name after a slash. For a very small task, the agent may do the work without a skill.
-
-A skill can also start another one. When you ask for a pull request and nothing has tested the change yet, the agent proves that it works first.
-
-Some skills take a lot of your time or start many agents. For those, the agent suggests the skill in one line and waits for your yes, unless you asked for that work yourself. [The skills page](../reference/skills.md) says which ones wait, and [Make it yours](../guides/make-it-yours.md#drop-a-skill) covers how to turn one off.
+- **The docs can't show a command that the guard refuses.** `bin/check` takes every `gh`, `git`, and `gt` example out of the Markdown files and passes it to the real `outward_guard.py`. If the guard refuses it, so does the commit.
+- **The model has to quote its evidence.** `bin/claims` drops a contradiction unless both quotes are in the files, word for word.
 
 ## Which rule takes precedence
 
@@ -38,40 +51,8 @@ From strongest to weakest:
 
 A repo's own `CLAUDE.md` loads next to the library's, and Claude reads both. Neither has priority when they contradict each other. Say which one you want, or change the library's rule.
 
-## The parts together
-
-This is a real run in a sample repo, from this message:
-
-```text
-Refuse to place an order that has no items.
-```
-
-```mermaid
-flowchart TD
-    A[Your message] --> B[The agent picks a skill,<br>and its steps load]
-    B --> C[The agent reads the code<br>and the project's notes]
-    C --> D[It writes a failing test,<br>then the change]
-    D --> E[A second agent reviews the diff]
-    E --> F[The report: changed, check, undo]
-    F --> G{Does it leave<br>your machine?}
-    G -->|No| H[Done]
-    G -->|Yes| I[The rules say if it asks you first,<br>and the hooks check the command]
-```
-
-- **The agent picked the skill.** It said `Running /code-build for this one`, and followed the steps in it. The new test failed on the old code with `OrderError not raised`, and passed after the change.
-- **A second agent read the diff.** It saw only the code and the request, and had no findings.
-- **The agent left an old bug alone.** It noticed that a canceled order can be placed again. Fixing that changes behavior nobody asked about, and the rules make it your call. It came back as a question.
-- **The report ended with the undo**, as a command to paste:
-
-  ```text
-  git restore orders.py tests/test_orders.py
-  ```
-
-The change was left uncommitted. To push it, the agent asks first.
-
 ## See also
 
 - [Corrections become code](corrections-become-code.md): why a check is stronger than a written rule.
-- [Skills and commands](../reference/skills.md): what you can ask for.
-- [What enforces each rule](../reference/enforcement.md): which rules have a script behind them.
-- [Set up a project](../guides/set-up-a-project.md): the notes in `context/`, and how to write them.
+- [What enforces each rule](../reference/enforcement.md): every rule here that has a script behind it.
+- [Make it yours](../guides/make-it-yours.md): change a rule, or turn a skill off.

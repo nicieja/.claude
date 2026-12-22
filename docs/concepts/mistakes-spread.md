@@ -29,7 +29,7 @@ So the search covers my open pull requests, and those of agents that work for me
 
 ## Cut the extras
 
-Agents add more than you ask for, and each addition is one more thing to copy. An agent looks for these in its own work before it hands it over. You can also [ask for a pass that does nothing else](../guides/from-idea-to-pr.md#cut-what-it-doesnt-need):
+Agents add more than you ask for, and each addition is one more thing to copy. An agent looks for these in its own work before it hands it over. For a pass that does nothing else, say "Cut what this change doesn't need."
 
 | What agents add | What happens to it |
 | --- | --- |
@@ -54,5 +54,4 @@ You can ask about that directly, as in "Does Order still mean what its name says
 
 - [Stop a repeated mistake](../guides/stop-a-repeated-mistake.md): find the copies, and keep new ones out.
 - [Corrections become code](corrections-become-code.md): how the guard gets picked.
-- [From an idea to a pull request](../guides/from-idea-to-pr.md): where the cutting happens in your own work.
 - [Skills and commands](../reference/skills.md#write-and-clean-up-code): the skills that do this.

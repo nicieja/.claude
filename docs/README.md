@@ -2,7 +2,7 @@
 
 To try it first, [get a first result](guides/quickstart.md). Before you install, read [what it changes on your machine](reference/what-it-changes.md).
 
-## Understand the ideas
+## Ideas
 
 | Page | The question it answers |
 | --- | --- |
@@ -12,21 +12,24 @@ To try it first, [get a first result](guides/quickstart.md). Before you install,
 | [Rules need tests too](concepts/rules-need-tests-too.md) | Do my rules make a difference? |
 | [Local overrides global](concepts/local-overrides-global.md) | What if my repo has its own skills? |
 | [Then you can leave](concepts/leaving.md) | What happens while I'm away? |
-| [How it works](concepts/how-it-works.md) | What loads when, and which rule takes precedence? |
+| [How it works](concepts/how-it-works.md) | What runs when, and which rule takes precedence? |
 
-## Do a job
+## Call out bad work
 
 | Page | What it's for |
 | --- | --- |
-| [Prove a change](guides/prove-a-change.md) | Find out whether it works, and what is still a guess |
+| [Is that a real bug?](guides/is-that-real.md) | Sort a review bot's findings into bugs and noise |
 | [Stop a repeated mistake](guides/stop-a-repeated-mistake.md) | Turn a correction into a check, and fix the copies |
 | [Test your rules](guides/test-your-rules.md) | Find out whether your rules change anything |
-| [Run without you](guides/run-unattended.md) | Step away from a task, or run a loop for days |
-| [Set up a project](guides/set-up-a-project.md) | Tell agents how one of your repos works |
-| [From an idea to a pull request](guides/from-idea-to-pr.md) | Plan, build, publish, and get to ready-to-merge |
-| [Review a pull request](guides/review-a-pr.md) | Read someone's change in order, and find its problems |
 
-## Change the setup
+## Let agents work alone
+
+| Page | What it's for |
+| --- | --- |
+| [Set up a project](guides/set-up-a-project.md) | Tell agents how one of your repos works |
+| [Run without you](guides/run-unattended.md) | Step away from a task, or run a loop for days |
+
+## Install and customize
 
 | Page | What it's for |
 | --- | --- |
@@ -35,7 +38,7 @@ To try it first, [get a first result](guides/quickstart.md). Before you install,
 | [Make it yours](guides/make-it-yours.md) | Change a rule, add or drop a skill, and get updates |
 | [Remove it](guides/remove.md) | Go back to your own files |
 
-## Look something up
+## Reference
 
 | Page | What it's for |
 | --- | --- |

@@ -57,7 +57,7 @@ To see it stop Claude Code itself, [try it in a new session](docs/guides/quickst
 
 Start a new session in one of your repos, and ask in your own words. You don't have to learn any commands. The agent picks the skill, and tells you which one it's starting.
 
-- "Prove that a retry can't charge twice." You get [the runs behind the answer, and what is still a guess](docs/guides/prove-a-change.md).
+- "The review bot says a retry can charge twice. Is that real?" You get [the bug happening, or the run that shows it can't](docs/guides/is-that-real.md).
 - "You keep making this mistake. Make sure it can't happen again." You get [the strongest fix that works](docs/guides/stop-a-repeated-mistake.md), a check where one is possible.
 - "I'm stepping away. Keep going until the import tests pass and a draft PR is open." You get [the work, and a log to read](docs/guides/run-unattended.md).
 

@@ -63,6 +63,5 @@ The agent lists the files that exist, and says what each missing one would add.
 
 ## Next steps
 
-- [Prove a change](prove-a-change.md) uses the way to run your app.
-- [Take a change from idea to PR](from-idea-to-pr.md) puts the notes to use.
+- [Is that a real bug?](is-that-real.md) uses the way to run your app.
 - [Run without you](run-unattended.md) needs the risk tiers and a way to run the app.

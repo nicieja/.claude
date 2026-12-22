@@ -97,7 +97,7 @@ The same check fails on the old code and passes on the new. The repo's own tests
 
 ## Next steps
 
-- [Prove a change](prove-a-change.md) covers how to ask, and how to read the report.
+- [Is that a real bug?](is-that-real.md) puts a review bot's findings to the same test.
 - [Stop a repeated mistake](stop-a-repeated-mistake.md) turns your next correction into a check.
 - [Finish the setup](finish-setup.md) covers the prose linter, the commit hooks, and phone pings.
 - [Make it yours](make-it-yours.md) covers your old `CLAUDE.md` and how to change the rules.
