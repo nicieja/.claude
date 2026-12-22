@@ -18,6 +18,7 @@ impossible. Add a row here when a rule gets its mechanism.
 | A skill's frontmatter `name` matches its directory, and an agent's matches its file | This file | `bin/check` |
 | A `~/.claude/skills/<skill>/<file>` path that a file cites exists | This file | `bin/check` |
 | Every `gh`, `git`, or `gt` command that a Markdown file shows is one the outward guard allows | This file | `bin/check`, which passes each one to `bin/hooks/outward_guard.py` |
+| What a file says about another file is true, and still is after either one changes | This file | `bin/claims`, which `.githooks/post-commit` runs. It only warns |
 | Tracked files don't contain project- or employer-specific words | `AGENTS.md`, "The context layer" | `bin/check` and `.githooks/commit-msg`, with the words from each `context/<project>/private-terms` |
 | Tracked files and commit messages don't contain the ntfy topic | `docs/setup.md`, "Phone notifications" | `bin/check` and `.githooks/commit-msg`, with the topic from `ntfy-topic` |
 | Tracked files outside `docs/references/` don't credit where an idea came from | `AGENTS.md`, "The context layer" | `bin/check` |
@@ -37,6 +38,12 @@ impossible. Add a row here when a rule gets its mechanism.
 
 - **`bin/check`** reads the tracked files, plus new files that git doesn't ignore. Run it by hand, or let the
   pre-commit hook run it.
+- **`bin/claims`** asks Sonnet whether a file contradicts the passages that mention
+  it, and prints a quote from both sides. A typical commit takes 10 to 30 model
+  calls, at about 2 cents each. In its trial it caught 19 of 20 planted
+  contradictions, and 8 of its 12 warnings on the library were real, so check a
+  warning before acting on it. A disagreement between files that don't mention
+  each other gets past it.
 - **`.githooks/`** runs on every commit in this repo once `core.hooksPath`
   points at it. `bin/setup` reports when it doesn't. `git commit --no-verify`
   skips it. `.githooks/context/` does the same for the context repo, where

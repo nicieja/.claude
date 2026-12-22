@@ -1,0 +1,9 @@
+#!/bin/sh
+# Ask a model which passages this commit left wrong about another file. It only
+# reports, because the commit is already made. Git sets variables for a hook that
+# would point the script's own git commands at the wrong index.
+
+repo=$(git rev-parse --show-toplevel)
+unset $(git rev-parse --local-env-vars)
+
+"$repo/bin/claims"

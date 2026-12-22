@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Ask a model which passages in this library contradict the file they mention.
+
+A passage is a paragraph, a list item, or a table row of a Markdown file. When it
+mentions a skill, a command, an agent, a hook, a script, or a skill's guide, the
+model reads it next to that file. A passage about Claude Code's Agent tool is read
+next to the tool, which the model call loads.
+
+  bin/claims [<base>]   what changed since <base>, or since HEAD~1: every passage
+                        that changed, and every passage about a file that changed
+  bin/claims --all      every passage
+
+Each contradiction prints as `path:line: contradicts <target>. <why>`, with a quote
+from each side. One whose quotes aren't in the files is dropped, except that nothing
+can check a quote from the Agent tool. The model can be wrong, so a contradiction is a
+lead to check, and the exit code is 0 either way.
+
+Stdlib only. Runs `claude -p` once per file and target, and writes nothing.
+"""
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+MODEL = "sonnet"
+CALLS_AT_ONCE = 24
+
+PASSAGE_START = re.compile(r"\s*(?:[-*+]|\d+\.)\s|\||#")
+AGENT_TOOL = "the Agent tool"
+AGENT_TOOL_MENTION = (r"\bAgent tool\b|`(?:Explore|Plan|general-purpose)`"
+                      r"|\b(?:subagent_type|run_in_background|isolation[`:])")
+
+PROMPT = """\
+{source}
+
+{passages}
+
+Each passage comes from {doc} and mentions {target}. An agent will follow {doc} and
+believe what it says about {target}. Find each statement about {target} that {target}
+shows to be false, so that the agent would run something that doesn't exist, expect
+something that doesn't happen, or be refused.
+
+These are fine, so leave them out:
+- The passage leaves something out, or says it in other words.
+- The passage says something about {target} that it doesn't mention either way.
+- The passage tells the agent to use {target} differently on purpose, such as without
+  one of its steps, with an extra section, or with a part renamed.
+- The statement is about {doc} itself, or about a third file.
+
+Copy each quote word for word, from one place. Most passages are fine, so an empty list
+is the usual answer.
+"""
+
+SCHEMA = {
+    "type": "object",
+    "required": ["contradictions"],
+    "properties": {"contradictions": {"type": "array", "items": {
+        "type": "object",
+        "required": ["why", "passage_quote", "target_quote"],
+        "properties": {key: {"type": "string"} for key in ("why", "passage_quote", "target_quote")},
+    }}},
+}
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(REPO), *args], stdout=subprocess.PIPE,
+                          text=True, check=True).stdout
+
+
+def passages(text):
+    """Yield (line number, text) for each paragraph, list item, heading, and table row."""
+    lines = []
+    for n, line in enumerate([*text.splitlines(), ""], 1):
+        if lines and (not line.strip() or PASSAGE_START.match(line)):
+            yield n - len(lines), "\n".join(lines)
+            lines = []
+        if line.strip():
+            lines.append(line)
+
+
+def mention(path):
+    """The pattern that finds a mention of a library file, or None for a file that isn't a target."""
+    file = Path(path)
+    if re.fullmatch(r"skills/[^/]+/SKILL\.md", path):
+        return rf"(?<![\w-]){file.parent.name}(?![\w-]|/(?!SKILL\.md))"
+    if re.fullmatch(r"commands/[^/]+\.md", path):
+        return rf"`/{file.stem}(?=[`\s])|\bcommands/{file.stem}\.md"
+    if re.fullmatch(r"agents/[^/.]+\.md", path):
+        return rf"[`\"]{file.stem}[`\"]|\b{file.stem} agents?\b|\bagents/{file.stem}\.md"
+    if re.fullmatch(r"skills/[^/]+/[^/]+|bin/.+|\.githooks/.+", path):
+        return rf"(?<![\w-]){re.escape(file.name if file.suffix else path)}(?![\w-])"
+
+
+def find_claims():
+    """Map each (Markdown file, target) to the passages of the file that mention the target."""
+    files = [path for path in git("ls-files").splitlines() if (REPO / path).exists()]
+    targets = {path: re.compile(pattern) for path in files if (pattern := mention(path))}
+    targets[AGENT_TOOL] = re.compile(AGENT_TOOL_MENTION)
+    claims = defaultdict(list)
+    for doc in files:
+        if not doc.endswith(".md"):
+            continue
+        for line, passage in passages((REPO / doc).read_text(encoding="utf-8")):
+            for target, pattern in targets.items():
+                if target != doc and pattern.search(passage):
+                    claims[doc, target].append((line, passage))
+    return claims
+
+
+def touched_since(base, claims):
+    """Keep the claims whose target changed since base, and the passages that did."""
+    changed = set(git("diff", "--name-only", base).splitlines())
+    existed = set(git("ls-tree", "-r", "--name-only", base).splitlines())
+    before = {doc: {passage for _, passage in passages(git("show", f"{base}:{doc}"))}
+              for doc in changed & existed if doc.endswith(".md")}
+    touched = {}
+    for (doc, target), found in claims.items():
+        if target not in changed:
+            found = [(line, passage) for line, passage in found
+                     if doc in changed and passage not in before.get(doc, ())]
+        if found:
+            touched[doc, target] = found
+    return touched
+
+
+def says(text, quote):
+    """Whether the text has the quote word for word, whatever its line breaks and emphasis."""
+    plain_text, plain_quote = (" ".join(re.sub(r"[*`]", "", s).split()) for s in (text, quote))
+    return bool(plain_quote) and plain_quote in plain_text
+
+
+def ask(prompt, tools):
+    out = subprocess.run(["claude", "-p", "--model", MODEL, "--tools", tools,
+                          "--setting-sources", "project,local", "--strict-mcp-config",
+                          "--no-session-persistence", "--output-format", "json",
+                          "--json-schema", json.dumps(SCHEMA)],
+                         input=prompt, cwd=tempfile.gettempdir(), capture_output=True, text=True)
+    if out.returncode:
+        raise SystemExit(f"claude -p failed: {out.stdout or out.stderr}")
+    return json.loads(out.stdout)["structured_output"]["contradictions"]
+
+
+def contradictions(claim):
+    """List (line, why, passage quote, target quote) for one (file, target) and its passages."""
+    (doc, target), found = claim
+    if target == AGENT_TOOL:
+        source, tools = "Read the description of your Agent tool, with its parameters and its " \
+                        "agent types. Don't call it. This library defines more agent types than " \
+                        "your list has.", "Agent"
+    else:
+        text = (REPO / target).read_text(encoding="utf-8")
+        source, tools = f'<file path="{target}">\n{text}\n</file>', ""
+    prompt = PROMPT.format(
+        source=source, doc=doc, target=target,
+        passages="\n\n".join(f"<passage>\n{passage}\n</passage>" for _, passage in found))
+    kept = []
+    for item in ask(prompt, tools):
+        line = next((line for line, passage in found if says(passage, item["passage_quote"])), None)
+        if line and (target == AGENT_TOOL or says(source, item["target_quote"])):
+            kept.append((line, item["why"], item["passage_quote"], item["target_quote"]))
+    return kept
+
+
+def main(argv):
+    claims = find_claims()
+    if argv != ["--all"]:
+        claims = touched_since(argv[0] if argv else "HEAD~1", claims)
+    with ThreadPoolExecutor(CALLS_AT_ONCE) as pool:
+        for (doc, target), found in zip(claims, pool.map(contradictions, claims.items())):
+            for line, why, passage_quote, target_quote in found:
+                print(f"{doc}:{line}: contradicts {target}. {why}\n"
+                      f"    {doc}: {passage_quote!r}\n"
+                      f"    {target}: {target_quote!r}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,8 +1,7 @@
 # Setup
 
-A clone brings the tracked half only. The rest, such as the Vale binary, its
-plugin, its synced styles, and the machine's own config files, lives outside
-git. So do the git hooks setting and the agent hooks, which are config on each
+A clone brings the tracked half only. The rest lives outside git, such as the
+Vale binary with its plugin and synced styles, and the machine's own config files. So do the git hooks setting and the agent hooks, which are config on each
 machine. `bin/setup` reports which of them a machine is missing, and prints the
 fix for each. It runs nothing itself, except that `bin/setup --apply` makes the
 Codex links under "Other agents", and makes `context/` a local git repo with its
@@ -26,8 +25,9 @@ section, where the Co-Authored-By trailer that Claude Code requires is exempt
 from two rules, because a git trailer is not prose.
 
 `.githooks/` runs `bin/check` and Vale on every commit, and Vale on the commit
-message, whichever agent or person commits. `docs/enforcement.md` lists every
-rule that has a mechanism.
+message, whichever agent or person commits. After the commit, `bin/claims` asks a
+model which passages it left wrong about another file, and prints them.
+`docs/enforcement.md` lists every rule that has a mechanism.
 
 ## Phone notifications
 

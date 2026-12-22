@@ -1,6 +1,6 @@
 ---
 name: self-heal
-version: 2.1.2
+version: 2.2.0
 description: |
   Sweep the prompt library (every skill, command, and agent, self-heal
   included) for accretion debt: the redundancy, bolt-on seams, duplicate
@@ -79,6 +79,8 @@ Identify dead weight before polishing it. This step runs on bare and type sweeps
 Read `~/.claude/skills/self-heal/heal-guide.md` in full **before inspecting**. It contains the accretion taxonomy, the healthy-shape template for each type, the coverage-ledger method, and the worked examples. Load it every run. It is the spec, tuned over time. Do not work from memory.
 
 Then run `~/.claude/bin/check`, or `~/.claude/bin/check --context` on a context run. Each failure it reports is a symptom for this run. A mechanical symptom that keeps coming back across files becomes a new `bin/check` rule, routed through `/self-improve`, instead of another round of hand fixes.
+
+When the scope is the whole library, also run `~/.claude/bin/claims --all`. It asks a model whether each file contradicts the passages that mention it, in about 420 calls. Check each warning against both files. The ones that hold are symptoms for this run, and the fix goes in whichever file is wrong.
 
 ### Step 3: Inspect in parallel
 
