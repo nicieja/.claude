@@ -42,8 +42,9 @@ impossible. Add a row here when a rule gets its mechanism.
 
 - **`bin/check`** reads the tracked files, plus new files that git doesn't ignore. Run it by hand, or let the
   pre-commit hook run it.
-- **`bin/docs`** writes `docs/reference/skills.md`. Run it after you change a
-  skill's description or arguments, a command's front matter, or the trigger map.
+- **`bin/docs`** writes `docs/reference/skills.md`. Run it after you change the
+  description of a skill or a command, the trigger map, or the list of skills to
+  suggest first.
 - **`bin/claims`** asks Sonnet whether a file contradicts the passages that mention
   it, and prints a quote from both sides. A typical commit takes 10 to 30 model
   calls, at about 2 cents each. A disagreement between files that don't mention
