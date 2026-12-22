@@ -57,6 +57,7 @@ Some skills use tools that not every agent has, such as scheduling a wake-up or 
 | Tests an agent added on a branch or diff that look like more than the behavior needs (duplicates, framework checks, tests of internals) | `/test-prune` |
 | Working code that needs a tidy-up for reuse and efficiency, with its behavior unchanged (Claude Code's built-in) | `/simplify` |
 | Code to restructure while a check pins its behavior, from one concept or rule to put right up to code that grew by iteration or a port to a new layer. Also "what should I refactor?", or the structure to build first so that a coming change is small | `/code-refactor` |
+| An app to move to a newer Ruby or Rails, or an upgrade that stopped halfway, such as `load_defaults` behind the installed Rails | `/code-upgrade-stack` |
 | A task that needs its own checkout, or a worktree to release or audit once the task is done | `/code-worktree` |
 | A long or unattended run I'll review later, or "catch me up on what you did" | `/work-log` |
 | A campaign of many items to drive to done over days, or a new restartable loop routine | `/work-create-loop` |
