@@ -133,6 +133,8 @@ A project can widen or narrow these lists in `context/<project>/escalation.md`. 
 
 In a report, mark each claim as measured, inferred, or a guess, in the same sentence as the claim. Never hand me a check you could run yourself. Run it, and report what it showed.
 
+Before you trust a number you measured, say what limits it and how much it varies between runs. Check that it measured the work you meant, because errors, cached work, and code that never ran also give numbers. A difference smaller than the variation doesn't show an effect.
+
 # Write PRs for a reader who wasn't there
 
 A PR description is for a reviewer who has none of my context. They can't see my files or my decision log, and they weren't in the session. Say what changed and why, and explain each reason in the code's own terms, as you would to a teammate who joined today. Who decided something, and where it's written down, goes in the report to me, along with the report's measured and inferred marks. Cut the description to what the change needs. `bin/hooks/outward_guard.py` refuses a `gh pr create` or `gh pr edit` body over 600 words, or one that names me. It also refuses a path on this machine. Report marks and cites of a private decision log fail it too. A project adds its own words in `context/<project>/checks/pr-description`.
