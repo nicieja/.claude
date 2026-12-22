@@ -342,8 +342,17 @@ def check_gt(args, agent):
         require_signature(inline_body(comment[0] or ""), agent, "The comment on `gt submit`")
 
 
+LEXEME = re.compile(r"""'[^']*'|"(?:\\.|[^"\\])*"|\\\n|\\.|(?<![^\s;&|()])#[^\n]*""", re.S)
+
+
+def as_the_shell_reads(command):
+    """Drop comments and join continued lines, outside quotes, as the shell does."""
+    return LEXEME.sub(lambda m: "" if m[0] == "\\\n" or m[0][0] == "#" else m[0], command)
+
+
 def segments(command):
-    lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|()\n")
+    lexer = shlex.shlex(as_the_shell_reads(command), posix=True, punctuation_chars=";&|()\n")
+    lexer.commenters = ""
     lexer.whitespace = " \t\r"
     lexer.whitespace_split = True
     current = []

@@ -41,6 +41,13 @@ DENY = [
     "git push --force origin main",
     "git push -fu origin x",
     "git push origin +main",
+    "git push origin x \\\n  --force",
+    "gt submit \\\n  --merge-when-ready",
+    "gh pr create --title t \\\n  --body \"$(cat b.md)\"",
+    "# note \\\ngh pr merge 1",
+    "echo a\\\\\ngh pr merge 1",
+    "git fetch  # don't rebase\ngh pr merge 1",
+    "git push origin fix#12 --force",
     "cd x && gt merge",
     "bash -c 'gh stack merge 3 --yes'",
     "gh api graphql -f query='mutation { enqueuePullRequest(input: {}) { clientMutationId } }'",
@@ -53,6 +60,8 @@ ALLOW = [
     "git push origin HEAD",
     "git push -u origin x",
     "gh pr view 12",
+    "git push origin x  # never --force",
+    "git commit -m 'a # b' && git push",
 ]
 
 RESOLUTIONS = """\
@@ -121,6 +130,7 @@ def check_comment_gate():
         expect_gate(repo, "git push -u origin feature", False, "a directive and an older comment")
         commit("# an older comment\n# why x is two\nx = 2\n")
         for command in ("git push", f"cd {repo} && git push -u origin feature",
+                        "git add -A  # all\ngit push",
                         "gh pr create --draft --title t --body-file b", "gh stack submit --auto"):
             expect_gate(repo, command, True, "a new comment")
         expect_gate(tmp, f"git -C {repo} push", True, "a new comment, with -C")
