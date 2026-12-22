@@ -17,6 +17,7 @@ impossible. Add a row here when a rule gets its mechanism.
 | The trigger map and the skills directory agree, in both directions | `AGENTS.md`, "Trigger map" | `bin/check` |
 | A skill's frontmatter `name` matches its directory, and an agent's matches its file | This file | `bin/check` |
 | A `~/.claude/skills/<skill>/<file>` path that a file cites exists | This file | `bin/check` |
+| Every `gh`, `git`, or `gt` command that a Markdown file shows is one the outward guard allows | This file | `bin/check`, which passes each one to `bin/hooks/outward_guard.py` |
 | Tracked files don't contain project- or employer-specific words | `AGENTS.md`, "The context layer" | `bin/check` and `.githooks/commit-msg`, with the words from each `context/<project>/private-terms` |
 | Tracked files and commit messages don't contain the ntfy topic | `docs/setup.md`, "Phone notifications" | `bin/check` and `.githooks/commit-msg`, with the topic from `ntfy-topic` |
 | Tracked files outside `docs/references/` don't credit where an idea came from | `AGENTS.md`, "The context layer" | `bin/check` |

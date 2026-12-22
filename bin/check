@@ -17,12 +17,17 @@ the ntfy topic in ntfy-topic. Both are gitignored, so a machine without them
 skips that rule.
 """
 import itertools
+import json
 import re
+import shlex
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "bin/hooks"))
+import outward_guard  # noqa: E402
 
 # Slash commands that Claude Code or Codex provide, so no file here defines them.
 BUILTINS = {"simplify", "code-review", "loop", "compact", "hooks"}
@@ -32,6 +37,9 @@ TRIGGER_EXEMPT = set()
 
 SKILL_REF = re.compile(r"`/([a-z][a-z0-9-]*(?::[a-z0-9-]+)?)(?=[`\s])")
 SKILL_PATH = re.compile(r"~/\.claude/(skills/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+)")
+FENCE = re.compile(r"^([ \t]*)(`{3,})(\w*)[^\n]*\n(.*?)^\1\2[ \t]*$", re.M | re.S)
+INLINE_COMMAND = re.compile(r"(?<!`)`((?:gh|git|gt) [^`\n]+)`(?!`)")
+PLACEHOLDER = re.compile(r"(?<!<)<\w[^<>\n]*>")
 # The line an act-then-report skill opens its Instructions with.
 ACT_RULE = "Acting and confirming follow"
 # Phrasing that credits where an idea came from. docs/references/ keeps source notes.
@@ -159,6 +167,54 @@ def check_frontmatter(files, skills):
                 if target not in tracked_set:
                     fail(rel, n, f"~/.claude/{target} doesn't exist",
                          "fix the path, or create the file")
+
+
+def shell_examples(text):
+    """Yield (line, shell) for each shell block and each inline gh, git, or gt command."""
+    for m in FENCE.finditer(text):
+        if m.group(3) in ("", "bash", "sh", "shell", "zsh"):
+            yield text.count("\n", 0, m.start(4)) + 1, textwrap.dedent(m.group(4))
+    prose = FENCE.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+    for m in INLINE_COMMAND.finditer(prose):
+        yield prose.count("\n", 0, m.start()) + 1, m.group(1)
+
+
+def commands(shell):
+    """Split an example into its commands, with one plain word for each <placeholder>."""
+    shell = PLACEHOLDER.sub("placeholder", shell)
+    try:
+        return [shlex.join(tokens) for tokens in
+                outward_guard.segments(outward_guard.strip_heredocs(shell))]
+    except ValueError:
+        return [shell]
+
+
+def guard_refusal(command, body):
+    """Why the outward guard denies the command when its body file contains `body`."""
+    read_file = outward_guard.read_file
+    outward_guard.read_file = lambda path, cwd: read_file(path, cwd) if path == "-" else body
+    try:
+        outward_guard.check_shell(command, "Claude", str(REPO))
+    except outward_guard.Deny as deny:
+        return str(deny)
+    finally:
+        outward_guard.read_file = read_file
+
+
+def check_commands(files):
+    plain = "Orders showed the wrong total."
+    signed = f"{plain}\n\n{outward_guard.signature('Claude')}"
+    bodies = (plain, signed, json.dumps({"body": signed}))
+    for rel in files:
+        if not rel.endswith(".md"):
+            continue
+        for n, shell in shell_examples(read(rel) or ""):
+            for command in commands(shell):
+                refusals = [guard_refusal(command, body) for body in bodies]
+                if all(refusals):
+                    fail(rel, n, "bin/hooks/outward_guard.py refuses this command: "
+                         + refusals[0].rstrip("."), "show a form the guard allows. When the text "
+                         "warns against the command, describe it in words")
 
 
 def check_act_then_report(skills):
@@ -289,6 +345,7 @@ def main(argv):
         mapped = check_trigger_map(skills, names)
         check_command_tools(commands, mapped)
         check_frontmatter(files, skills)
+        check_commands(files)
         check_act_then_report(skills)
         check_credits(files)
         check_decisions(REPO / "context.example/decisions.md")
