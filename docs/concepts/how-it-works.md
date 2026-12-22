@@ -33,7 +33,7 @@ From strongest to weakest:
 1. **A hook.** It refuses the commands it knows, whatever the rules or the conversation say. You can still run the command yourself.
 2. **What you say in the session.** "Show me first" makes an agent stop and wait. "I'm stepping away" gives it more room.
 3. **The project's notes** in `context/<project>/`. They can widen or narrow what an agent may do there, and they record which skill you chose when two overlap.
-4. **The project's own skills.** Until you've chosen, a project's skill is the default over a library skill that does the same job. [Your project comes first](your-project-first.md) explains why.
+4. **The project's own skills.** Until you've chosen, a project's skill is the default over a library skill that does the same job. [Local overrides global](local-overrides-global.md) explains why.
 5. **The library's rules and skills**, which cover everything else.
 
 A repo's own `CLAUDE.md` loads next to the library's, and Claude reads both. Neither has priority when they contradict each other. Say which one you want, or change the library's rule.

@@ -10,7 +10,7 @@ To try it first, [get a first result](guides/quickstart.md). Before you install,
 | ["Done" needs proof](concepts/proof.md) | When can I believe that a change works? |
 | [Mistakes spread as fast as the work](concepts/mistakes-spread.md) | Why do agents repeat my worst code? |
 | [Rules need tests too](concepts/rules-need-tests-too.md) | Do my rules make a difference? |
-| [Your project comes first](concepts/your-project-first.md) | What if my repo has its own skills? |
+| [Local overrides global](concepts/local-overrides-global.md) | What if my repo has its own skills? |
 | [Then you can leave](concepts/leaving.md) | What happens while I'm away? |
 | [How it works](concepts/how-it-works.md) | What loads when, and which rule takes precedence? |
 

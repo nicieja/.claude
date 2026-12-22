@@ -14,7 +14,7 @@ Set this repo up so that agents can work in it.
 
 The agent reads the repo for its test commands, CI, review bots, and risky paths. It asks you up to four questions about what it couldn't find. The answers go in `~/.claude/context/<project>/`, where `<project>` is the repo's folder name.
 
-The notes are private. Git ignores them in the library, and nothing goes in your repo. [Your project comes first](../concepts/your-project-first.md) explains why they're kept apart. [The context layer](../../context.example/README.md) describes each file.
+The notes are private. Git ignores them in the library, and nothing goes in your repo. [Local overrides global](../concepts/local-overrides-global.md) explains why they're kept apart. [The context layer](../../context.example/README.md) describes each file.
 
 ## Read the lines that matter most
 

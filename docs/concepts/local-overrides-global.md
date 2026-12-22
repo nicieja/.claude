@@ -1,4 +1,4 @@
-# Your project comes first
+# Local overrides global
 
 A repo's own skills say how that team works. Mine can't know that, so they're the fallback. The library is built to give way without being told to in each session.
 
