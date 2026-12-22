@@ -1,6 +1,8 @@
 # <Name>
 
-<One or two sentences on what this is, and who it's for.>
+<What this is, and what sets it apart from others of its kind, in at most three sentences.>
+
+<!-- Read each sentence as if it were in the README of a similar project. Cut it when it would fit there too. A README for one package among many needs only what the package does. -->
 
 ## What you need
 

@@ -3,7 +3,7 @@ title: "<What the rules govern>"
 type: principles
 ---
 
-<One line on what these rules govern, and when to read them.>
+<What goes wrong without these rules, in one line.>
 
 <!-- Then at most two sentences on why the area needs rules. -->
 

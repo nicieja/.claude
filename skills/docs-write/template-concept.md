@@ -3,9 +3,9 @@ title: "<The thing explained>"
 type: concept
 ---
 
-<One line on what this page explains, and when to read it.>
+<The idea itself, in one line that the reader could repeat to a colleague.>
 
-<!-- Then a paragraph or two on what the thing is and what problem it solves. -->
+<!-- Then a paragraph or two on the problem behind it, and what the reader would have expected instead. -->
 
 ## <A part, as a noun or a claim>
 
@@ -13,7 +13,7 @@ type: concept
 
 ## The parts together
 
-<!-- Optional. One diagram, or one real case followed through the parts in order. -->
+<!-- Optional. One real case followed through the parts in order, or one diagram of something that the reader can't already picture. -->
 
 ## Open questions
 

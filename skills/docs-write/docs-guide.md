@@ -1,6 +1,20 @@
 # Docs guide
 
-The page types, the signs that a page mixes two of them, and the rules for what goes on a page. `/docs-write` reads this file on every run.
+The page test, the page types, the signs that a page mixes two of them, and the rules for what goes on a page. `/docs-write` reads this file on every run.
+
+## The page test
+
+Run it on each page before you write it, and on each old page that you rework.
+
+| Ask | When the answer is no |
+| --- | --- |
+| Does the reader learn something they don't know? | Cut the page |
+| Is this the best place to learn it? | Link the better place, such as the docs of the tool it's about |
+| Does its point fit only this project? Try it on another project of the same kind. | Make it a line on a lookup page |
+
+- **Give the rarest idea the first place and the most space.** A thing you ranked as common doesn't get a page, even when it already has one.
+- **Don't count uses.** How often a feature runs doesn't say whether anyone needs a page about it.
+- **Lookup pages and setup steps are judged differently.** A lookup page passes when its reader sees the names somewhere else first, such as in an error. Setup steps pass when only this project has them, without the parts about other tools.
 
 ## Page types
 
@@ -39,7 +53,10 @@ A README inside a docs folder is an index, whatever its filename suggests. When 
 - **Give each fact one home.** Copies drift apart, and the reader can't tell which one is right. Link the home from everywhere else.
 - **Leave out what the code states.** The code changes without the page. Write what the code can't say, such as the reason behind it or when to pick one way over another.
 - **Describe the present.** A reader wants to know how it works now. What it used to be goes in a dated record, such as a decision or a commit.
-- **Say what the page is for in its first line.** A reader who came to the wrong page finds out there.
+- **Open with the point.** The first line is the idea itself, or what the reader has at the end. The title and the index already say what the page is for, so `check-page.py` refuses an opener such as "This page explains".
+- **Leave out what explains the docs,** such as who "I" is, or how to read a page.
+- **Give a group of pages a heading that says what's in it.** "Do a job" would fit any docs. "Stop a repeated mistake" fits one.
+- **Keep a limitation only when it changes what the reader does,** such as a cost, or a command that deletes their file. When something isn't tested or finished, don't claim it, and don't announce it either.
 - **Leave status out of a README.** Nobody updates a README when a milestone is done. Link the page that tracks it.
 - **Give each rule its reason.** A reader who knows the reason can handle the case that the rule didn't foresee.
 - **Put the list of rules before their detail.** Most readers need only the list.
@@ -51,11 +68,15 @@ A README inside a docs folder is an index, whatever its filename suggests. When 
 Leave out how the page was written, because its real reader won't know either. Fill in this brief for the `reviewer` agent:
 
 ```text
-You are <the reader>, and you came to <the job>. Start from <path>. You may
-open what it links, including code. Open nothing else in the docs, and never
-an earlier version of the page from git.
+You are <the reader>. You already know <what the brief lists>, and you came to
+<the job>. Start from <path>. You may open what it links, including code. Open
+nothing else in the docs, and never an earlier version of the page from git.
 
-Answer each question. Give the file and the line behind each answer:
+First rule on each page: KEEP, SHORTEN, or DELETE. Judge it by what you learned
+that you didn't know and couldn't have found with one search. Quote the line
+that taught you the most, and each passage that told you what you already knew.
+
+Then answer each question. Give the file and the line behind each answer:
 1. <question>
 
 Then list:
@@ -64,6 +85,8 @@ Then list:
 - each line that will soon be out of date, such as a count or a status
 - each part you skipped because your job didn't need it
 ```
+
+Don't ask what the docs admit, or what the project can't do. The author then adds a confession for each answer the reader couldn't find.
 
 ## The brief for lost content
 

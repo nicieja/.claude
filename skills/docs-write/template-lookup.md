@@ -3,7 +3,7 @@ title: "<What the reader looks up>"
 type: lookup
 ---
 
-<One line on what this page lists, and when to look here.>
+<What the reader can look up here, in one line.>
 
 <!-- Then at most two sentences on where the names come from, such as the message that sends the reader here. Generate the page from the code when a script can. -->
 

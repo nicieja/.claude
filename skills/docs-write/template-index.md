@@ -3,7 +3,7 @@ title: "<Folder or area>"
 type: index
 ---
 
-<One line on what these pages cover, and when to read them.>
+<What the reader gets from this folder that they can't get elsewhere, in one line.>
 
 <!-- Then at most two sentences of context. -->
 
@@ -15,4 +15,4 @@ type: index
 | --- | --- |
 | <Title, as a link> | <One line, by the reader's job> |
 
-<!-- List every page in the folder. When they fall into groups, give each group an H2 and a table of its own. Add at most one H2 for a rule that holds for this folder alone. -->
+<!-- List every page in the folder. Put the pages that only this project could have first. When they fall into groups, give each group a table of its own under an H2 that says what is in it. Add at most one H2 for a rule that holds for this folder alone. -->

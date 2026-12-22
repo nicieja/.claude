@@ -37,7 +37,7 @@ With the [git hooks](../guides/finish-setup.md#check-each-commit) on, a commit t
 `bin/check` and `bin/claims` go further than a linter:
 
 - **The docs can't show a command that the guard refuses.** `bin/check` takes every `gh`, `git`, and `gt` example out of the Markdown files and passes it to the real `outward_guard.py`. If the guard refuses it, so does the commit.
-- **The model has to quote its evidence.** `bin/claims` drops a contradiction unless both quotes are in the files, word for word.
+- **The model has to quote its evidence.** `bin/claims` drops a contradiction when a quote it gives from your files isn't there, word for word.
 
 ## Which rule takes precedence
 

@@ -373,9 +373,9 @@ Waits for your yes before it starts, unless you asked for that work yourself.
 
 ### docs-write
 
-Write a docs page or a README, or rework one that is too long or mixes several jobs.
+Plan and write docs, from one page or a README to a repo's whole set.
 
-Runs when the conversation involves a docs page or a README to write, or existing docs that are too long or mix several jobs.
+Runs when the conversation involves docs to plan or write, from one page to a repo's whole set. Also existing docs that are too long or mix several jobs.
 
 Waits for your yes in one case: over a whole folder.
 

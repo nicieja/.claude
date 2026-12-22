@@ -13,6 +13,7 @@ files that have no front matter, such as a README. Each failure prints as
 - the page, or a block in it, has more words than LIMITS allows. Code blocks
   and HTML comments don't count
 - an inline link with a relative path points to a file that doesn't exist
+- the first paragraph describes the page, as in "This page explains"
 
 Stdlib only. Writes nothing.
 """
@@ -44,6 +45,8 @@ ITEM = re.compile(r"\s*(?:[-*+]|\d+[.)])\s+")
 TABLE_RULE = re.compile(r"\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?\s*$")
 CELL_BREAK = re.compile(r"(?<!\\)\|")
 CODE_SPAN = re.compile(r"`[^`]*`")
+OPENER = re.compile(r"(?:this|these) (?:page|guide|document|doc|section|article)s? "
+                    r"(?:explain|cover|describe|list|show|walk|tell|collect|is about|are about)", re.I)
 # The target may contain a pair of parentheses, as in app/(marketing)/page.tsx.
 LINK = re.compile(r"""\]\((?!<)((?:[^()\s]|\([^()\s]*\))+)(?:\s+"[^"]*")?\)""")
 # A URL, an anchor on the same page, or an address on the docs site.
@@ -156,6 +159,10 @@ def problems(path, kind):
         if heading not in headings:
             yield (1, f"type {kind} needs the heading `{heading}`",
                    f"add it, with what {template(kind)} says goes under it")
+    first = next((block for block in found if block[1] != "heading"), None)
+    if first and OPENER.match(first[2]):
+        yield (first[0], "the first line describes the page",
+               "open with the idea itself, or with what the reader has at the end")
     for n, what, count in sizes(found):
         most = LIMITS[kind].get(what)
         if most and count > most:
