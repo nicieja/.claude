@@ -1,4 +1,4 @@
-# Then you can leave
+# Autopilot you can audit
 
 If agents prove their work, and their mistakes don't come back, you don't have to read every turn. What's left is to know when a run ends and what it may touch, and to see what it decided for you.
 

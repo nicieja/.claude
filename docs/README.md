@@ -2,7 +2,7 @@
 
 To try it first, [get a first result](guides/quickstart.md). Before you install, read [what it changes on your machine](reference/what-it-changes.md).
 
-## Ideas
+## Concepts
 
 | Page | The question it answers |
 | --- | --- |
@@ -11,28 +11,18 @@ To try it first, [get a first result](guides/quickstart.md). Before you install,
 | [Mistakes spread as fast as the work](concepts/mistakes-spread.md) | Why do agents repeat my worst code? |
 | [Rules need tests too](concepts/rules-need-tests-too.md) | Do my rules make a difference? |
 | [Local overrides global](concepts/local-overrides-global.md) | What if my repo has its own skills? |
-| [Then you can leave](concepts/leaving.md) | What happens while I'm away? |
+| [Autopilot you can audit](concepts/autopilot-you-can-audit.md) | What happens while I'm away? |
 | [How it works](concepts/how-it-works.md) | What runs when, and which rule takes precedence? |
 
-## Call out bad work
+## Guides
 
 | Page | What it's for |
 | --- | --- |
 | [Is that a real bug?](guides/is-that-real.md) | Sort a review bot's findings into bugs and noise |
 | [Stop a repeated mistake](guides/stop-a-repeated-mistake.md) | Turn a correction into a check, and fix the copies |
 | [Test your rules](guides/test-your-rules.md) | Find out whether your rules change anything |
-
-## Let agents work alone
-
-| Page | What it's for |
-| --- | --- |
 | [Set up a project](guides/set-up-a-project.md) | Tell agents how one of your repos works |
 | [Run without you](guides/run-unattended.md) | Step away from a task, or run a loop for days |
-
-## Install and customize
-
-| Page | What it's for |
-| --- | --- |
 | [Finish the setup](guides/finish-setup.md) | Turn on the prose linter, the commit checks, and phone pings |
 | [Use it with Codex and Cursor](guides/use-with-codex.md) | Share the rules and skills with other agents |
 | [Make it yours](guides/make-it-yours.md) | Change a rule, add or drop a skill, and get updates |

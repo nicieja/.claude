@@ -9,7 +9,7 @@ You can only walk away from work you trust. A better prompt won't get you there,
 - **[Mistakes spread as fast as the work](docs/concepts/mistakes-spread.md).** A bad pattern gets fixed at its source, and agents with a copy in an open pull request are told to fix it.
 - **[Rules need tests too](docs/concepts/rules-need-tests-too.md).** You can run the same task with and without your rules, and delete the ones that don't help.
 - **[Local overrides global](docs/concepts/local-overrides-global.md).** An agent asks before it uses my skill over one your repo already has.
-- **[Then you can leave](docs/concepts/leaving.md).** You come back to the work and a log of what was decided, with the command that undoes it.
+- **[Autopilot you can audit](docs/concepts/autopilot-you-can-audit.md).** You come back to the work and a log of what was decided, with the command that undoes it.
 
 ## Set up
 

@@ -88,4 +88,4 @@ It prints a table with the state of each item, and changes none of them. Compare
 ## Next steps
 
 - [Refused commands](../reference/guards.md) lists what a hook stops even while you're away.
-- [Then you can leave](../concepts/leaving.md) explains the limits, and who checks the log.
+- [Autopilot you can audit](../concepts/autopilot-you-can-audit.md) explains the limits, and who checks the log.
