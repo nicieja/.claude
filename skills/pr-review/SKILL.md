@@ -1,13 +1,13 @@
 ---
 name: pr-review
-version: 1.0.0
+version: 1.1.0
 description: |
-  Review a diff, a branch, or a PR for what compilers and tests miss: a design
-  that doesn't belong, subtle correctness bugs, security holes, performance
-  traps, and decisions that are expensive to undo. The bar is a codebase
-  healthier than before, not perfect code. Findings come with file:line and
-  the fix, on one severity scale, and the review ends with a merge
-  recommendation. Runs interactively or in report mode from a brief.
+  Review a diff, a branch, or a PR for problems that compilers and tests miss,
+  such as a design that doesn't belong, a security hole, or a decision that is
+  expensive to undo. It also looks for subtle correctness bugs and performance
+  traps. The bar is a codebase healthier than before, not perfect code. Findings
+  come with file:line and the fix, on one severity scale, and the review ends
+  with a merge recommendation. Runs interactively or in report mode from a brief.
 allowed-tools:
   - Read
   - Bash

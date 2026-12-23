@@ -1,6 +1,6 @@
 ---
 name: code-build
-version: 1.4.0
+version: 1.5.0
 description: |
   Build a slice of code from a plan, a spec, or a request, in the style of the
   codebase that receives it. Frames the smallest slice and reads the local
@@ -68,6 +68,11 @@ When the ask is ambiguous, pick the narrowest reading that still delivers the ou
 Read enough of the surrounding code that the conventions in play are clear, and write them down. Those conventions include naming style and the domain's names for its concepts, method structure, where business logic is defined, how errors are handled, how tests are organized, and what the dependency footprint looks like.
 
 **The codebase's conventions apply by default.** Match them even when you'd have written it differently from scratch. Use the name the codebase already has for a concept, and never add a second name for it. A consistent codebase in a style you mildly dislike is more valuable than one split between two tastes.
+
+**Read the conventions for the language.** They decide what the codebase leaves open. When the repo has its own Ruby or Rails skill or doc, read that in place of these.
+
+- Ruby: read `~/.claude/skills/code-build/ruby-idioms.md` before you write any.
+- Rails: read `~/.claude/skills/code-build/rails-guide.md` too. It links one more file for each kind of change, such as a model, a migration, a job, or a test. Read that file before you make the change.
 
 **Push back only on active harm.** Override the local pattern only when it causes bugs or blocks the change being made, when it leaks correctness or security, or when it has compounded into the thing you were brought in to fix. Aesthetic disagreement is not a qualifying reason, and different is not worse.
 

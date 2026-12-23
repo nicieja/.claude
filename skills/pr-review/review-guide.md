@@ -51,7 +51,7 @@ Large changes are sometimes fine, such as entire-file deletions or mechanical re
 
 Use the idioms of the language under review:
 
-- **Ruby and Rails.** ActiveRecord callbacks versus service objects, strong params, N+1 via `includes` and `preload`, transaction boundaries, `after_commit` ordering.
+- **Ruby and Rails.** Read `~/.claude/skills/code-build/ruby-idioms.md`, and for a Rails app also `~/.claude/skills/code-build/rails-guide.md`. It links one more file for each kind of code, such as models, migrations, jobs, or email. Read the ones that match the diff before you write a finding. When the repo has its own Ruby or Rails skill or doc, read that in place of these. Code that breaks one of these conventions is a Suggestion, unless it also causes a bug, and code that follows the app's own pattern isn't a finding. Then check strong params, N+1 via `includes` and `preload`, transaction boundaries, and `after_commit` ordering.
 - **TypeScript and JavaScript.** Type narrowing, `as` casts, `!` non-null assertions, `any`, a `switch` over a union with no `never` check, async/await error propagation, immutability assumptions, bundle size, server versus client component boundaries.
 - **Python.** Mutable defaults, exception swallowing, GIL implications for threading versus multiprocessing, the memory cost of a list compared with a generator.
 - **Go.** Nil receivers, goroutine leaks, error wrapping, context propagation, mutex scope.

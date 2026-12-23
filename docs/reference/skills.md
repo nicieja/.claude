@@ -317,7 +317,7 @@ Runs when the conversation involves a finished branch to publish as a PR.
 
 ### pr-review
 
-Review a diff, a branch, or a PR for what compilers and tests miss.
+Review a diff, a branch, or a PR for problems that compilers and tests miss, such as a design that doesn't belong, a security hole, or a decision that is expensive to undo.
 
 Runs when the conversation involves reviewing a meaty code change before merge, mine or a teammate's, a second opinion on a diff (correctness, security, performance).
 
