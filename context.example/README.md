@@ -12,6 +12,12 @@ what they said before. Commit each write with
 `git -C ~/.claude/context revert <sha>`. The repo's pre-commit hook runs
 `bin/check --context`.
 
+A project whose loops run in the cloud is the exception, because a cloud session can't read
+this machine. Its files are in a private repo of its own, which has a remote.
+`context/<project>` is a link into a local clone of that repo. Pull before you edit there, and
+push after you commit with `git -C ~/.claude/context/<project>`.
+`routines/recipes/cloud-run.md` has the setup.
+
 `/work-bootstrap` drafts the missing files for a repo from what the repo shows, and asks
 once about the rest. To start by hand, copy a template here into `context/<project>/`
 and fill it in. When a skill needs a
@@ -46,4 +52,5 @@ Files:
   and the commit-msg hook read it.
 
 The library never tracks anything in `context/`. The local context repo versions it, and
-project-specific content never leaves it.
+project-specific content never leaves it, except to the private repo of a project whose
+loops run in the cloud.

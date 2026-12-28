@@ -57,6 +57,7 @@ Fill in what the conversation or the plan already answers. Ask the rest in AskUs
 - **The item.** What one item is, such as a PR, an issue, or a row of a goal list.
 - **The sources.** The shell-pollable source that the routine's `status` script reads, such as the code host. Items with no shell state yet, such as an issue nobody has started, come from a source each wake reads another way, through MCP or a subagent.
 - **The executor.** Who works each item. It's this session or its subagents, or an executor listed in `delegation.md`. When it's another agent and `delegation.md` is missing, offer `/work-bootstrap` once and stop.
+- **Where it runs.** A session on my machine, or scheduled cloud sessions. For the cloud, read `~/.claude/context.example/routines/recipes/cloud-run.md` now, and apply it on top of the plan. It adds questions to this step and files to Step 4. It also has a proof that I start.
 - **The done condition.** A check over the whole campaign that passes or fails.
 - **The brief.** When another agent works the items, whether the loop shares the brief template `delegation.md` points to or gets its own. `delegation.md` points to one template, the only copy of the brief rules.
 - **The outward actions.** Always asked, never inferred. Draft the list from what the steps will need, and mark what stays mine. Merges always do.
@@ -81,6 +82,8 @@ Show the design in chat. It covers only the choices this loop makes, because the
 
 ### Step 4: Write the files
 
+When `~/.claude/context/<project>` is a link, its files belong to the project's state repo. Use `git -C ~/.claude/context/<project>` for every git command in this step, Step 6 and Step 7.
+
 First run `git -C ~/.claude/context status --porcelain` on `escalation.md`, `decisions.md` and `delegation.md`. A running loop may have uncommitted edits there. When one is dirty, stop before writing anything, and report the file and its change.
 
 Then write, under `~/.claude/context/<project>/`:
@@ -90,6 +93,7 @@ Then write, under `~/.claude/context/<project>/`:
 - `routines/<name>/status`, per the contract in `watch.py`, and `chmod +x` it. It follows the armor rule in AGENTS.md.
 - `routines/<name>/brief.md`, only when Step 1 gave the loop its own brief, per `~/.claude/skills/work-delegate/brief-guide.md`. Point `delegation.md` to it.
 - The loop's subsection in `escalation.md`, in the format of `~/.claude/context.example/escalation.md`.
+- For a cloud loop, the files that the cloud recipe lists, in the state repo.
 - An entry in `decisions.md` for each Step 1 answer that binds the loop, in that file's format. A proposal I didn't answer, such as the cap, stays in the routine.
 
 ### Step 5: Prove a cold restart
@@ -103,13 +107,13 @@ git -C ~/.claude/context add -- <paths>
 git -C ~/.claude/context commit -m '<what, and why>' -- <paths>
 ```
 
-The context repo's pre-commit hook runs `bin/check --context`, and a failure says the fix.
+The context repo's pre-commit hook runs `bin/check --context`, and a failure says the fix. A state repo has no such hook, so run `~/.claude/bin/check --context` yourself before the commit. It reads the state repo's files through the link in `~/.claude/context/`. Ask me before the push.
 
 ### Step 7: Report
 
 - **Changed**: each file written or edited.
 - **Proof**: the subagent's status table, and the two lines checked by hand.
-- **Start**: `/loop follow ~/.claude/context/<project>/routines/<name>.md`, and its `reconcile only` form. The loop needs Claude Code, because it wakes through `Monitor` and `ScheduleWakeup`.
+- **Start**: `/loop follow ~/.claude/context/<project>/routines/<name>.md`, and its `reconcile only` form. The loop needs Claude Code, because it wakes through `Monitor` and `ScheduleWakeup`. For a cloud loop, give the scheduled task's prompt and the recipe's proof steps instead.
 - **Check**: the outward actions in the escalation subsection, word for word. Then the done condition, the cap, and each rule marked `(guess)`.
 - **Undo**: `git -C ~/.claude/context revert <sha>`.
 
@@ -121,4 +125,4 @@ Then ask my open calls together, such as a failure policy the history didn't set
 2. **Never overwrite a routine, and never start a loop.**
 3. **Rules come from counted history.** A rule without a count is marked `(guess)`.
 4. **I grant every outward permission.** Step 1 asks for the list, and the report quotes it.
-5. **Everything this skill writes is private,** under `~/.claude/context/<project>/`.
+5. **Everything this skill writes is private,** under `~/.claude/context/<project>/` or in the project's private state repo.
