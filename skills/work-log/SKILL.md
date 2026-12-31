@@ -65,7 +65,8 @@ The log is append-only. A wrong row gets a new row that corrects it, and the old
    - anything I'd miss on a quick read.
 
    In a tool without subagents, do this read yourself, and say so.
-3. **End the reply with an Attention section.** Its first line is `reviewed by: reviewer agent` (or `self-review` without subagents). Then one line per flag, each pointing at a row or a commit. "No flags" is a valid result.
+3. **End the reply with an Attention section.** Its first line is `reviewed by: reviewer agent` (or `self-review` without subagents). Then one item per flag. Each says in plain words what happened and why it matters to me, and points at its row or commit after that. Leave out a flag that I can't do anything with. "No flags" is a valid result.
+4. **Try the reply on a fresh reader before you send it.** By now you know the work too well to see what the reply leaves out. Send another `reviewer` agent my request and the reply's full text, with no log, diff, or path. Its brief: "You own this product and know the names in it, but you saw none of the work. Take each question by itself, without the rest of the reply. Say what it asks, and what you'd get with each answer, a no included. List what you'd have to ask back first. Then list each word, label, and number in the reply that it doesn't explain. When you had to work something out, it isn't explained." Fix what it lists, per "Write to me as if I saw none of the work" in `~/.claude/AGENTS.md`. One round is enough. In a tool without subagents, do this read yourself.
 
 ## Key Rules
 

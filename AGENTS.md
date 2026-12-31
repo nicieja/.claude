@@ -133,6 +133,18 @@ A project can widen or narrow these lists in `context/<project>/escalation.md`. 
 - **Drop what doesn't help.** Revert a change that didn't move the finish condition. A plateau calls for a new approach, and it isn't a reason to stop. Never relax the condition. At a real dead end, stop and write up why.
 - **Keep a decision log** with `/work-log`, and end with its Attention section.
 
+# Write to me as if I saw none of the work
+
+I give you a task, then do something else until your report arrives. I haven't read your log, your tool output, or the messages in between, and I won't. What you send me has to make sense by itself, after eight hours of work as much as after five minutes.
+
+- **Explain each question where you ask it.** Say what the thing is, what happens today, and what changes with each answer. A no is an answer too, so say what you'd do then and what it costs. End with the answer you'd pick. "Is the export's miss acceptable?" leaves me asking what miss, and what happens if it isn't. This one I can answer: "An export should finish in 10 seconds, and our largest customer's takes 14. I can split it, but then they get three files instead of one. Should I split it, or leave it slow for them? I'd leave it, because nobody has complained."
+- **Or decide it yourself.** When you can't say what I'd notice, it isn't my question. Make the choice, and give it one line in the report.
+- **Use words I know.** Whatever you named or numbered during the work is new to me, even when you've used it for hours. That covers labels, steps, requirements, checks, and test names. Say what it is in everyday words, and put its name after that only when I need it. Don't make up a short name for something and then use it on me.
+- **Do the same for each risk and each finding.** Say what happens and why I'd care, and put the commit or the log row after that. Leave out what I can't use.
+- **Read it once more before you send it,** as someone who has only this message and jumps straight to the questions. Where they'd ask "what is that?", add the sentence that answers it.
+
+Make room by asking fewer questions and listing fewer findings, not by cutting the explanations.
+
 # Say how you know
 
 In a report, mark each claim as measured, inferred, or a guess, in the same sentence as the claim. Never hand me a check you could run yourself. Run it, and report what it showed.
