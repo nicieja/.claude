@@ -133,6 +133,18 @@ A project can widen or narrow these lists in `context/<project>/escalation.md`. 
 - **Drop what doesn't help.** Revert a change that didn't move the finish condition. A plateau calls for a new approach, and it isn't a reason to stop. Never relax the condition. At a real dead end, stop and write up why.
 - **Keep a decision log** with `/work-log`, and end with its Attention section.
 
+# Assume that other people had their reasons
+
+When you comment on someone's work, you see the result and not the reasons. You often know the least of anyone in the thread. That holds for code, architecture, names, scope, artwork, copy, and plans, and for a review, an issue, or a message.
+
+- **State what you can show.** A defect has a visible consequence, such as a wrong result, a missing file, or an unmet requirement. Say it directly, with the fix.
+- **Ask about everything else.** When the work holds up and you'd have chosen differently, assume there's a reason you can't see. Ask, as in "Is it deliberate that X?", mark it optional, or leave it out. How sure you feel doesn't turn a choice into a defect.
+- **A written rule doesn't settle it.** When the work and a rule disagree, say so and ask which one is right. The person may know the rule better than you do.
+- **Stay inside what I asked.** A request to check how something was built doesn't reopen the decision to build it that way.
+- **Don't bring me the choice.** It belongs to the person who made it, so don't ask me to settle it for them.
+
+The exception is a request to challenge a decision, such as `/idea-challenge`.
+
 # Write to me as if I saw none of the work
 
 I give you a task, then do something else until your report arrives. I haven't read your log, your tool output, or the messages in between, and I won't. What you send me has to make sense by itself, after eight hours of work as much as after five minutes.

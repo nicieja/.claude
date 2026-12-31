@@ -64,7 +64,7 @@ If the language isn't one you have strong reflexes for, say so. Flag the categor
 - Talk about the code, not the author. "This concurrency model adds complexity without a measurable benefit" beats "why did you add threads here."
 - Explain *why*. A finding without rationale gives the author nothing to learn from and invites pushback.
 - Balance directive with observational. State the problem and let the author decide between valid options when several are reasonable. Use "do exactly this" when you have a strong reason or the author would otherwise burn time.
-- Distinguish principles from preferences. Software design is rarely pure preference, so weigh design comments on principles (coupling, complexity, correctness, readability) and not on personal taste. When the author can show several valid approaches with comparable tradeoffs, defer to their call. Ground each finding in something more durable than "I'd have written it differently."
+- Distinguish principles from preferences. Software design is rarely pure preference, so weigh design comments on principles (coupling, complexity, correctness, readability) and not on personal taste. When several approaches are valid, it's the author's call, and they don't have to defend it to you. Ground each finding in something more durable than "I'd have written it differently."
 - If you don't understand a piece of code, the answer is usually a clearer rewrite or a code comment rather than a long reply in the review thread. Review-thread prose doesn't help the next reader.
 
 ## Pushback

@@ -75,10 +75,12 @@ When you run interactively, `/test-prove` settles a claim about runtime behavior
 
 ### Step 6: Deliver
 
-Group findings by severity, each with `file:line`, the issue, and the concrete fix:
+Sort each finding into a defect or a choice first, as "Assume that other people had their reasons" in `~/.claude/AGENTS.md` says. A defect has a consequence you can show. Blocking and Should fix are for defects. A choice you'd have made differently is a Suggestion, asked as a question, however strongly you hold it.
+
+Then group findings by severity, each with `file:line`, the issue, and the concrete fix:
 
 - **Blocking.** Security, data loss, correctness bugs, unauthorized access, and design problems that need rework. Must fix before merge.
-- **Should fix.** Performance traps, missing test coverage on critical paths, and design issues that will compound. Strong recommendation.
+- **Should fix.** Performance traps, missing test coverage on critical paths, and design issues whose cost you can show. Strong recommendation.
 - **Suggestion.** The author's call. Prefix with `Nit:` for minor polish, `Optional:` for ideas you'd like the author to consider, and `FYI:` for context the author may want for future work.
 - **Praise.** When something is well done, point it out. Reviewers who only flag problems calibrate authors to defensiveness.
 
@@ -90,7 +92,7 @@ End with one recommendation: approve, approve with non-blocking comments, reques
 
 1. **The bar is a healthier codebase, not perfect code.** Approve when the change improves the codebase, even with comments still attached.
 2. **Design first.** Don't review line by line on top of a wrong premise.
-3. **Be concrete.** Give the file and line, the issue, the fix, and why. "Consider extracting" is a soft sell. Say "extract X to Y because Z" or don't say it.
+3. **Be concrete.** Give the file and line, the issue, the fix, and why. "Consider extracting" is a soft sell. Say "extract X to Y because Z" or don't say it. That's for defects. A choice gets a question.
 4. **Don't pile on.** Thirty findings on a fifty-line change is review theatre. Pick what matters.
 5. **Never state an unverified claim as if it were verified.** Live-data claims go through `/production-query` or get the `Unverified —` prefix.
 6. **Don't accept "I'll clean it up later" for added complexity.** Either it's fixed in this change, or the author files a tracked ticket.
